@@ -11,7 +11,7 @@
 /* Layout: banda fija con pestañas por tema; cada tema lleva el color de un par del cable UTP (T568B): marrón T0, naranja DHCP, azul DNS. */
 :root{
   --bg:#eef1f4; --surface:#ffffff; --ink:#15202b; --muted:#5b6a78; --line:#d5dce3; --code:#e7ecf1; --code-ink:#1a2733;
-  --t0:#8a5a2b; --t0-soft:#f3e9de; --dhcp:#c85a14; --dhcp-soft:#fbe9dc; --dns:#1d5fc2; --dns-soft:#e1ebfa;
+  --t0:#8a5a2b; --t0-soft:#f3e9de; --dhcp:#c85a14; --dhcp-soft:#fbe9dc; --dns:#1d5fc2; --dns-soft:#e1ebfa; --http:#0f7a5c; --http-soft:#dcf1ea; --ftp:#7a3fb8; --ftp-soft:#efe5fa; --ssh:#b3264a; --ssh-soft:#fae2e8;
   --ok:#1f7a4a; --ok-soft:#dff2e7; --bad:#b3261e; --bad-soft:#f9e1df; --warn:#8a6100; --warn-soft:#fbf0d2;
   --extra:#6b4bb0; --extra-soft:#ece6f7;
   --seg:#2e7d3c; --seg-soft:#e1f1e3; --sor:#9b2f6e; --sor-soft:#f7e3ee; --calc:#0d7377; --calc-soft:#dcf0f0;
@@ -21,12 +21,12 @@
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
   --bg:#0e1419; --surface:#151d24; --ink:#e2e8ee; --muted:#95a3b0; --line:#28333d; --code:#0b1116; --code-ink:#d5dee6;
-  --t0:#d39a62; --t0-soft:#2a2016; --dhcp:#f08a45; --dhcp-soft:#2d1d12; --dns:#6ea6f7; --dns-soft:#132238;
+  --t0:#d39a62; --t0-soft:#2a2016; --dhcp:#f08a45; --dhcp-soft:#2d1d12; --dns:#6ea6f7; --dns-soft:#132238; --http:#4fcfa6; --http-soft:#112a23; --ftp:#b98cf0; --ftp-soft:#22172f; --ssh:#f07a98; --ssh-soft:#311520;
   --ok:#5cc58c; --ok-soft:#12271c; --bad:#f07b72; --bad-soft:#2e1614; --warn:#e3b54a; --warn-soft:#2a2210;
   --extra:#b49af0; --extra-soft:#221b33; --seg:#6cc77c; --seg-soft:#13261a; --sor:#ea8fc4; --sor-soft:#2d1623; --calc:#4ec4c8; --calc-soft:#0f2a2b; color-scheme:dark}}
 :root[data-theme="dark"]{
   --bg:#0e1419; --surface:#151d24; --ink:#e2e8ee; --muted:#95a3b0; --line:#28333d; --code:#0b1116; --code-ink:#d5dee6;
-  --t0:#d39a62; --t0-soft:#2a2016; --dhcp:#f08a45; --dhcp-soft:#2d1d12; --dns:#6ea6f7; --dns-soft:#132238;
+  --t0:#d39a62; --t0-soft:#2a2016; --dhcp:#f08a45; --dhcp-soft:#2d1d12; --dns:#6ea6f7; --dns-soft:#132238; --http:#4fcfa6; --http-soft:#112a23; --ftp:#b98cf0; --ftp-soft:#22172f; --ssh:#f07a98; --ssh-soft:#311520;
   --ok:#5cc58c; --ok-soft:#12271c; --bad:#f07b72; --bad-soft:#2e1614; --warn:#e3b54a; --warn-soft:#2a2210;
   --extra:#b49af0; --extra-soft:#221b33; --seg:#6cc77c; --seg-soft:#13261a; --sor:#ea8fc4; --sor-soft:#2d1623; --calc:#4ec4c8; --calc-soft:#0f2a2b; color-scheme:dark}
 
@@ -79,7 +79,9 @@ section.view{display:grid;gap:28px}
 .dns .block>h3 .sid{background:var(--dns-soft);color:var(--dns)}
 .view.seg .block>h3 .sid,.view.calc .block>h3 .sid,.view.sor .block>h3 .sid{background:var(--cs);color:var(--c)}
 .topic-head{border-left:4px solid var(--c);padding-left:14px}
-.t0{--c:var(--t0);--cs:var(--t0-soft)} .dhcp{--c:var(--dhcp);--cs:var(--dhcp-soft)} .dns{--c:var(--dns);--cs:var(--dns-soft)} .seg{--c:var(--seg);--cs:var(--seg-soft)} .calc{--c:var(--calc);--cs:var(--calc-soft)} .sri{--c:var(--dns);--cs:var(--dns-soft)} .sor{--c:var(--sor);--cs:var(--sor-soft)}
+.t0{--c:var(--t0);--cs:var(--t0-soft)} .dhcp{--c:var(--dhcp);--cs:var(--dhcp-soft)} .dns{--c:var(--dns);--cs:var(--dns-soft)} .seg{--c:var(--seg);--cs:var(--seg-soft)} .calc{--c:var(--calc);--cs:var(--calc-soft)} .sri{--c:var(--dns);--cs:var(--dns-soft)} .sor{--c:var(--sor);--cs:var(--sor-soft)} .http{--c:var(--http);--cs:var(--http-soft)} .ftp{--c:var(--ftp);--cs:var(--ftp-soft)} .ssh{--c:var(--ssh);--cs:var(--ssh-soft)}
+.http .block>h3 .sid,.ftp .block>h3 .sid,.ssh .block>h3 .sid,.block.http>h3 .sid,.block.ftp>h3 .sid,.block.ssh>h3 .sid{background:var(--cs);color:var(--c)}
+.exam-sw{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 4px}.exam-sw[hidden]{display:none!important}.exam-sw a{font-size:.85rem;font-weight:600;text-decoration:none;color:var(--muted);border:1px solid var(--line);background:var(--surface);padding:4px 12px;border-radius:999px}@media (max-width:640px){.exam-sw .exl{display:none}.exam-sw{display:inline-flex}}.exam-sw a[aria-current=page]{color:var(--surface);background:var(--ink);border-color:var(--ink)}
 .pts{display:inline-block;font-family:var(--f-mono);font-size:.8rem;font-weight:600;color:var(--c,var(--ink));background:var(--cs,var(--bg));padding:3px 9px;border-radius:999px}
 
 /* avisos */
@@ -254,6 +256,7 @@ footer{border-top:1px solid var(--line);padding-block:20px;font-size:.85rem;colo
     <a href="#seg" data-subj="seg"><span class="dot" style="background:var(--seg)"></span>Seguridad</a>
     <a href="#sor" data-subj="sor"><span class="dot" style="background:var(--sor)"></span>Sistemas Operativos en Red</a>
   </nav>
+  <nav class="exam-sw" aria-label="Examen" hidden><a href="#sri" data-ex="sri">Examen 1<span class="exl"> · T0 · DHCP · DNS</span></a><a href="#sri2" data-ex="sri2">Examen 2<span class="exl"> · HTTP · FTP · SSH</span></a></nav>
   <nav class="tabs" aria-label="Secciones de la asignatura">
     <a href="#sri" data-subj="sri">Resumen</a>
     <a href="#t0" data-subj="sri"><span class="dot" style="background:var(--t0)"></span>T0 Repaso</a>
@@ -263,6 +266,14 @@ footer{border-top:1px solid var(--line);padding-block:20px;font-size:.85rem;colo
     <a href="#escribir" data-subj="sri">Escribe el archivo</a>
     <a href="#comandos" data-subj="sri">Comandos</a>
     <a href="#test" data-subj="sri">Test</a>
+    <a href="#sri2" data-subj="sri2">Resumen</a>
+    <a href="#http" data-subj="sri2"><span class="dot" style="background:var(--http)"></span>T3 HTTP</a>
+    <a href="#ftp" data-subj="sri2"><span class="dot" style="background:var(--ftp)"></span>T4 FTP</a>
+    <a href="#ssh" data-subj="sri2"><span class="dot" style="background:var(--ssh)"></span>T5 Acceso remoto</a>
+    <a href="#errores2" data-subj="sri2">Encuentra el error</a>
+    <a href="#escribir2" data-subj="sri2">Escribe el archivo</a>
+    <a href="#comandos2" data-subj="sri2">Comandos</a>
+    <a href="#test2" data-subj="sri2">Test</a>
     <a href="#seg" data-subj="seg">Resumen</a>
     <a href="#ud1" data-subj="seg"><span class="dot" style="background:var(--seg)"></span>UD1 Introducción</a>
     <a href="#ud2" data-subj="seg"><span class="dot" style="background:var(--seg)"></span>UD2 Seguridad física</a>
@@ -294,7 +305,7 @@ footer{border-top:1px solid var(--line);padding-block:20px;font-size:.85rem;colo
     <a class="home-card sri" href="#sri">
       <span class="eyebrow">Asignatura</span>
       <h3>Servicios en Red</h3>
-      <ul><li>T0 Repaso de primero, T1 DHCP y T2 DNS</li><li>Archivos de configuración comentados</li><li>Encuentra el error y escribe el archivo</li><li>Chuleta de comandos y test con simulacro</li></ul>
+      <ul><li>Examen 1: T0 Repaso, T1 DHCP y T2 DNS</li><li>Examen 2: T3 HTTP, T4 FTP y T5 Acceso remoto</li><li>Archivos de configuración comentados</li><li>Encuentra el error y escribe el archivo</li><li>Chuleta de comandos y test con simulacro</li></ul>
       <span class="go">Entrar en Servicios en Red →</span>
     </a>
     <a class="home-card seg" href="#seg">
@@ -1016,6 +1027,694 @@ dig servidor.practicas.local</pre><p><code>ignore-auto-dns yes</code> evita mezc
   </div>
   <div id="test-sri"></div>
 </section>
+
+<!-- ============ SRI · EXAMEN 2 · RESUMEN ============ -->
+<section class="view" id="v-sri2" data-view="sri2" hidden>
+  <div class="head">
+    <span class="eyebrow">Servicios en Red · 2.º examen · Debian 13</span>
+    <h1>Repaso para el examen de HTTP, FTP y acceso remoto</h1>
+    <p class="lead">Temas 3, 4 y 5 del curso con la misma estructura que el primer examen: conceptos con sus trampas, archivos de configuración comentados línea a línea, errores para encontrar, archivos para escribir de memoria, comandos y un test con nivel examen.</p>
+  </div>
+  <div class="legend">
+    <a href="#http" class="http"><b>T3 · HTTP</b>Petición y respuesta, URL, MIME, Apache2, DocumentRoot, hosts virtuales, HTTPS, contraseña, logs y curl.</a>
+    <a href="#ftp" class="ftp"><b>T4 · FTP</b>Canal de control y de datos, activo y pasivo, vsftpd, chroot, umask, órdenes del cliente y diagnóstico.</a>
+    <a href="#ssh" class="ssh"><b>T5 · Acceso remoto</b>SSH frente a Telnet, OpenSSH, claves, huella, scp y sftp, túneles -L -R -D y xrdp.</a>
+  </div>
+  <div class="grid2">
+    <div class="block">
+      <h3>Plan de estudio en 5 pasos</h3>
+      <ol class="steps" style="--c:var(--ink);--cs:var(--bg)">
+        <li><div><b>HTTP primero</b><span class="muted">Es el tema más largo (11 sesiones). Domina el archivo <code>practicas.conf</code> completo y la tabla de errores 403/404/500.</span></div></li>
+        <li><div><b>FTP: los dos canales</b><span class="muted">Qué órdenes abren canal de datos, el cálculo del puerto PASV y la umask. Practica con los entrenadores.</span></div></li>
+        <li><div><b>SSH: claves y túneles</b><span class="muted">El orden seguro (probar la clave antes de quitar la contraseña) y en qué máquina se abre cada túnel.</span></div></li>
+        <li><div><b>Encuentra el error y escribe el archivo</b><span class="muted">Es el formato de la parte práctica: <code>practicas.conf</code>, <code>vsftpd.conf</code> y <code>sshd_config</code>.</span></div></li>
+        <li><div><b>Test en nivel examen</b><span class="muted">Repasa después con «Mis fallos».</span></div></li>
+      </ol>
+    </div>
+    <div class="block">
+      <h3>Las 10 cosas que más se fallan</h3>
+      <ol class="plan prose" style="padding-left:1.2em">
+        <li>Un <b>404</b> no es una avería: el servidor responde y dice que no existe. Un <b>5xx</b> sí es un fallo del servidor.</li>
+        <li>Un <b>403</b> tiene dos posibles capas: los <b>permisos Unix</b> (Apache es <code>www-data</code>) o falta <code>Require all granted</code>.</li>
+        <li>Se edita en <code>sites-available/</code>, el nombre acaba en <b>.conf</b>, se activa con <code>a2ensite</code> y antes de recargar, <code>apache2ctl configtest</code>.</li>
+        <li>Si ningún <code>ServerName</code> coincide, responde el <b>primer VirtualHost</b>, sin dar error.</li>
+        <li>HTTPS necesita <code>a2enmod ssl</code> y las tres directivas <code>SSLEngine on</code>, <code>SSLCertificateFile</code>, <code>SSLCertificateKeyFile</code>. El aviso del navegador con un autofirmado es normal.</li>
+        <li><code>htpasswd -c</code> <b>solo la primera vez</b>: si no, borra el archivo. Y <code>.htpasswd</code> fuera del DocumentRoot.</li>
+        <li>FTP: login bien pero <code>ls</code> se cuelga → problema en el <b>canal de datos</b>. <code>ls</code> también usa el canal de datos.</li>
+        <li>Puerto PASV = <b>quinto × 256 + sexto</b>. <code>(…,156,64)</code> → 40000.</li>
+        <li>La umask <b>quita</b>: <code>022</code> → archivos 644 y carpetas 755. Sin <code>local_umask</code>, vsftpd usa 077.</li>
+        <li>El servicio se llama <b><code>ssh</code></b>. Quita <code>PasswordAuthentication</code> solo <b>después</b> de probar la clave. La privada nunca sale de tu equipo.</li>
+      </ol>
+    </div>
+  </div>
+  <div class="note pro"><b class="k">Leyenda</b><p>Todo sale de los Temas 3, 4 y 5 del curso «Servicios en Red». Las dos sesiones de investigación (FileZilla Server y programas de escritorio remoto) no entran en el test. Lo marcado con <span class="tag-extra">extra pro</span> no está en los apuntes.</p></div>
+</section>
+
+<!-- ============ T3 HTTP ============ -->
+<section class="view http" id="v-http" data-view="http" hidden>
+  <div class="head topic-head">
+    <span class="eyebrow">Tema 3 · HTTP · Apache2 en Debian 13</span>
+    <h2>HTTP: montar y administrar un servidor web</h2>
+    <p class="lead">El navegador pide y el servidor responde. En este tema estás del otro lado: eres quien monta el servidor que responde, con varias webs, cifrado, contraseña y registros.</p>
+  </div>
+  <div class="toc"><a href="#h-peticion">Petición y respuesta</a><a href="#h-url">URL</a><a href="#h-urltrain">Entrenador URL</a><a href="#h-mime">MIME</a><a href="#h-inst">Instalar Apache</a><a href="#h-arbol">Archivos</a><a href="#h-docroot">DocumentRoot</a><a href="#h-perm">Permisos</a><a href="#h-vhost">Hosts virtuales</a><a href="#h-https">HTTPS</a><a href="#h-redir">Redirección</a><a href="#h-auth">Contraseña</a><a href="#h-full">practicas.conf completo</a><a href="#h-logs">Logs</a><a href="#h-curl">curl</a><a href="#h-diag">Diagnóstico</a></div>
+
+  <div class="block" id="h-peticion">
+    <h3><span class="sid">3.1</span>Petición y respuesta, métodos y códigos</h3>
+    <div class="grid2">
+      <div class="prose">
+        <p>Siempre dos pasos: el cliente manda una <b>petición</b> (método + recurso + cabeceras) y el servidor una <b>respuesta</b> (código de estado + cabeceras + contenido). Va sobre <b>TCP</b>, puerto <b>80</b> (HTTPS: <b>443</b>).</p>
+        <p>HTTP es <b>sin estado</b> (stateless): no recuerda nada entre peticiones. Si una web «recuerda» tu sesión es por mecanismos añadidos encima, como las cookies.</p>
+        <div class="tw"><table>
+          <tr><th>Método</th><th>Qué hace</th></tr>
+          <tr><td><b>GET</b></td><td>Pedir un recurso. El más usado</td></tr>
+          <tr><td><b>POST</b></td><td>Enviar datos, como un formulario</td></tr>
+          <tr><td><b>HEAD</b></td><td>Como GET pero solo las cabeceras (lo que hace <code>curl -I</code>)</td></tr>
+        </table></div>
+      </div>
+      <div class="prose">
+        <div class="tw"><table>
+          <tr><th>Familia</th><th>Significa</th><th>Ejemplos</th></tr>
+          <tr><td>2xx</td><td>Éxito</td><td>200 OK</td></tr>
+          <tr><td>3xx</td><td>Redirección: está en otro sitio</td><td>301 Moved Permanently</td></tr>
+          <tr><td>4xx</td><td>Error del cliente</td><td>404 no encontrado, 403 prohibido</td></tr>
+          <tr><td>5xx</td><td>Error del servidor</td><td>500 error interno</td></tr>
+        </table></div>
+        <div class="note trap"><b class="k">Trampa</b><p>Un <b>404</b> significa que el servidor ha respondido bien: dice que eso no existe. Es como NXDOMAIN en DNS. El que merece investigación es un <b>5xx</b>.</p></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="block" id="h-url">
+    <h3><span class="sid">3.2</span>La URL por partes</h3>
+    <p class="prose"><code>https://ana@web.practicas.local:8443/fotos/playa.jpg?tam=grande&amp;tema=oscuro#galeria</code></p>
+    <div class="tw"><table>
+      <tr><th>Parte</th><th>En el ejemplo</th><th>Quién la usa</th><th>¿Obligatoria?</th></tr>
+      <tr><td><b>Esquema</b></td><td><code>https</code></td><td>El navegador: qué protocolo. Termina en <code>://</code></td><td>Sí</td></tr>
+      <tr><td>Usuario</td><td><code>ana@</code></td><td>Casi en desuso</td><td>No</td></tr>
+      <tr><td><b>Host</b></td><td><code>web.practicas.local</code></td><td>El DNS lo traduce; Apache lo recibe en la cabecera <code>Host</code></td><td>Sí</td></tr>
+      <tr><td>Puerto</td><td><code>:8443</code></td><td>TCP. Si no se escribe: <b>80</b> con http, <b>443</b> con https</td><td>No</td></tr>
+      <tr><td>Ruta</td><td><code>/fotos/playa.jpg</code></td><td>Apache: se pega detrás del DocumentRoot. Si no hay, <code>/</code></td><td>No</td></tr>
+      <tr><td>Consulta</td><td><code>?tam=grande&amp;tema=oscuro</code></td><td>Parámetros <code>clave=valor</code> separados por <code>&amp;</code></td><td>No</td></tr>
+      <tr><td>Fragmento</td><td><code>#galeria</code></td><td>Solo el navegador. <b>No se envía al servidor</b></td><td>No</td></tr>
+    </table></div>
+    <div class="grid2">
+      <div class="prose">
+        <h4>Qué llega a Apache</h4>
+        <pre class="code" data-file="De http://web.practicas.local:8080/buscar.php?q=redes#resultados">GET /buscar.php?q=redes HTTP/1.1
+Host: web.practicas.local:8080</pre>
+        <p>El fragmento no viaja: por eso nunca aparece en <code>access.log</code>. Con <code>DocumentRoot /var/www/practicas</code>, la ruta <code>/fotos/playa.jpg</code> es <code>/var/www/practicas/fotos/playa.jpg</code>; si acaba en <code>/</code>, entrega el <code>index.html</code> de esa carpeta.</p>
+      </div>
+      <div class="prose">
+        <h4>Detalles que caen</h4>
+        <ul><li>El <b>host</b> no distingue mayúsculas; la <b>ruta sí</b> (<code>Contacto.html</code> ≠ <code>contacto.html</code>).</li><li><b>Codificación %</b>: espacio <code>%20</code>, <code>ñ</code> <code>%C3%B1</code>, <code>&amp;</code> en un valor <code>%26</code>, <code>#</code> en un valor <code>%23</code>. Por eso los archivos se nombran sin espacios, sin tildes y en minúsculas.</li><li><code>http://web.practicas.local/</code> y <code>http://web.practicas.local:80/</code> son la misma URL.</li><li>Una URL es un tipo de URI; en el módulo se usan como sinónimos.</li></ul>
+      </div>
+    </div>
+    <h4>Enlaces relativos (estando en <code>http://web.practicas.local/ciclo/smr/index.html</code>)</h4>
+    <div class="tw"><table>
+      <tr><th>Enlace</th><th>URL completa</th><th>Regla</th></tr>
+      <tr><td><code>contacto.html</code></td><td><code>…/ciclo/smr/contacto.html</code></td><td>Misma carpeta</td></tr>
+      <tr><td><code>fotos/patio.jpg</code></td><td><code>…/ciclo/smr/fotos/patio.jpg</code></td><td>Subcarpeta</td></tr>
+      <tr><td><code>../index.html</code></td><td><code>…/ciclo/index.html</code></td><td>Cada <code>../</code> sube una carpeta</td></tr>
+      <tr><td><code>/img/logo.png</code></td><td><code>http://web.practicas.local/img/logo.png</code></td><td>Con <code>/</code>: desde la raíz del sitio</td></tr>
+      <tr><td><code>#horario</code></td><td><code>…/ciclo/smr/index.html#horario</code></td><td>Misma página</td></tr>
+      <tr><td><code>//otro.practicas.local/</code></td><td><code>http://otro.practicas.local/</code></td><td>Otro servidor, mismo esquema</td></tr>
+    </table></div>
+    <div class="note trap"><b class="k">Trampa</b><p><code>&lt;a href="web.practicas.local/index.html"&gt;</code> sin esquema <b>no es un host</b>: es una ruta relativa y da 404. En un enlace o en curl, la URL completa siempre lleva su esquema.</p></div>
+  </div>
+
+  <div class="block" id="h-urltrain">
+    <h3><span class="sid">práctica</span>Entrenador: ¿a qué URL lleva este enlace?</h3>
+    <div class="train-q" id="url-q"></div>
+    <div class="row"><input type="text" id="url-ans" autocomplete="off" spellcheck="false" aria-label="URL completa" style="flex:1;min-width:220px"><button type="button" class="btn primary" id="url-check">Comprobar</button><button type="button" class="btn" id="url-show">Ver solución</button><button type="button" class="btn" id="url-next">Otro</button></div>
+    <div class="expl" id="url-expl" hidden></div>
+  </div>
+
+  <div class="block" id="h-mime">
+    <h3><span class="sid">3.2</span>Tipos MIME: cómo sabe el navegador qué ha recibido</h3>
+    <div class="grid2">
+      <div class="prose">
+        <p>El navegador <b>no mira la extensión</b>: obedece a la cabecera <code>Content-Type</code>, cuyo valor es un tipo MIME <code>tipo/subtipo</code>, a veces con <code>charset</code>: <code>text/html; charset=UTF-8</code>.</p>
+        <p>Apache (módulo <b>mod_mime</b>) lo elige <b>por la extensión</b>, mirando <code>/etc/mime.types</code>. Para añadir o cambiar uno: <code>AddType text/plain .log</code> en el VirtualHost.</p>
+        <div class="note trap"><b class="k">Trampas</b><p>Apache <b>no abre el archivo</b>: una foto renombrada a <code>.pdf</code> sale como <code>application/pdf</code> y el visor dirá que está dañada. Un <code>.html</code> servido como <code>text/plain</code> enseña el <b>código</b> en vez de la página. Tildes rotas (<code>ConfiguraciÃ³n</code>) = falta <code>charset=UTF-8</code>.</p></div>
+      </div>
+      <div class="tw"><table>
+        <tr><th>Extensión</th><th>Tipo MIME</th><th>El navegador…</th></tr>
+        <tr><td>.html</td><td><code>text/html</code></td><td>Dibuja la página</td></tr>
+        <tr><td>.css · .js</td><td><code>text/css</code> · <code>text/javascript</code></td><td>Aplica estilos · ejecuta</td></tr>
+        <tr><td>.txt</td><td><code>text/plain</code></td><td>Muestra el texto</td></tr>
+        <tr><td>.jpg · .png</td><td><code>image/jpeg</code> · <code>image/png</code></td><td>Muestra la imagen</td></tr>
+        <tr><td>.pdf</td><td><code>application/pdf</code></td><td>Lo abre en su visor</td></tr>
+        <tr><td>.json</td><td><code>application/json</code></td><td>Muestra los datos</td></tr>
+        <tr><td>.zip</td><td><code>application/zip</code></td><td>Lo descarga</td></tr>
+        <tr><td>desconocido</td><td><code>application/octet-stream</code></td><td>Lo descarga («bytes sin más»)</td></tr>
+      </table></div>
+    </div>
+    <p class="muted">La petición lleva <code>Accept</code> (lo que el navegador prefiere, con <code>q=</code>). <code>Content-Disposition: attachment</code> obliga a descargar. En un <code>.html</code> el charset va en <code>&lt;meta charset="utf-8"&gt;</code>; para los <code>.txt</code>, se descomenta <code>AddDefaultCharset UTF-8</code> en <code>conf-available/charset.conf</code>. Para verlo: <code>curl -I</code> o F12 › Red.</p>
+  </div>
+
+  <div class="block" id="h-inst">
+    <h3><span class="sid">3.3</span>Instalar Apache2</h3>
+    <div class="grid2">
+      <pre class="code" data-file="Servidor Debian">sudo apt update
+sudo apt install apache2
+sudo systemctl status apache2
+sudo apache2ctl configtest      # antes de cada reload: "Syntax OK"
+sudo systemctl reload apache2</pre>
+      <div class="prose">
+        <p>Al instalarlo ya arranca y sirve una página de bienvenida en el puerto 80.</p>
+        <div class="tw"><table>
+          <tr><th>Comando</th><th>Qué hace</th></tr>
+          <tr><td><code>a2ensite</code> · <code>a2dissite</code></td><td>Activa o desactiva una web (crea o borra el enlace en <code>sites-enabled</code>)</td></tr>
+          <tr><td><code>a2enmod</code> · <code>a2dismod</code></td><td>Activa o desactiva un módulo (<code>ssl</code>, <code>headers</code>)</td></tr>
+          <tr><td><code>a2enconf</code></td><td>Activa un ajuste común (<code>charset</code>)</td></tr>
+          <tr><td><code>apache2ctl configtest</code></td><td>Valida la sintaxis (como <code>named-checkconf</code>)</td></tr>
+        </table></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="block" id="h-arbol">
+    <h3><span class="sid">3.3</span>Dónde va cada cosa en /etc/apache2</h3>
+    <div class="grid2">
+      <pre class="code" data-file="/etc/apache2 al final del tema">/etc/apache2/
+├── apache2.conf          ← el principal: incluye a los demás (no se toca)
+├── ports.conf            ← Listen 80 y Listen 443
+├── .htpasswd             ← usuarios y contraseñas
+├── sites-available/      ← todas las webs, activas o no
+│   ├── 000-default.conf  ← bienvenida de Debian (la primera en leerse)
+│   ├── default-ssl.conf
+│   ├── practicas.conf    ← web.practicas.local (80 y 443)
+│   └── intranet.conf     ← intranet.practicas.local
+└── sites-enabled/        ← solo enlaces a las activas
+    ├── practicas.conf -> ../sites-available/practicas.conf
+    └── intranet.conf  -> ../sites-available/intranet.conf</pre>
+      <div class="prose">
+        <ul><li><b>Un .conf por web</b>: todo lo de una web (su 80, su 443, sus <code>&lt;Directory&gt;</code>) en su archivo; otra web, otro archivo.</li><li>El nombre <b>tiene que acabar en .conf</b>: solo se cargan <code>sites-enabled/*.conf</code>. Sin extensión se ignora <b>sin error</b>.</li><li>Se edita el de <b>sites-available</b>; el de enabled es solo un enlace.</li><li>Se leen en <b>orden alfabético</b>: por eso <code>000-default.conf</code> va el primero y responde cuando ningún <code>ServerName</code> coincide.</li><li>El contenido de la web, fuera de <code>/etc</code>: en <code>/var/www/practicas/</code>.</li></ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="block" id="h-docroot">
+    <h3><span class="sid">3.4</span>Tu primera web: DocumentRoot</h3>
+    <div data-ann="ap80"></div>
+    <pre class="code" data-file="Activarla">sudo a2ensite practicas
+sudo apache2ctl configtest
+sudo systemctl reload apache2</pre>
+    <div class="note key"><b class="k">Require all granted</b><p>En Debian, <code>apache2.conf</code> ya autoriza todo <code>/var/www/</code>, así que dentro de ahí la línea repite algo permitido. Si la web está <b>fuera</b> (por ejemplo <code>/srv/practicas</code>), sin esa línea sale <b>403</b> aunque los permisos sean perfectos.</p></div>
+  </div>
+
+  <div class="block" id="h-perm">
+    <h3><span class="sid">3.4</span>Permisos: Apache es www-data</h3>
+    <div class="grid2">
+      <div class="prose">
+        <p>Apache no se ejecuta como tú ni como root: es el usuario <b><code>www-data</code></b>. Los archivos tienen que ser <b>legibles por www-data</b> aunque no sean suyos: <code>sudo chmod 644 /var/www/practicas/index.html</code>.</p>
+        <p>Si creas un archivo con <code>rw-------</code> (600), el resultado no es 404 sino <b>403</b>: el archivo existe, pero Apache no puede abrirlo.</p>
+      </div>
+      <div class="note trap"><b class="k">Dos capas independientes</b><p><b>Permisos Unix</b>: ¿puede www-data leer el archivo? <b>Configuración de Apache</b>: ¿autoriza <code>Require all granted</code> esa carpeta? Si falla cualquiera de las dos, el síntoma es el mismo: <b>403</b>.</p></div>
+    </div>
+  </div>
+
+  <div class="block" id="h-vhost">
+    <h3><span class="sid">3.5</span>Un servidor, varias webs: hosts virtuales por nombre</h3>
+    <div class="grid2">
+      <div data-ann="vh1"></div>
+      <div data-ann="vh2"></div>
+    </div>
+    <div class="grid2">
+      <div class="prose">
+        <p>Mismo <code>*:80</code>, misma IP. Lo único que las distingue es el <b><code>ServerName</code></b>, que Apache compara con la cabecera <b>Host</b> de cada petición. Se activan con <code>sudo a2ensite practicas otro</code>.</p>
+        <p>Cada nombre tiene que <b>resolver</b> a la IP del servidor en tu zona <code>practicas.local</code> (Tema 2).</p>
+      </div>
+      <div class="prose">
+        <div class="note trap"><b class="k">Si ningún ServerName coincide</b><p>Apache no da error: responde el <b>primer VirtualHost</b>. Algo puede «parecer que funciona» aunque el nombre esté mal.</p></div>
+        <div class="note key"><b class="k">Orden de diagnóstico</b><p>Si una web con nombre no carga, <b>primero <code>dig</code></b> al nombre y después Apache.</p></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="block" id="h-https">
+    <h3><span class="sid">3.6</span>HTTPS con un certificado autofirmado</h3>
+    <pre class="code" data-file="Servidor Debian">sudo openssl req -x509 -nodes -days 365 -newkey rsa:2048 \
+  -keyout /etc/ssl/private/practicas.key \
+  -out /etc/ssl/certs/practicas.crt
+sudo a2enmod ssl</pre>
+    <div class="tw"><table>
+      <tr><th>Parte</th><th>Qué hace</th></tr>
+      <tr><td><code>req -x509</code></td><td>Crea un certificado ya firmado por ti (no una solicitud a una empresa)</td></tr>
+      <tr><td><code>-nodes</code></td><td>Clave privada sin contraseña (si no, Apache la pediría al arrancar)</td></tr>
+      <tr><td><code>-days 365</code></td><td>Válido un año</td></tr>
+      <tr><td><code>-newkey rsa:2048</code></td><td>Genera una clave RSA nueva de 2048 bits</td></tr>
+      <tr><td><code>-keyout …/private/practicas.key</code></td><td>La <b>clave privada</b> (solo la lee root)</td></tr>
+      <tr><td><code>-out …/certs/practicas.crt</code></td><td>El <b>certificado</b>, la parte pública</td></tr>
+      <tr><td><code>a2enmod ssl</code></td><td>Activa el módulo SSL, que además abre el puerto 443</td></tr>
+    </table></div>
+    <p class="muted">En las preguntas, Intro en todo salvo <b>Common Name</b>: <code>web.practicas.local</code>.</p>
+    <div data-ann="ap443"></div>
+    <div class="grid2">
+      <div class="note trap"><b class="k">El aviso del navegador es normal</b><p>«Conexión no privada» con un autofirmado no es un fallo: ninguna autoridad reconocida lo firma. Un error de verdad sería que el nombre del certificado no coincida con el del sitio.</p></div>
+      <div class="note key"><b class="k">Las tres directivas SSL son obligatorias</b><p>Sin <code>SSLEngine on</code>, el 443 hablaría HTTP sin cifrar.</p></div>
+    </div>
+  </div>
+
+  <div class="block" id="h-redir">
+    <h3><span class="sid">3.6</span>Redirigir todo a HTTPS</h3>
+    <div data-ann="apredir"></div>
+    <p class="prose"><code>permanent</code> = código <b>301</b>. <code>/</code> = todo el sitio, y Apache conserva el resto de la ruta: <code>http://web.practicas.local/admin/</code> → <code>https://web.practicas.local/admin/</code>. El bloque del 80 <b>ya no necesita DocumentRoot</b>.</p>
+  </div>
+
+  <div class="block" id="h-auth">
+    <h3><span class="sid">3.7</span>Proteger una carpeta con contraseña</h3>
+    <div class="grid2">
+      <pre class="code" data-file="Servidor Debian">sudo htpasswd -c /etc/apache2/.htpasswd admin   # la primera vez
+sudo htpasswd /etc/apache2/.htpasswd ana          # los siguientes, SIN -c</pre>
+      <div class="note trap"><b class="k">-c crea el archivo de cero</b><p>Si lo usas con un archivo que ya existe, lo <b>borra</b> y empieza otra vez: los usuarios anteriores desaparecen. La contraseña se guarda resumida (hash), no en claro.</p></div>
+    </div>
+    <div data-ann="apauth"></div>
+    <div class="grid2">
+      <div class="note trap"><b class="k">.htpasswd fuera de la web</b><p>Nunca dentro del DocumentRoot: se podría descargar como un archivo más. Va en <code>/etc/apache2/</code>.</p></div>
+      <div class="note trap"><b class="k">Necesita HTTPS</b><p>La autenticación básica <b>codifica</b> las credenciales pero <b>no las cifra</b>. Sin HTTPS, cualquiera que capture el tráfico las lee.</p></div>
+    </div>
+  </div>
+
+  <div class="block" id="h-full">
+    <h3><span class="sid">3.7</span>practicas.conf completo</h3>
+    <p class="muted">Una sola web, con sus dos puertas de entrada. Si añades otra web, va en otro archivo.</p>
+    <div data-ann="apfull"></div>
+  </div>
+
+  <div class="block" id="h-logs">
+    <h3><span class="sid">3.8</span>Los registros: access.log y error.log</h3>
+    <div class="grid2">
+      <div class="prose">
+        <p>En <code>/var/log/apache2/</code>:</p>
+        <ul><li><b>access.log</b>: una línea por petición. Responde a <b>qué pasó</b>.</li><li><b>error.log</b>: solo los errores. Responde a <b>por qué</b>.</li></ul>
+        <p>Ante un 403 o un 500: confirma el código en access.log y busca el motivo en error.log, a la misma hora.</p>
+        <pre class="code" data-file="En directo">sudo tail -f /var/log/apache2/access.log
+sudo tail -f /var/log/apache2/error.log</pre>
+      </div>
+      <div data-ann="acclog"></div>
+    </div>
+  </div>
+
+  <div class="block" id="h-curl">
+    <h3><span class="sid">3.9</span>Comprobar desde el cliente: curl</h3>
+    <div class="grid2">
+      <pre class="code" data-file="Cliente Linux o Windows 10">curl http://web.practicas.local        # todo el contenido
+curl -I http://web.practicas.local     # solo cabeceras (HEAD)
+curl -k https://web.practicas.local    # acepta el autofirmado</pre>
+      <div class="prose">
+        <p>El navegador puede engañar: caché, redirecciones que sigue sin avisar y pantallas de error bonitas. <code>curl -I</code> da el código exacto.</p>
+        <div class="note trap"><b class="k">Trampa</b><p>Que curl rechace el autofirmado sin <code>-k</code> <b>no es un fallo del servidor</b>: curl no deja «aceptar el riesgo» como el navegador.</p></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="block" id="h-diag">
+    <h3><span class="sid">3.10</span>Diagnóstico de Apache2</h3>
+    <div class="tw"><table>
+      <tr><th>Síntoma</th><th>Causa probable</th><th>Dónde mirar</th></tr>
+      <tr><td>No arranca tras un cambio</td><td>Error de sintaxis (un cierre que falta, una directiva mal escrita)</td><td><code>apache2ctl configtest</code></td></tr>
+      <tr><td>403 Prohibido</td><td>Permisos Unix para www-data, o falta <code>Require all granted</code></td><td><code>ls -l</code> y el bloque <code>&lt;Directory&gt;</code></td></tr>
+      <tr><td>404 No encontrado</td><td>Ruta mal escrita (¡mayúsculas!) o DocumentRoot mal puesto</td><td>La ruta pedida frente al DocumentRoot</td></tr>
+      <tr><td>Sale otra web</td><td>ServerName no coincide, o el DNS resuelve mal</td><td><code>dig</code> y los ServerName</td></tr>
+      <tr><td>500 Error interno</td><td>Fallo del servidor al procesar</td><td><code>error.log</code></td></tr>
+      <tr><td>Se ve el código HTML</td><td>Content-Type mal (<code>AddType</code> erróneo)</td><td><code>curl -I</code></td></tr>
+    </table></div>
+    <pre class="code" data-file="Servidor">sudo journalctl -u apache2 -f</pre>
+    <div class="note key"><b class="k">Orden y camino completo</b><p>Primero ¿servicio activo y configuración válida?, después el recurso (permisos, rutas) y al final lo de otros servicios (DNS). El camino de un cliente: DHCP le da IP y DNS → resuelve <code>web.practicas.local</code> → petición HTTP/HTTPS → Apache elige el VirtualHost por el Host.</p></div>
+  </div>
+</section>
+
+<!-- ============ T4 FTP ============ -->
+<section class="view ftp" id="v-ftp" data-view="ftp" hidden>
+  <div class="head topic-head">
+    <span class="eyebrow">Tema 4 · FTP · vsftpd en Debian 13</span>
+    <h2>FTP: transferir archivos con dos canales</h2>
+    <p class="lead">FTP usa dos conexiones distintas a la vez: una para las órdenes y otra para el contenido. Esa decisión de diseño explica casi todos sus problemas con los firewalls.</p>
+  </div>
+  <div class="toc"><a href="#f-canales">Dos canales</a><a href="#f-modos">Activo y pasivo</a><a href="#f-pasvtrain">Entrenador PASV</a><a href="#f-inst">vsftpd</a><a href="#f-users">Usuarios y chroot</a><a href="#f-rango">Rango pasivo</a><a href="#f-umask">umask</a><a href="#f-umasktrain">Entrenador umask</a><a href="#f-conf">vsftpd.conf completo</a><a href="#f-cliente">Cliente ftp</a><a href="#f-codigos">Códigos</a><a href="#f-diag">Diagnóstico</a></div>
+
+  <div class="block" id="f-canales">
+    <h3><span class="sid">4.1</span>Canal de control y canal de datos</h3>
+    <div class="grid2">
+      <div class="prose">
+        <ul><li><b>Control</b> (puerto <b>21</b>): las órdenes y las respuestas cortas del servidor (código + frase, como <code>226 Directory send OK.</code>). Nunca lleva contenido.</li><li><b>Datos</b>: una conexión aparte que se abre cada vez que hay que enviar <b>contenido</b>: un archivo… y también <b>el listado de una carpeta</b>.</li></ul>
+        <p>En HTTP, petición y contenido van por la misma conexión.</p>
+        <div class="note trap"><b class="k">La pista típica</b><p>Si el canal de datos está bloqueado: el <b>login, <code>cd</code> y <code>pwd</code> funcionan</b>, pero <b><code>ls</code></b>, <code>get</code> y <code>put</code> se cuelgan.</p></div>
+      </div>
+      <div class="tw"><table>
+        <tr><th>Orden del cliente</th><th>Orden FTP</th><th>¿Canal de datos?</th></tr>
+        <tr><td><code>ls</code>, <code>dir</code></td><td>LIST, NLST</td><td><b>Sí</b></td></tr>
+        <tr><td><code>get</code></td><td>RETR</td><td><b>Sí</b></td></tr>
+        <tr><td><code>put</code></td><td>STOR</td><td><b>Sí</b></td></tr>
+        <tr><td><code>mget</code>, <code>mput</code></td><td>RETR/STOR</td><td><b>Sí</b>, uno por archivo</td></tr>
+        <tr><td><code>cd</code>, <code>pwd</code></td><td>CWD, PWD</td><td>No</td></tr>
+        <tr><td><code>mkdir</code>, <code>delete</code>, <code>rename</code></td><td>MKD, DELE, RNFR/RNTO</td><td>No</td></tr>
+        <tr><td>Usuario y contraseña</td><td>USER, PASS</td><td>No</td></tr>
+      </table></div>
+    </div>
+  </div>
+
+  <div class="block" id="f-modos">
+    <h3><span class="sid">4.1</span>Modo activo y modo pasivo</h3>
+    <div class="grid2">
+      <div class="prose">
+        <ul><li><b>Activo</b>: el <b>servidor</b> abre la conexión de datos hacia el cliente (el cliente anuncia su IP y puerto con <code>PORT</code>).</li><li><b>Pasivo</b>: el <b>cliente</b> abre la conexión de datos hacia un puerto del servidor.</li></ul>
+        <p>El activo casi ha desaparecido: el firewall o NAT del cliente bloquea esa conexión <b>entrante</b> no solicitada. En pasivo la conexión es <b>saliente</b> desde el cliente, y su firewall la deja pasar.</p>
+      </div>
+      <div class="prose">
+        <pre class="code" data-file="Canal de control antes de listar">Cliente  → PASV
+Servidor → 227 Entering Passive Mode (192,168,77,5,156,64).
+Cliente  → LIST
+Servidor → 150 Here comes the directory listing.
+Servidor → 226 Directory send OK.</pre>
+        <div class="formula">Puerto = 5.º × 256 + 6.º → 156 × 256 + 64 = 40000</div>
+        <p>Los cuatro primeros números son la IP. Cada transferencia puede dar otro puerto del rango, así que el firewall debe abrir <b>todo el rango</b>. La versión moderna <code>EPSV</code> lo da directo: <code>229 Entering Extended Passive Mode (|||40000|)</code>.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="block" id="f-pasvtrain">
+    <h3><span class="sid">práctica</span>Entrenador PASV</h3>
+    <div class="train-q" id="pasv-q"></div>
+    <div class="row"><input type="text" id="pasv-ans" inputmode="text" autocomplete="off" aria-label="Respuesta" style="width:16em"><span class="muted" id="pasv-unit"></span><button type="button" class="btn primary" id="pasv-check">Comprobar</button><button type="button" class="btn" id="pasv-show">Ver solución</button><button type="button" class="btn" id="pasv-next">Otro</button></div>
+    <div class="expl" id="pasv-expl" hidden></div>
+  </div>
+
+  <div class="block" id="f-inst">
+    <h3><span class="sid">4.2</span>Instalar vsftpd</h3>
+    <div class="grid2">
+      <pre class="code" data-file="Servidor Debian">sudo apt install vsftpd
+sudo systemctl status vsftpd
+sudo nano /etc/vsftpd.conf
+sudo systemctl restart vsftpd     # tras CADA cambio
+sudo journalctl -u vsftpd -f</pre>
+      <div class="prose">
+        <p><b>vsftpd</b> = very secure FTP daemon. Toda la configuración en <b>un solo archivo</b>: <code>/etc/vsftpd.conf</code>.</p>
+        <div class="note trap"><b class="k">Sin validador</b><p>No hay equivalente a <code>named-checkconf</code> ni <code>apache2ctl configtest</code>. Si algo está mal escrito, no arranca: la herramienta es <code>journalctl -u vsftpd</code>.</p></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="block" id="f-users">
+    <h3><span class="sid">4.3</span>Usuarios, anónimo y chroot</h3>
+    <div class="grid2">
+      <div class="prose">
+        <p>vsftpd <b>no tiene usuarios propios</b>: con <code>local_enable=YES</code> entra cualquier usuario de Linux, con su contraseña de Linux, y aparece en <code>/home/usuario</code>.</p>
+        <pre class="code" data-file="Servidor Debian">sudo adduser alumno1        # usuario + grupo + /home/alumno1
+id alumno1
+sudo passwd alumno1
+sudo deluser --remove-home alumno1</pre>
+        <ul><li>Usa <b>adduser</b>, no <code>useradd</code> (no crea carpeta ni pone contraseña).</li><li><b>root no puede entrar</b>: vetado en <code>/etc/ftpusers</code>.</li><li>El anónimo, si alguna vez se usa, <b>solo lectura</b>. <code>anon_upload_enable=YES</code> deja subir a cualquiera sin identificarse.</li></ul>
+      </div>
+      <div class="prose">
+        <div class="note trap"><b class="k">500 OOPS: refusing to run with writable root inside chroot()</b><p>Con <code>chroot_local_user=YES</code>, vsftpd no encierra a nadie en una carpeta en la que puede escribir, y <code>/home/alumno1</code> es suya. Soluciones: <code>allow_writeable_chroot=YES</code> (lo sencillo en prácticas) o <code>sudo chmod a-w /home/alumno1</code> y una subcarpeta <code>subidas</code> para el usuario (lo más seguro).</p></div>
+        <p><code>chroot_local_user=YES</code> encierra a cada usuario en su carpeta: no puede ver <code>/etc</code> ni el <code>/home</code> de otros.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="block" id="f-rango">
+    <h3><span class="sid">4.4</span>Rango de puertos del modo pasivo y firewall</h3>
+    <div class="grid2">
+      <pre class="code" data-file="/etc/vsftpd.conf">pasv_enable=YES
+pasv_min_port=40000
+pasv_max_port=40100</pre>
+      <div class="prose">
+        <p>Sin rango, vsftpd usaría puertos altos al azar: imposible de abrir en un firewall con una regla razonable. Con rango: «permitir TCP 40000–40100» <b>y</b> el <b>21</b>.</p>
+        <div class="note trap"><b class="k">Solo el 21 abierto</b><p>El login funciona, pero listar, subir y descargar se quedan colgados.</p></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="block" id="f-umask">
+    <h3><span class="sid">4.5</span>Permisos de subida: write_enable y la umask</h3>
+    <div class="grid2">
+      <div class="prose">
+        <p><code>write_enable=YES</code> habilita cualquier escritura (subir, borrar, renombrar). <code>local_umask</code> decide los permisos de lo que se crea… <b>quitando</b>, no dando.</p>
+        <ul><li>Un <b>archivo</b> parte de <b>666</b> (nunca nace ejecutable).</li><li>Una <b>carpeta</b> parte de <b>777</b>.</li><li>Se apagan los bits de la máscara, cifra a cifra.</li></ul>
+        <div class="note trap"><b class="k">Dos capas, otra vez</b><p>Además de <code>write_enable</code>, el usuario necesita <b>permiso Unix de escritura</b> en la carpeta de destino. Si falla una, la subida falla (550).</p></div>
+      </div>
+      <div class="tw"><table>
+        <tr><th>umask</th><th>Archivo</th><th>Carpeta</th><th>Para qué</th></tr>
+        <tr><td><b>022</b></td><td>644 <code>rw-r--r--</code></td><td>755 <code>rwxr-xr-x</code></td><td>Los demás leen; solo el dueño escribe</td></tr>
+        <tr><td><b>077</b></td><td>600 <code>rw-------</code></td><td>700 <code>rwx------</code></td><td>Solo el dueño. <b>Valor de vsftpd si no escribes local_umask</b></td></tr>
+        <tr><td><b>002</b></td><td>664 <code>rw-rw-r--</code></td><td>775 <code>rwxrwxr-x</code></td><td>El grupo también escribe</td></tr>
+        <tr><td>033</td><td>644 (no 633)</td><td>744</td><td>Con dígitos impares no basta restar: se apagan bits</td></tr>
+      </table></div>
+    </div>
+  </div>
+
+  <div class="block" id="f-umasktrain">
+    <h3><span class="sid">práctica</span>Entrenador umask</h3>
+    <div class="train-q" id="um-q"></div>
+    <div class="row"><input type="text" id="um-ans" inputmode="numeric" autocomplete="off" aria-label="Permisos en octal" style="width:8em" placeholder="p. ej. 644"><button type="button" class="btn primary" id="um-check">Comprobar</button><button type="button" class="btn" id="um-show">Ver solución</button><button type="button" class="btn" id="um-next">Otro</button></div>
+    <div class="expl" id="um-expl" hidden></div>
+  </div>
+
+  <div class="block" id="f-conf">
+    <h3><span class="sid">4.3–4.5</span>/etc/vsftpd.conf de la práctica, línea a línea</h3>
+    <div data-ann="vsftpd"></div>
+  </div>
+
+  <div class="block" id="f-cliente">
+    <h3><span class="sid">4.6 · 4.7</span>El cliente ftp de terminal</h3>
+    <div class="grid2">
+      <div class="prose">
+        <p>Trabajas en <b>dos carpetas a la vez</b>: la <b>remota</b> (servidor) y la <b>local</b> (tu equipo). Las órdenes con <code>l</code> o <code>!</code> delante actúan en tu equipo. <code>get</code> = remota → local; <code>put</code> = local → remota.</p>
+        <pre class="code" data-file="Cliente Linux (sudo apt install ftp)">ftp ftp.practicas.local
+pwd            # carpeta remota
+!pwd           # carpeta local
+lcd ~/docs     # cambiar la local
+cd trabajos    # cambiar la remota
+binary         # siempre para PDF, imágenes, zip
+put notas.txt
+get informe.pdf
+prompt         # que mget/mput no pregunten
+mget *.txt
+passive        # activar/desactivar pasivo
+debug          # ver ---> PASV, ---> LIST…
+bye</pre>
+      </div>
+      <div class="prose">
+        <div class="tw"><table>
+          <tr><th>Orden</th><th>Qué hace</th></tr>
+          <tr><td><code>ls</code> · <code>dir</code></td><td>Lista la remota (<code>dir</code> con detalles)</td></tr>
+          <tr><td><code>mkdir</code> · <code>rmdir</code></td><td>Crea o borra carpeta remota (<code>rmdir</code> solo si está vacía)</td></tr>
+          <tr><td><code>delete</code> · <code>rename</code> · <code>size</code></td><td>Borra, renombra, tamaño en bytes</td></tr>
+          <tr><td><code>status</code></td><td>Estado: servidor, pasivo, binario…</td></tr>
+          <tr><td><code>open</code> · <code>close</code> · <code>bye</code></td><td>Conectar, desconectar, salir</td></tr>
+        </table></div>
+        <div class="note trap"><b class="k">ftp.exe de Windows</b><p>Solo modo <b>activo</b>, sin orden <code>passive</code>: con el firewall de Windows, el login va y <code>ls</code>/<code>get</code>/<code>put</code> fallan. Desde Windows usa el explorador (<code>ftp://servidor</code>), FileZilla o <code>curl.exe</code>, que van en pasivo.</p></div>
+        <div class="note trap"><b class="k">¿Dónde está lo descargado?</b><p>En la carpeta <b>local</b> desde la que lanzaste <code>ftp</code> (o la de <code>lcd</code>), no en Descargas. Compruébalo con <code>!pwd</code> y <code>!ls</code>.</p></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="block" id="f-codigos">
+    <h3><span class="sid">4.7</span>Códigos de respuesta</h3>
+    <div class="tw"><table>
+      <tr><th>Código</th><th>Significado</th></tr>
+      <tr><td><b>230</b></td><td>Login correcto</td></tr>
+      <tr><td><b>530</b></td><td>Login incorrecto (usuario o contraseña, o usuario vetado como root)</td></tr>
+      <tr><td><b>227</b> · <b>229</b></td><td>Puerto para el canal de datos (PASV · EPSV)</td></tr>
+      <tr><td><b>150</b></td><td>Empieza a enviar datos</td></tr>
+      <tr><td><b>226</b></td><td>Transferencia terminada; cierra el canal de datos</td></tr>
+      <tr><td><b>250</b></td><td>Orden de carpeta o archivo hecha (<code>cd</code>, <code>delete</code>, <code>rename</code>)</td></tr>
+      <tr><td><b>257</b></td><td>Respuesta a <code>pwd</code> y <code>mkdir</code>: nombre de carpeta</td></tr>
+      <tr><td><b>550</b></td><td>No se puede: no existe, sin permiso, o carpeta no vacía</td></tr>
+    </table></div>
+  </div>
+
+  <div class="block" id="f-diag">
+    <h3><span class="sid">4.8 · 4.9</span>Diagnóstico: servicio → control → datos</h3>
+    <div class="tw"><table>
+      <tr><th>Síntoma</th><th>Causa probable</th><th>Dónde mirar</th></tr>
+      <tr><td>No arranca tras un cambio</td><td>Error de sintaxis en vsftpd.conf</td><td><code>journalctl -u vsftpd</code></td></tr>
+      <tr><td>Login rechazado (530)</td><td>Credenciales, <code>local_enable=NO</code>, o usuario vetado</td><td>vsftpd.conf y las cuentas del sistema</td></tr>
+      <tr><td>500 OOPS … chroot()</td><td>chroot con carpeta escribible</td><td><code>allow_writeable_chroot=YES</code></td></tr>
+      <tr><td>Login bien, listar/descargar se cuelga</td><td>Firewall sin el rango pasivo, o cliente en modo activo</td><td>Reglas de firewall, <code>passive</code></td></tr>
+      <tr><td>No se puede subir (550)</td><td><code>write_enable=NO</code> o permisos Unix de la carpeta</td><td>vsftpd.conf y <code>ls -l</code></td></tr>
+    </table></div>
+    <div class="note key"><b class="k">Integración con DNS</b><p>El cliente resuelve <code>ftp.practicas.local</code>, conecta al 21, hace login y abre el canal de datos en pasivo. Para darlo por bueno hay que comprobar también <b>listar y transferir</b>, no solo el login.</p></div>
+  </div>
+</section>
+
+<!-- ============ T5 SSH ============ -->
+<section class="view ssh" id="v-ssh" data-view="ssh" hidden>
+  <div class="head topic-head">
+    <span class="eyebrow">Tema 5 · Acceso remoto · OpenSSH en Debian 13</span>
+    <h2>Acceso remoto seguro con SSH</h2>
+    <p class="lead">Administrar un servidor sin estar delante, cifrando todo y sustituyendo las contraseñas por claves. Es uno de los puntos de entrada más sensibles de un servidor: quien entra tiene casi todo el control.</p>
+  </div>
+  <div class="toc"><a href="#s-telnet">SSH y Telnet</a><a href="#s-inst">OpenSSH</a><a href="#s-conf">sshd_config</a><a href="#s-claves">Claves</a><a href="#s-cliente">Clientes y huella</a><a href="#s-scp">scp y sftp</a><a href="#s-tuneles">Túneles</a><a href="#s-tuntrain">Entrenador túneles</a><a href="#s-xrdp">xrdp</a><a href="#s-final">Configuración final</a></div>
+
+  <div class="block" id="s-telnet">
+    <h3><span class="sid">5.1</span>SSH frente a Telnet</h3>
+    <div class="grid2">
+      <div class="prose">
+        <p><b>SSH</b> (Secure Shell) abre una terminal en un equipo remoto con <b>todo cifrado</b>: comandos, contraseña o clave y datos. Puerto <b>22</b>. El cifrado es parte del diseño, no un añadido.</p>
+        <p><b>Telnet</b> hacía lo mismo pero <b>sin cifrar nada</b>: contraseña y comandos en texto plano para cualquiera que capture el tráfico.</p>
+      </div>
+      <div class="note key"><b class="k">El uso que le queda a Telnet</b><p>Como cliente TCP en bruto para <b>probar si un puerto responde</b>. Nunca para administrar.</p></div>
+    </div>
+  </div>
+
+  <div class="block" id="s-inst">
+    <h3><span class="sid">5.2</span>Instalar OpenSSH</h3>
+    <div class="grid2">
+      <pre class="code" data-file="Servidor Debian">sudo apt install openssh-server
+sudo systemctl status ssh
+sudo nano /etc/ssh/sshd_config
+sudo systemctl restart ssh</pre>
+      <div class="note trap"><b class="k">El servicio se llama ssh</b><p>El paquete es <code>openssh-server</code>, pero el servicio de systemd es <b><code>ssh</code></b>, no <code>openssh</code> ni <code>sshd</code>. Con <code>systemctl status openssh</code> no lo encuentra.</p></div>
+    </div>
+  </div>
+
+  <div class="block" id="s-conf">
+    <h3><span class="sid">5.2</span>/etc/ssh/sshd_config</h3>
+    <div data-ann="sshd1"></div>
+    <div class="note key"><b class="k">¿Por qué PermitRootLogin no?</b><p>root es el objetivo más valioso. Sin login directo, un atacante necesita además un usuario válido, y cada acción administrativa queda asociada con <code>sudo</code> a una persona real.</p></div>
+  </div>
+
+  <div class="block" id="s-claves">
+    <h3><span class="sid">5.3</span>Autenticación por clave pública</h3>
+    <div class="grid2">
+      <div class="prose">
+        <pre class="code" data-file="En el CLIENTE">ssh-keygen -t rsa -b 4096
+ssh-copy-id usuario@servidor.practicas.local</pre>
+        <ul><li><code>id_rsa</code>: clave <b>privada</b>. Nunca sale del equipo donde se generó.</li><li><code>id_rsa.pub</code>: clave <b>pública</b>. Se copia a los servidores.</li><li><code>ssh-copy-id</code> pide la contraseña <b>esa única vez</b> y añade la pública a las claves autorizadas del usuario.</li></ul>
+      </div>
+      <div class="prose">
+        <div class="note trap"><b class="k">La privada es una contraseña maestra</b><p>Quien la tenga se hace pasar por ti en todos los servidores con tu pública. No se copia a pendrives ni a otros equipos: un par de claves nuevo en cada equipo.</p></div>
+        <div class="note trap"><b class="k">El orden importa</b><p>Desactiva <code>PasswordAuthentication</code> solo <b>después</b> de comprobar con una conexión real que la clave funciona. Si no, puedes quedarte fuera de tu propio servidor.</p></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="block" id="s-cliente">
+    <h3><span class="sid">5.4</span>Clientes SSH y la huella digital</h3>
+    <div class="grid2">
+      <pre class="code" data-file="Windows 10 (PowerShell o cmd) y Linux: igual">ssh alumno1@servidor.practicas.local</pre>
+      <div class="prose">
+        <p>La primera vez pregunta si confías en la <b>huella digital</b> (fingerprint) del servidor y la guarda en «hosts conocidos».</p>
+        <div class="note trap"><b class="k">Huella cambiada</b><p>Si cambia de golpe en un servidor que ya conocías, sin haberlo reinstalado, puede ser un <b>ataque de intermediario</b>: se investiga antes de aceptar.</p></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="block" id="s-scp">
+    <h3><span class="sid">5.5</span>Transferencia segura: scp y sftp</h3>
+    <div class="grid2">
+      <pre class="code" data-file="Cliente">scp informe.txt alumno1@servidor.practicas.local:/home/alumno1/   # subir
+scp alumno1@servidor.practicas.local:/home/alumno1/informe.txt .  # bajar aquí
+sftp alumno1@servidor.practicas.local   # sesión: ls, get, put, bye</pre>
+      <div class="prose">
+        <p><b>scp</b>: una copia en una sola orden. <b>sftp</b>: sesión interactiva como FTP, pero cifrada. El <code>.</code> final es «aquí, en mi carpeta actual».</p>
+        <p>Reutilizan la autenticación de SSH: con la clave ya copiada, no piden contraseña. Para datos sensibles, mejor que FTP, que va en claro.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="block" id="s-tuneles">
+    <h3><span class="sid">5.6</span>Túneles SSH (reenvío de puertos)</h3>
+    <p class="prose">Una conexión SSH al 22 puede llevar <b>dentro</b> otras conexiones, cifradas. Sirve para llegar a servicios que solo escuchan en <code>127.0.0.1</code> del servidor, cifrar protocolos que no lo están y atravesar un firewall que solo deja el 22.</p>
+    <div class="tw"><table>
+      <tr><th>Tipo</th><th>Orden</th><th>El puerto se abre en…</th><th>La conexión final la hace…</th></tr>
+      <tr><td><b>Local -L</b></td><td><code>ssh -L 9000:localhost:8000 alumno@192.168.77.5</code></td><td><b>Tu equipo</b> (<code>localhost:9000</code>)</td><td>El <b>servidor</b>, hacia su <code>localhost:8000</code></td></tr>
+      <tr><td><b>Remoto -R</b></td><td><code>ssh -R 9000:localhost:3000 alumno@192.168.77.5</code></td><td>El <b>servidor</b> (<code>localhost:9000</code>)</td><td><b>Tu equipo</b>, hacia su <code>localhost:3000</code></td></tr>
+      <tr><td><b>Dinámico -D</b></td><td><code>ssh -D 1080 -N alumno@192.168.77.5</code></td><td>Tu equipo, como <b>proxy SOCKS</b></td><td>El servidor, hacia donde pidas</td></tr>
+    </table></div>
+    <div class="grid2">
+      <div class="prose">
+        <h4>Cómo leer un -L</h4>
+        <p><code>9000</code> se abre en tu equipo · <code>localhost:8000</code> es el destino <b>visto desde el servidor</b> (ese localhost es el servidor) · <code>alumno@192.168.77.5</code> es por donde pasa. En tu navegador: <code>http://localhost:9000</code>.</p>
+        <p>El destino puede ser otra máquina: <code>ssh -L 9001:192.168.77.20:80 …</code>. La 192.168.77.20 ve llegar la conexión desde el servidor.</p>
+        <p><code>-N</code> sin terminal (solo túnel) · <code>-f</code> en segundo plano · puertos locales &gt; 1024 sin ser root · <code>ss -tlnp | grep 9000</code> para comprobarlo.</p>
+      </div>
+      <div class="prose">
+        <div class="note trap"><b class="k">Trampas</b><p>El túnel <b>no abre puertos en el firewall</b> y <b>vive solo mientras la sesión ssh esté abierta</b>. Un <code>-R</code> por defecto solo escucha en <code>127.0.0.1</code> del servidor (<code>GatewayPorts no</code>): se prueba desde el propio servidor.</p></div>
+        <div class="tw"><table>
+          <tr><th>Directiva de sshd_config</th><th>Qué controla</th></tr>
+          <tr><td><code>AllowTcpForwarding yes/no</code></td><td>Permite o prohíbe los túneles (por defecto yes)</td></tr>
+          <tr><td><code>GatewayPorts no</code></td><td>Los <code>-R</code> solo en el localhost del servidor</td></tr>
+          <tr><td><code>PermitOpen host:puerto</code></td><td>Limita a qué destinos llega un <code>-L</code></td></tr>
+        </table></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="block" id="s-tuntrain">
+    <h3><span class="sid">práctica</span>Entrenador de túneles</h3>
+    <div class="q" id="tun-q"></div>
+    <div class="row"><button type="button" class="btn" id="tun-next">Otro caso</button><span class="muted" id="tun-score"></span></div>
+  </div>
+
+  <div class="block" id="s-xrdp">
+    <h3><span class="sid">5.7</span>Escritorio remoto gráfico: xrdp</h3>
+    <div class="grid2">
+      <div class="prose">
+        <pre class="code" data-file="Servidor Debian">sudo apt install xrdp
+sudo systemctl status xrdp</pre>
+        <p>Implementa <b>RDP</b> (el protocolo del Escritorio remoto de Windows) en Linux. Desde Windows: <b>Conexión a Escritorio remoto</b> con la IP o nombre. Puerto <b>3389</b>.</p>
+      </div>
+      <div class="prose">
+        <div class="note trap"><b class="k">Necesita entorno gráfico</b><p>Un Debian en modo consola no tiene escritorio que mostrar: conexión fallida o pantalla negra. Hay que instalar antes un escritorio ligero.</p></div>
+        <div class="note key"><b class="k">Con túnel</b><p><code>ssh -L 13389:localhost:3389 alumno@192.168.77.5</code> y en Escritorio remoto conectas a <code>localhost:13389</code>: el 3389 no queda abierto a la red.</p></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="block" id="s-final">
+    <h3><span class="sid">5.7</span>Configuración final segura</h3>
+    <div data-ann="sshd2"></div>
+    <div class="note key"><b class="k">Camino completo</b><p>Resolver <code>servidor.practicas.local</code> con el DNS → conectar al 22 → autenticarse con la clave privada sin que se pida contraseña. Y no aplicar los dos cambios de golpe: primero probar la clave.</p></div>
+  </div>
+</section>
+
+<!-- ============ ERRORES 2 ============ -->
+<section class="view" id="v-errores2" data-view="errores2" hidden>
+  <div class="head">
+    <span class="eyebrow">Práctica · 2.º examen</span>
+    <h2>Encuentra el error</h2>
+    <p class="lead">Toca las líneas que están mal y pulsa <b>Comprobar</b>. Verde: acertaste. Rojo: había un error y no lo marcaste. Tachado: marcaste una línea que estaba bien.</p>
+  </div>
+  <div class="row"><div class="segc" id="err2-filter" role="group" aria-label="Filtrar por tema"><button type="button" data-f="all" aria-pressed="true">Todos</button><button type="button" data-f="http" aria-pressed="false">HTTP</button><button type="button" data-f="ftp" aria-pressed="false">FTP</button><button type="button" data-f="ssh" aria-pressed="false">SSH</button></div><span class="muted" id="err2-score"></span></div>
+  <div id="err2-list" style="display:grid;gap:20px"></div>
+</section>
+
+<!-- ============ ESCRIBIR 2 ============ -->
+<section class="view" id="v-escribir2" data-view="escribir2" hidden>
+  <div class="head">
+    <span class="eyebrow">Práctica · de memoria</span>
+    <h2>Escribe el archivo</h2>
+    <p class="lead">Escribe sin mirar. <b>Corregir</b> revisa las piezas que se van a buscar en el examen; después compara con la solución.</p>
+  </div>
+  <div id="w2-list" style="display:grid;gap:20px"></div>
+</section>
+
+<!-- ============ COMANDOS 2 ============ -->
+<section class="view" id="v-comandos2" data-view="comandos2" hidden>
+  <div class="head">
+    <span class="eyebrow">Chuleta</span>
+    <h2>Comandos del 2.º examen</h2>
+    <p class="lead">Apache2, vsftpd, el cliente ftp y SSH, con para qué sirve cada uno.</p>
+  </div>
+  <div class="row"><input type="text" id="cmd2-q" placeholder="Buscar: a2ensite, passive, ssh-copy-id…" aria-label="Buscar comando" style="flex:1;min-width:180px"><div class="segc" id="cmd2-filter" role="group" aria-label="Filtrar"><button type="button" data-f="all" aria-pressed="true">Todos</button><button type="button" data-f="http" aria-pressed="false">HTTP</button><button type="button" data-f="ftp" aria-pressed="false">FTP</button><button type="button" data-f="ssh" aria-pressed="false">SSH</button></div></div>
+  <div id="cmd2-list"></div>
+</section>
+
+<!-- ============ TEST 2 ============ -->
+<section class="view" id="v-test2" data-view="test2" hidden>
+  <div class="head">
+    <span class="eyebrow">Autoevaluación · 2.º examen</span>
+    <h2>Test de HTTP, FTP y acceso remoto</h2>
+    <p class="lead">Por defecto, nivel <b>Examen</b>: casos prácticos y opciones que se parecen. El nivel <b>Básico</b> tiene las preguntas del curso. Cada respuesta trae su explicación y los fallos se guardan en este navegador.</p>
+  </div>
+  <div id="test-sri2"></div>
+</section>
+
 
 <!-- ============ SEGURIDAD · RESUMEN ============ -->
 <section class="view seg" id="v-seg" data-view="seg" hidden>
@@ -2223,6 +2922,99 @@ const BANK = [{"t": 0, "s": "0.1 Capas: por qué un mensaje no viaja de un salto
 
 /* ---------- archivos anotados ---------- */
 const ANN = {
+ap80:{file:'/etc/apache2/sites-available/practicas.conf',rows:[
+ ['<VirtualHost *:80>','Abre una web. * = cualquier IP del servidor; :80 = peticiones al puerto 80.'],
+ ['    ServerName web.practicas.local','El nombre de la web. Apache lo compara con la cabecera Host.'],
+ ['    DocumentRoot /var/www/practicas','Carpeta de los archivos. /index.html → /var/www/practicas/index.html'],
+ ['    <Directory /var/www/practicas>','Reglas para esa carpeta y todo lo que hay dentro.'],
+ ['        AllowOverride None','No hace caso a archivos .htaccess: todo se configura aquí.'],
+ ['        Require all granted','Deja entrar a cualquiera (autorización de Apache).'],
+ ['    </Directory>','Cierra el bloque Directory.'],
+ ['</VirtualHost>','Cierra la web. Si falta un cierre, Apache no arranca.']]},
+vh1:{file:'/etc/apache2/sites-available/practicas.conf',rows:[
+ ['<VirtualHost *:80>','Mismo puerto que la otra web.'],
+ ['    ServerName web.practicas.local','Lo único que la distingue.'],
+ ['    DocumentRoot /var/www/practicas','Su carpeta.'],
+ ['</VirtualHost>','']]},
+vh2:{file:'/etc/apache2/sites-available/otro.conf',rows:[
+ ['<VirtualHost *:80>','Otro archivo, otra web.'],
+ ['    ServerName otro.practicas.local','Otro nombre (registro en la zona DNS).'],
+ ['    DocumentRoot /var/www/otro','Otra carpeta.'],
+ ['</VirtualHost>','']]},
+ap443:{file:'/etc/apache2/sites-available/practicas.conf (debajo del bloque :80)',rows:[
+ ['<VirtualHost *:443>','Peticiones al puerto de HTTPS. Misma web, mismo archivo.'],
+ ['    ServerName web.practicas.local','El mismo nombre que en el 80 (y que el Common Name).'],
+ ['    DocumentRoot /var/www/practicas','La misma carpeta.'],
+ ['    SSLEngine on','Activa el cifrado TLS. Sin esto, el 443 hablaría HTTP en claro.'],
+ ['    SSLCertificateFile /etc/ssl/certs/practicas.crt','El certificado (público) que se enseña al navegador.'],
+ ['    SSLCertificateKeyFile /etc/ssl/private/practicas.key','Su clave privada.'],
+ ['</VirtualHost>','']]},
+apredir:{file:'/etc/apache2/sites-available/practicas.conf (el bloque :80 queda así)',rows:[
+ ['<VirtualHost *:80>',''],
+ ['    ServerName web.practicas.local',''],
+ ['    Redirect permanent / https://web.practicas.local/','permanent = 301 · / = todo el sitio · a dónde, terminando en / para que encajen las rutas.'],
+ ['</VirtualHost>','Sin DocumentRoot: no sirve archivos, solo redirige.']]},
+apauth:{file:'/etc/apache2/sites-available/practicas.conf (dentro del bloque :443)',rows:[
+ ['<Directory /var/www/practicas/admin>','Solo esa carpeta (y lo que tenga dentro).'],
+ ['    AuthType Basic','Autenticación básica: la ventanita de usuario y contraseña.'],
+ ['    AuthName "Zona restringida"','Texto de la ventanita. Entre comillas porque tiene espacios.'],
+ ['    AuthUserFile /etc/apache2/.htpasswd','Dónde comprueba los usuarios. Fuera del DocumentRoot.'],
+ ['    Require valid-user','Solo entra quien esté en ese archivo (sustituye a Require all granted).'],
+ ['</Directory>','']]},
+apfull:{file:'/etc/apache2/sites-available/practicas.conf',rows:[
+ ['# web.practicas.local · HTTP: todo se redirige a HTTPS','Los # son comentarios.'],
+ ['<VirtualHost *:80>',''],
+ ['    ServerName web.practicas.local',''],
+ ['    Redirect permanent / https://web.practicas.local/','301 a la misma ruta en https.'],
+ ['</VirtualHost>',''],
+ ['',''],
+ ['# web.practicas.local · HTTPS: la web de verdad',''],
+ ['<VirtualHost *:443>',''],
+ ['    ServerName web.practicas.local',''],
+ ['    DocumentRoot /var/www/practicas',''],
+ ['',''],
+ ['    SSLEngine on','Las tres SSL, obligatorias.'],
+ ['    SSLCertificateFile /etc/ssl/certs/practicas.crt',''],
+ ['    SSLCertificateKeyFile /etc/ssl/private/practicas.key',''],
+ ['',''],
+ ['    <Directory /var/www/practicas>','Toda la web: abierta.'],
+ ['        AllowOverride None',''],
+ ['        Require all granted',''],
+ ['    </Directory>',''],
+ ['',''],
+ ['    <Directory /var/www/practicas/admin>','La carpeta admin: con contraseña.'],
+ ['        AuthType Basic',''],
+ ['        AuthName "Zona restringida"',''],
+ ['        AuthUserFile /etc/apache2/.htpasswd',''],
+ ['        Require valid-user',''],
+ ['    </Directory>',''],
+ ['</VirtualHost>','Luego: configtest y reload.']]},
+acclog:{file:'Una línea de /var/log/apache2/access.log',rows:[
+ ['192.168.77.10','IP del cliente'],
+ ['- -','(identidad y usuario, vacíos)'],
+ ['[13/Aug/2026:10:15:32 +0200]','Fecha y hora'],
+ ['"GET /index.html HTTP/1.1"','Petición: método, recurso, versión'],
+ ['200','Código de estado'],
+ ['1234','Tamaño de la respuesta en bytes']]},
+vsftpd:{file:'/etc/vsftpd.conf',rows:[
+ ['anonymous_enable=NO','Sin acceso anónimo (lo recomendado).'],
+ ['local_enable=YES','Entran los usuarios de Linux con su contraseña de Linux.'],
+ ['write_enable=YES','Permite subir, borrar y renombrar (además hace falta permiso Unix).'],
+ ['local_umask=022','Archivos nuevos 644, carpetas 755. Sin esta línea: 077.'],
+ ['chroot_local_user=YES','Encierra a cada usuario en su carpeta.'],
+ ['allow_writeable_chroot=YES','Evita el 500 OOPS si la carpeta del usuario es suya y escribible.'],
+ ['pasv_enable=YES','Modo pasivo activado.'],
+ ['pasv_min_port=40000','Primer puerto del rango de datos.'],
+ ['pasv_max_port=40100','Último. En el firewall: 21 + 40000–40100.']]},
+sshd1:{file:'/etc/ssh/sshd_config (al empezar)',rows:[
+ ['Port 22','Puerto de SSH.'],
+ ['PermitRootLogin no','Nadie entra directamente como root: usuario normal + sudo.'],
+ ['PasswordAuthentication yes','Todavía se permite contraseña, hasta que funcione la clave.']]},
+sshd2:{file:'/etc/ssh/sshd_config (final)',rows:[
+ ['Port 22',''],
+ ['PermitRootLogin no','Sin root directo.'],
+ ['PasswordAuthentication no','Solo clave pública: adiós a la fuerza bruta. Solo tras probar la clave.'],
+ ['AllowTcpForwarding no','(Opcional) Prohíbe los túneles si el administrador lo decide.']]},
 default:{file:'/etc/default/isc-dhcp-server',rows:[
  ['INTERFACESv4="enp0s3"','La interfaz donde escucha. Pon la que veas en ip a (enp0s3 es típica en VirtualBox).'],
  ['INTERFACESv6=""','IPv6 vacío: no lo usamos.']]},
@@ -2318,8 +3110,8 @@ document.querySelectorAll('pre.code[data-file]').forEach(pre=>{
 });
 
 /* ---------- navegación ---------- */
-const VIEWS=['inicio','sri','t0','dhcp','dns','errores','escribir','comandos','test','seg','ud1','ud2','sai','formulas','calculos','seg-test','sor','gpo','herencia','derechos','cuotas','supuestos','sor-rutas','sor-test'];
-const SUBJ=v=>v==='inicio'?null:(['seg','ud1','ud2','sai','formulas','calculos','seg-test'].includes(v)?'seg':['sor','gpo','herencia','derechos','cuotas','supuestos','sor-rutas','sor-test'].includes(v)?'sor':'sri');
+const VIEWS=['inicio','sri','t0','dhcp','dns','errores','escribir','comandos','test','seg','ud1','ud2','sai','formulas','calculos','seg-test','sor','gpo','herencia','derechos','cuotas','supuestos','sor-rutas','sor-test','sri2','http','ftp','ssh','errores2','escribir2','comandos2','test2'];
+const SUBJ=v=>v==='inicio'?null:['sri2','http','ftp','ssh','errores2','escribir2','comandos2','test2'].includes(v)?'sri2':(['seg','ud1','ud2','sai','formulas','calculos','seg-test'].includes(v)?'seg':['sor','gpo','herencia','derechos','cuotas','supuestos','sor-rutas','sor-test'].includes(v)?'sor':'sri');
 function route(){
   const h=(location.hash||'#inicio').slice(1);
   let view=VIEWS.includes(h)?h:null, anchor=null;
@@ -2328,8 +3120,9 @@ function route(){
   const subj=SUBJ(view);
   document.querySelector('nav.tabs').hidden=!subj;
   document.querySelectorAll('nav.tabs a').forEach(a=>{a.hidden=a.dataset.subj!==subj; a.setAttribute('aria-current',a.getAttribute('href')==='#'+view?'page':'false');});
-  document.querySelectorAll('nav.subj a').forEach(a=>a.setAttribute('aria-current',a.dataset.subj===subj?'page':'false'));
-  document.title=subj==='sor'?'Sistemas Operativos en Red · Repaso 2.º SMR':subj==='seg'?'Seguridad · Repaso 2.º SMR':subj==='sri'?'Servicios en Red · Repaso 2.º SMR':'Repaso 2.º SMR';
+  document.querySelectorAll('nav.subj a').forEach(a=>a.setAttribute('aria-current',(a.dataset.subj===subj||(subj==='sri2'&&a.dataset.subj==='sri'))?'page':'false'));
+  {const sw=document.querySelector('nav.exam-sw'); sw.hidden=!(subj==='sri'||subj==='sri2'); sw.querySelectorAll('a').forEach(a=>a.setAttribute('aria-current',a.dataset.ex===subj?'page':'false'));}
+  document.title=subj==='sor'?'Sistemas Operativos en Red · Repaso 2.º SMR':subj==='seg'?'Seguridad · Repaso 2.º SMR':subj==='sri2'?'Servicios en Red · Examen 2 · Repaso 2.º SMR':subj==='sri'?'Servicios en Red · Repaso 2.º SMR':'Repaso 2.º SMR';
   const cur=document.querySelector('nav.tabs a[aria-current="page"]'); if(cur) cur.scrollIntoView({block:'nearest',inline:'nearest'});
   if(anchor){ requestAnimationFrame(()=>{const y=anchor.getBoundingClientRect().top+scrollY-document.querySelector('header.top').offsetHeight-12; scrollTo(0,y);}); } else scrollTo(0,0);
 }
@@ -3281,6 +4074,315 @@ makeTest(document.getElementById('test-sor'), {
 });
 
 route();
+
+/* ================= SERVICIOS EN RED · 2.º EXAMEN ================= */
+
+/* ---------- entrenador URL ---------- */
+(function(){
+  const BASES=['http://web.practicas.local/ciclo/smr/index.html','http://web.practicas.local/fotos/2026/viaje.html','https://intranet.practicas.local/docs/tema3/apuntes.html','http://web.practicas.local/a/b/c/pagina.html'];
+  const HREFS=['contacto.html','fotos/patio.jpg','../index.html','../../img/logo.png','/img/logo.png','#horario','//otro.practicas.local/','./notas.txt','../tema4/','/','?tema=oscuro'];
+  let cur=null, answered=false;
+  const q=document.getElementById('url-q'), a=document.getElementById('url-ans'), ex=document.getElementById('url-expl');
+  function next(){const b=pick(BASES), h=pick(HREFS); cur={b,h,r:new URL(h,b).href}; answered=false; q.innerHTML='<p>Estás en <code>'+esc(b)+'</code> y pulsas un enlace con <code>href="'+esc(h)+'"</code>. Escribe la URL completa.</p>'; a.value=''; a.className=''; ex.hidden=true;}
+  const why=h=>h.startsWith('//')?'Empieza por //: otro servidor con el mismo esquema.':h.startsWith('/')?'Empieza por /: desde la raíz del sitio.':h.startsWith('#')?'Solo un fragmento: la misma página.':h.startsWith('?')?'Solo una consulta: la misma ruta con otros parámetros.':h.startsWith('../')?'Cada ../ sube una carpeta desde la de la página.':'Sin barra delante: en la misma carpeta que la página.';
+  document.getElementById('url-check').addEventListener('click',()=>{let v=a.value.trim(); if(!v){return;} let ok=false; try{ok=new URL(v).href===cur.r;}catch(e){} a.className=ok?'ok':'ko'; ex.hidden=false; ex.innerHTML='<b>'+(ok?'Correcto. ':'No. ')+'</b><code>'+esc(cur.r)+'</code>. '+why(cur.h);});
+  document.getElementById('url-show').addEventListener('click',()=>{ex.hidden=false; ex.innerHTML='<code>'+esc(cur.r)+'</code>. '+why(cur.h);});
+  document.getElementById('url-next').addEventListener('click',next);
+  a.addEventListener('keydown',e=>{if(e.key==='Enter')document.getElementById('url-check').click();});
+  next();
+})();
+/* el estilo ok/ko del input */
+(function(){const s=document.createElement('style'); s.textContent='#url-ans.ok,#pasv-ans.ok,#um-ans.ok{border-color:var(--ok);background:var(--ok-soft)}#url-ans.ko,#pasv-ans.ko,#um-ans.ko{border-color:var(--bad);background:var(--bad-soft)}'; document.head.appendChild(s);})();
+
+/* ---------- entrenador PASV ---------- */
+(function(){
+  let cur=null;
+  const q=document.getElementById('pasv-q'), a=document.getElementById('pasv-ans'), u=document.getElementById('pasv-unit'), ex=document.getElementById('pasv-expl');
+  function next(){
+    const port=40000+Math.floor(Math.random()*101), p1=Math.floor(port/256), p2=port%256, ip=[192,168,77,pick([5,6,10,20])];
+    if(Math.random()<0.6){ cur={k:'port',ans:String(port),x:p1+' × 256 + '+p2+' = '+(p1*256)+' + '+p2+' = <b>'+port+'</b>. La IP son los cuatro primeros: '+ip.join('.')+'.'}; q.innerHTML='<p>El servidor contesta <code>227 Entering Passive Mode ('+ip.join(',')+','+p1+','+p2+')</code>. ¿A qué puerto abre el cliente el canal de datos?</p>'; u.textContent='puerto'; }
+    else { cur={k:'pair',ans:p1+','+p2,x:port+' ÷ 256 = '+p1+' (parte entera) → '+p1+' × 256 = '+(p1*256)+'; resto '+port+' − '+(p1*256)+' = '+p2+'. Respuesta: <b>('+ip.join(',')+','+p1+','+p2+')</b>.'}; q.innerHTML='<p>El servidor va a usar el puerto <b>'+port+'</b> en '+ip.join('.')+'. ¿Qué dos últimos números pone en la respuesta 227?</p>'; u.textContent='escribe los dos, separados por coma'; }
+    a.value=''; a.className=''; ex.hidden=true;
+  }
+  document.getElementById('pasv-check').addEventListener('click',()=>{const v=a.value.replace(/\s/g,''); const ok=v===cur.ans; a.className=ok?'ok':'ko'; ex.hidden=false; ex.innerHTML='<b>'+(ok?'Correcto. ':'No. ')+'</b>'+cur.x;});
+  document.getElementById('pasv-show').addEventListener('click',()=>{ex.hidden=false; ex.innerHTML=cur.x;});
+  document.getElementById('pasv-next').addEventListener('click',next);
+  a.addEventListener('keydown',e=>{if(e.key==='Enter')document.getElementById('pasv-check').click();});
+  next();
+})();
+
+/* ---------- entrenador umask ---------- */
+(function(){
+  const rwx=n=>['r','w','x'].map((c,i)=>(n>>(2-i))&1?c:'-').join('');
+  const oct=v=>v.toString(8).padStart(3,'0');
+  let cur=null;
+  const q=document.getElementById('um-q'), a=document.getElementById('um-ans'), ex=document.getElementById('um-expl');
+  function next(){
+    const m=pick(['022','077','002','027','007','033','026']), isDir=Math.random()<0.45, base=isDir?0o777:0o666, mv=parseInt(m,8), res=base&~mv;
+    const d=oct(res);
+    cur={ans:d, x:(isDir?'Una carpeta parte de 777':'Un archivo parte de 666')+' y la umask '+m+' apaga esos bits: '+oct(base)+' → <b>'+d+'</b> ('+rwx(res>>6)+rwx((res>>3)&7)+rwx(res&7)+').'+(/[13579]/.test(m)&&!isDir?' Con dígitos impares no basta restar: se apagan bits que ya estaban apagados.':'')};
+    q.innerHTML='<p>vsftpd tiene <code>local_umask='+m+'</code>. Un usuario crea por FTP '+(isDir?'una <b>carpeta</b>':'un <b>archivo</b>')+'. ¿Con qué permisos queda, en octal?</p>';
+    a.value=''; a.className=''; ex.hidden=true;
+  }
+  document.getElementById('um-check').addEventListener('click',()=>{const ok=a.value.trim()===cur.ans; a.className=ok?'ok':'ko'; ex.hidden=false; ex.innerHTML='<b>'+(ok?'Correcto. ':'No. ')+'</b>'+cur.x;});
+  document.getElementById('um-show').addEventListener('click',()=>{ex.hidden=false; ex.innerHTML=cur.x;});
+  document.getElementById('um-next').addEventListener('click',next);
+  a.addEventListener('keydown',e=>{if(e.key==='Enter')document.getElementById('um-check').click();});
+  next();
+})();
+
+/* ---------- entrenador túneles ---------- */
+(function(){
+  const T=[
+   ['Desde tu equipo quieres abrir en el navegador el panel que el servidor 192.168.77.5 solo tiene en su localhost:8000, usando el puerto 9000 de tu equipo.',['ssh -L 9000:localhost:8000 alumno@192.168.77.5','ssh -R 9000:localhost:8000 alumno@192.168.77.5','ssh -L 8000:localhost:9000 alumno@192.168.77.5','ssh -D 9000 alumno@192.168.77.5'],'Túnel local: el puerto se abre en tu equipo (9000) y el servidor conecta a su localhost:8000. Luego abres http://localhost:9000.'],
+   ['Desde el servidor 192.168.77.5 quieres probar una aplicación que tienes en tu equipo en el puerto 3000, a través del puerto 9000 del servidor.',['ssh -R 9000:localhost:3000 alumno@192.168.77.5','ssh -L 9000:localhost:3000 alumno@192.168.77.5','ssh -R 3000:localhost:9000 alumno@192.168.77.5','ssh -D 3000 alumno@192.168.77.5'],'Túnel remoto: el puerto (9000) se abre en el servidor y la conexión final la hace tu equipo hacia su localhost:3000. Se prueba desde el propio servidor.'],
+   ['Quieres navegar con Firefox como si estuvieras en el servidor, para cualquier web.',['ssh -D 1080 -N alumno@192.168.77.5','ssh -L 1080:localhost:80 alumno@192.168.77.5','ssh -R 1080:localhost:80 alumno@192.168.77.5','ssh -X alumno@192.168.77.5'],'Dinámico: un proxy SOCKS en tu equipo (puerto 1080). En Firefox, SOCKS v5 en 127.0.0.1:1080.'],
+   ['Quieres conectarte con Escritorio remoto al xrdp del servidor sin dejar el 3389 abierto a la red.',['ssh -L 13389:localhost:3389 alumno@192.168.77.5 y conectar a localhost:13389','ssh -R 13389:localhost:3389 alumno@192.168.77.5 y conectar a 192.168.77.5:13389','Abrir el 3389 en el firewall y conectar a 192.168.77.5','ssh -D 3389 alumno@192.168.77.5'],'Túnel local hacia el 3389 del servidor: solo viaja el 22 por la red.'],
+   ['Quieres ver la web de 192.168.77.20 (que tú no alcanzas, pero el servidor 192.168.77.5 sí) en el puerto 9001 de tu equipo.',['ssh -L 9001:192.168.77.20:80 alumno@192.168.77.5','ssh -L 9001:localhost:80 alumno@192.168.77.20','ssh -R 9001:192.168.77.20:80 alumno@192.168.77.5','ssh -L 80:192.168.77.20:9001 alumno@192.168.77.5'],'El destino del -L se ve desde el servidor: 192.168.77.20:80. Esa máquina verá llegar la conexión desde 192.168.77.5.'],
+   ['Has lanzado ssh -L 9000:localhost:8000 alumno@192.168.77.5. ¿Qué escribes en tu navegador?',['http://localhost:9000','http://localhost:8000','http://192.168.77.5:9000','http://192.168.77.5:8000'],'El 9000 se abre en tu equipo. El localhost:8000 es el del servidor.'],
+   ['El túnel funcionaba y has cerrado la terminal donde lanzaste ssh. ¿Qué pasa con el puerto 9000?',['Desaparece: el túnel vive solo mientras la sesión está abierta','Sigue abierto hasta reiniciar','Queda abierto en el firewall','Se convierte en un túnel dinámico'],'Para dejarlo en segundo plano se usa -f -N.'],
+   ['El administrador quiere prohibir los túneles en su servidor.',['AllowTcpForwarding no en sshd_config y reiniciar ssh','GatewayPorts no','PermitRootLogin no','PasswordAuthentication no'],'GatewayPorts solo controla dónde escuchan los -R.']
+  ];
+  let order=shuf(T.map((_,i)=>i)), i=0, ok=0, done=0;
+  const box=document.getElementById('tun-q');
+  function render(){
+    const t=T[order[i]], o=shuf(t[1].map((_,k)=>k));
+    box.className='q ssh';
+    box.innerHTML='<h3>'+esc(t[0])+'</h3><div class="opts">'+o.map((k,n)=>'<button type="button" data-k="'+k+'"><b>'+'ABCD'[n]+'</b><span><code>'+esc(t[1][k])+'</code></span></button>').join('')+'</div><div class="expl" hidden></div>';
+    box.querySelectorAll('.opts button').forEach(b=>b.addEventListener('click',()=>{
+      const good=+b.dataset.k===0; done++; if(good)ok++;
+      box.querySelectorAll('.opts button').forEach(x=>{x.disabled=true; if(+x.dataset.k===0)x.classList.add('right');}); if(!good)b.classList.add('wrong');
+      const e=box.querySelector('.expl'); e.hidden=false; e.innerHTML='<b>'+(good?'Correcto. ':'No. ')+'</b>'+esc(t[2]);
+      document.getElementById('tun-score').textContent=ok+' de '+done+' bien';
+    }));
+  }
+  document.getElementById('tun-next').addEventListener('click',()=>{i++; if(i>=T.length){i=0;order=shuf(order);} render();});
+  render();
+})();
+
+/* ---------- encuentra el error (genérico) ---------- */
+function makeErrs(listId, filterId, scoreId, DATA, labels){
+  let flt='all'; const done={};
+  function render(){
+    const list=document.getElementById(listId); list.innerHTML='';
+    DATA.forEach((e,idx)=>{
+      if(flt!=='all'&&e.t!==flt) return;
+      const b=document.createElement('div'); b.className='block '+e.t;
+      b.innerHTML='<h3><span class="sid">'+labels[e.t]+' · '+(idx+1)+'</span>'+esc(e.title)+'</h3><p class="muted">'+esc(e.ctx)+'</p><div class="eyebrow">'+esc(e.file)+'</div><div class="bug-lines"></div><div class="row"><button type="button" class="btn primary">Comprobar</button><button type="button" class="btn">Reiniciar</button><span class="muted">Errores: '+Object.keys(e.bad).length+'</span></div><div class="verdict" hidden></div>';
+      const box=b.querySelector('.bug-lines'), sel=new Set();
+      e.lines.forEach((l,i)=>{const bt=document.createElement('button'); bt.type='button'; bt.innerHTML='<span>'+(i+1)+'</span><span>'+(esc(l)||' ')+'</span>'; bt.setAttribute('aria-pressed','false');
+        bt.addEventListener('click',()=>{if(b.dataset.done)return; sel.has(i)?sel.delete(i):sel.add(i); bt.classList.toggle('sel'); bt.setAttribute('aria-pressed',sel.has(i));}); box.appendChild(bt);});
+      const [chk,reset]=b.querySelectorAll('.row button'), v=b.querySelector('.verdict');
+      chk.addEventListener('click',()=>{
+        b.dataset.done='1'; let hit=0,fp=0;
+        box.querySelectorAll('button').forEach((bt,i)=>{bt.classList.remove('sel'); const bad=i in e.bad;
+          if(bad&&sel.has(i)){bt.classList.add('hit');hit++;} else if(bad){bt.classList.add('miss');} else if(sel.has(i)){bt.classList.add('fp');fp++;}});
+        const tot=Object.keys(e.bad).length;
+        v.hidden=false; v.innerHTML='<b>'+(hit===tot&&fp===0?'Perfecto: '+hit+' de '+tot:hit+' de '+tot+' errores encontrados'+(fp?', '+fp+' línea(s) bien marcadas como error':''))+'</b><ul>'+Object.entries(e.bad).map(([i,t])=>'<li><b>Línea '+(+i+1)+':</b> '+esc(t)+'</li>').join('')+'</ul>';
+        done[idx]=hit===tot&&fp===0; const n=Object.values(done).filter(Boolean).length; document.getElementById(scoreId).textContent='Perfectos: '+n+' de '+DATA.length; chk.disabled=true;
+      });
+      reset.addEventListener('click',()=>{delete b.dataset.done; sel.clear(); box.querySelectorAll('button').forEach(bt=>{bt.className='';bt.setAttribute('aria-pressed','false')}); v.hidden=true; chk.disabled=false;});
+      list.appendChild(b);
+    });
+  }
+  document.querySelectorAll('#'+filterId+' button').forEach(bt=>bt.addEventListener('click',()=>{flt=bt.dataset.f; document.querySelectorAll('#'+filterId+' button').forEach(x=>x.setAttribute('aria-pressed',x===bt)); render();}));
+  render();
+}
+const LBL2={http:'HTTP',ftp:'FTP',ssh:'SSH'};
+makeErrs('err2-list','err2-filter','err2-score',[
+{t:'http',title:'Apache no arranca',ctx:'Primera web: web.practicas.local en /var/www/practicas.',file:'/etc/apache2/sites-available/practicas.conf',
+ lines:['<VirtualHost *:80>','    ServerName web.practicas.local','    DocumentRoot /var/www/practicas','    <Directory /var/www/practicas>','        AllowOverride None','        Require all granted','    <Directory>','</VirtualHost>'],
+ bad:{6:'El bloque se cierra con </Directory>, con barra. Tal como está abre otro bloque y Apache no arranca (configtest lo detecta).'}},
+{t:'http',title:'El HTTPS no funciona',ctx:'Bloque HTTPS de web.practicas.local. Certificado en /etc/ssl/certs/practicas.crt y clave en /etc/ssl/private/practicas.key.',file:'/etc/apache2/sites-available/practicas.conf',
+ lines:['<VirtualHost *:80>','    ServerName web.practicas.local','    DocumentRoot /var/www/practicas','    SSLEngine on','    SSLCertificateFile /etc/ssl/private/practicas.key','    SSLCertificateKeyFile /etc/ssl/certs/practicas.crt','</VirtualHost>'],
+ bad:{0:'El bloque de HTTPS es <VirtualHost *:443>.',4:'SSLCertificateFile lleva el certificado: /etc/ssl/certs/practicas.crt.',5:'SSLCertificateKeyFile lleva la clave privada: /etc/ssl/private/practicas.key. Están intercambiados.'}},
+{t:'http',title:'La redirección no lleva a HTTPS',ctx:'Todo lo que entre por el 80 debe ir a https://web.practicas.local/ de forma permanente.',file:'/etc/apache2/sites-available/practicas.conf',
+ lines:['<VirtualHost *:80>','    ServerName web.practicas.local','    Redirect temp / http://web.practicas.local/','</VirtualHost>'],
+ bad:{2:'Debe ser Redirect permanent (301) y apuntar a https://. Redirigir a http:// manda al mismo bloque del 80 y crea un bucle.'}},
+{t:'http',title:'Carpeta protegida mal configurada',ctx:'La carpeta admin solo debe abrirse con usuario y contraseña.',file:'practicas.conf (dentro del bloque :443)',
+ lines:['<Directory /var/www/practicas/admin>','    AuthType Basic','    AuthName Zona restringida','    AuthUserFile /var/www/practicas/.htpasswd','    Require all granted','</Directory>'],
+ bad:{2:'El texto lleva espacios: va entre comillas, AuthName "Zona restringida".',3:'.htpasswd no puede estar dentro del DocumentRoot: se podría descargar. Va en /etc/apache2/.htpasswd.',4:'Para pedir contraseña: Require valid-user. Con all granted entra cualquiera.'}},
+{t:'http',title:'Comandos del montaje',ctx:'Ya existe el usuario admin en el archivo de contraseñas y quieres añadir a ana. Después activar SSL y aplicar los cambios del sitio.',file:'Terminal del servidor',
+ lines:['sudo nano /etc/apache2/sites-enabled/practicas.conf','sudo htpasswd -c /etc/apache2/.htpasswd ana','sudo a2enmod ssl','sudo apache2ctl configtest','sudo systemctl reload apache2'],
+ bad:{0:'Se edita en sites-available/. El de sites-enabled es solo un enlace.',1:'Sin -c: con -c se crea el archivo de cero y se borra admin.'}},
+{t:'ftp',title:'vsftpd no hace lo que se pide',ctx:'Requisitos: sin anónimos, usuarios locales encerrados en su carpeta que puedan subir, y pasivo en 40000–40100.',file:'/etc/vsftpd.conf',
+ lines:['anonymous_enable=YES','local_enable=YES','write_enable=NO','chroot_local_user=YES','allow_writeable_chroot=YES','pasv_enable=YES','pasv_min_port=40100','pasv_max_port=40000'],
+ bad:{0:'Sin anónimos: anonymous_enable=NO.',2:'Para poder subir: write_enable=YES.',6:'El mínimo es 40000: los dos valores están intercambiados.',7:'El máximo es 40100.'}},
+{t:'ftp',title:'Permisos de lo que se sube',ctx:'Los archivos subidos deben poder leerlos todos y modificarlos solo su dueño (644). El servidor no admite anónimos.',file:'/etc/vsftpd.conf',
+ lines:['anonymous_enable=NO','local_enable=YES','write_enable=YES','local_umask=644','anon_upload_enable=YES'],
+ bad:{3:'La umask resta permisos: para obtener 644 hace falta local_umask=022.',4:'Subida anónima: cualquiera podría subir sin identificarse. Se quita (o NO).'}},
+{t:'ftp',title:'Sesión ftp equivocada',ctx:'Quieres subir notas.txt, que está en /home/ana/docs de tu equipo, a la carpeta trabajos del servidor.',file:'Cliente ftp',
+ lines:['ftp ftp.practicas.local','cd trabajos','cd /home/ana/docs','get notas.txt','bye'],
+ bad:{2:'Para cambiar la carpeta de tu equipo es lcd /home/ana/docs. cd cambia la remota.',3:'Subir es put notas.txt. get descarga del servidor.'}},
+{t:'ssh',title:'sshd_config final inseguro',ctx:'La clave ya está probada. Se quiere: sin root directo, solo clave y sin túneles.',file:'/etc/ssh/sshd_config',
+ lines:['Port 22','PermitRootLogin yes','PasswordAuthentication yes','AllowTcpForwarding yes'],
+ bad:{1:'PermitRootLogin no.',2:'PasswordAuthentication no (la clave ya está probada).',3:'Sin túneles: AllowTcpForwarding no.'}},
+{t:'ssh',title:'Claves mal gestionadas',ctx:'En el cliente: generar el par de claves, dejar la pública en el servidor y reiniciar el servicio tras cambiar sshd_config.',file:'Terminal',
+ lines:['ssh-keygen -t rsa -b 4096','scp ~/.ssh/id_rsa alumno1@servidor.practicas.local:~/','sudo systemctl restart openssh','ssh alumno1@servidor.practicas.local'],
+ bad:{1:'Nunca se copia la clave privada. Se usa ssh-copy-id alumno1@servidor.practicas.local, que copia la pública.',2:'El servicio se llama ssh: sudo systemctl restart ssh.'}},
+{t:'ssh',title:'Túnel al revés',ctx:'Quieres abrir en tu navegador el panel que el servidor 192.168.77.5 tiene en su localhost:8000, por el puerto 9000 de tu equipo.',file:'Cliente',
+ lines:['ssh -R 9000:localhost:8000 alumno@192.168.77.5','firefox http://192.168.77.5:9000'],
+ bad:{0:'Es un túnel local: ssh -L 9000:localhost:8000 alumno@192.168.77.5.',1:'El puerto 9000 se abre en tu equipo: http://localhost:9000.'}}
+],LBL2);
+
+/* ---------- escribe el archivo (genérico) ---------- */
+function makeW(listId, DATA, key, labels){
+  DATA.forEach((w,i)=>{
+    const b=document.createElement('div'); b.className='block '+w.t;
+    b.innerHTML='<h3><span class="sid">'+labels[w.t]+'</span>'+esc(w.title)+'</h3><p>'+esc(w.task)+'</p><div class="eyebrow">'+esc(w.file)+'</div><textarea id="'+key+i+'" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Tu respuesta"></textarea><div class="row"><button type="button" class="btn primary">Corregir</button><button type="button" class="btn">Ver solución</button></div><ul class="chk" hidden></ul><div class="sol" hidden></div>';
+    const ta=b.querySelector('textarea'); ta.value=store.get(key+i)||''; ta.addEventListener('input',()=>store.set(key+i,ta.value));
+    ta.addEventListener('keydown',e=>{if(e.key==='Tab'){e.preventDefault();ta.setRangeText('    ',ta.selectionStart,ta.selectionEnd,'end');}});
+    const [c,s]=b.querySelectorAll('.row button'), ul=b.querySelector('.chk'), sol=b.querySelector('.sol');
+    c.addEventListener('click',()=>{const v=ta.value.replace(/\r/g,''); let ok=0; ul.innerHTML=w.checks.map(([re,l])=>{const y=re.test(v); if(y)ok++; return '<li class="'+(y?'y':'n')+'">'+esc(l)+'</li>';}).join('')+'<li><b>'+ok+' / '+w.checks.length+'</b></li>'; ul.hidden=false;});
+    s.addEventListener('click',()=>{if(!sol.firstChild){sol.appendChild(codeBox('Solución · '+w.file,'<pre class="code">'+esc(w.sol)+'</pre>',w.sol));} sol.hidden=!sol.hidden; s.textContent=sol.hidden?'Ver solución':'Ocultar solución';});
+    document.getElementById(listId).appendChild(b);
+  });
+}
+const W2=[
+{t:'http',title:'Una web nueva',task:'Web intranet.practicas.local en el puerto 80, con sus archivos en /var/www/intranet, sin .htaccess y abierta a todos.',file:'/etc/apache2/sites-available/intranet.conf',
+ checks:[[/<VirtualHost\s+\*:80>/i,'<VirtualHost *:80>'],[/ServerName\s+intranet\.practicas\.local/i,'ServerName intranet.practicas.local'],[/DocumentRoot\s+\/var\/www\/intranet\b/i,'DocumentRoot /var/www/intranet'],[/<Directory\s+\/var\/www\/intranet\/?>/i,'<Directory /var/www/intranet>'],[/AllowOverride\s+None/i,'AllowOverride None'],[/Require\s+all\s+granted/i,'Require all granted'],[/<\/Directory>/i,'</Directory>'],[/<\/VirtualHost>\s*$/i,'</VirtualHost> al final']],
+ sol:'<VirtualHost *:80>\n    ServerName intranet.practicas.local\n    DocumentRoot /var/www/intranet\n    <Directory /var/www/intranet>\n        AllowOverride None\n        Require all granted\n    </Directory>\n</VirtualHost>'},
+{t:'http',title:'El bloque HTTPS',task:'web.practicas.local por HTTPS, misma carpeta /var/www/practicas, con el certificado /etc/ssl/certs/practicas.crt y la clave /etc/ssl/private/practicas.key.',file:'practicas.conf (bloque 443)',
+ checks:[[/<VirtualHost\s+\*:443>/i,'<VirtualHost *:443>'],[/ServerName\s+web\.practicas\.local/i,'ServerName web.practicas.local'],[/DocumentRoot\s+\/var\/www\/practicas\b/i,'DocumentRoot /var/www/practicas'],[/SSLEngine\s+on/i,'SSLEngine on'],[/SSLCertificateFile\s+\/etc\/ssl\/certs\/practicas\.crt/i,'SSLCertificateFile /etc/ssl/certs/practicas.crt'],[/SSLCertificateKeyFile\s+\/etc\/ssl\/private\/practicas\.key/i,'SSLCertificateKeyFile /etc/ssl/private/practicas.key'],[/<\/VirtualHost>\s*$/i,'</VirtualHost>']],
+ sol:'<VirtualHost *:443>\n    ServerName web.practicas.local\n    DocumentRoot /var/www/practicas\n    SSLEngine on\n    SSLCertificateFile /etc/ssl/certs/practicas.crt\n    SSLCertificateKeyFile /etc/ssl/private/practicas.key\n</VirtualHost>'},
+{t:'http',title:'Redirigir a HTTPS',task:'Que todo lo que entre por el 80 a web.practicas.local vaya de forma permanente a HTTPS.',file:'practicas.conf (bloque 80)',
+ checks:[[/<VirtualHost\s+\*:80>/i,'<VirtualHost *:80>'],[/ServerName\s+web\.practicas\.local/i,'ServerName web.practicas.local'],[/Redirect\s+permanent\s+\/\s+https:\/\/web\.practicas\.local\//i,'Redirect permanent / https://web.practicas.local/'],[/<\/VirtualHost>\s*$/i,'</VirtualHost>']],
+ sol:'<VirtualHost *:80>\n    ServerName web.practicas.local\n    Redirect permanent / https://web.practicas.local/\n</VirtualHost>'},
+{t:'http',title:'Carpeta con contraseña',task:'Proteger /var/www/practicas/privado con el archivo /etc/apache2/.htpasswd y el texto «Solo profesores». Escribe también el comando que crea el archivo con el usuario profe.',file:'Terminal + practicas.conf',
+ checks:[[/htpasswd\s+-c\s+\/etc\/apache2\/\.htpasswd\s+profe/i,'sudo htpasswd -c /etc/apache2/.htpasswd profe'],[/<Directory\s+\/var\/www\/practicas\/privado\/?>/i,'<Directory /var/www/practicas/privado>'],[/AuthType\s+Basic/i,'AuthType Basic'],[/AuthName\s+"Solo profesores"/i,'AuthName "Solo profesores" (con comillas)'],[/AuthUserFile\s+\/etc\/apache2\/\.htpasswd/i,'AuthUserFile /etc/apache2/.htpasswd'],[/Require\s+valid-user/i,'Require valid-user'],[/<\/Directory>/i,'</Directory>']],
+ sol:'sudo htpasswd -c /etc/apache2/.htpasswd profe\n\n<Directory /var/www/practicas/privado>\n    AuthType Basic\n    AuthName "Solo profesores"\n    AuthUserFile /etc/apache2/.htpasswd\n    Require valid-user\n</Directory>'},
+{t:'http',title:'Comandos de Apache en orden',task:'Instalar Apache, activar el sitio practicas, activar SSL, validar, recargar, y comprobar las cabeceras de https://web.practicas.local aceptando el autofirmado.',file:'Terminal',
+ checks:[[/apt\s+install\s+apache2/i,'sudo apt install apache2'],[/a2ensite\s+practicas/i,'sudo a2ensite practicas'],[/a2enmod\s+ssl/i,'sudo a2enmod ssl'],[/apache2ctl\s+configtest/i,'sudo apache2ctl configtest'],[/systemctl\s+(reload|restart)\s+apache2/i,'sudo systemctl reload apache2'],[/curl\s+(-k\s+-I|-I\s+-k|-kI|-Ik)\s+https:\/\/web\.practicas\.local/i,'curl -k -I https://web.practicas.local']],
+ sol:'sudo apt install apache2\nsudo a2ensite practicas\nsudo a2enmod ssl\nsudo apache2ctl configtest\nsudo systemctl reload apache2\ncurl -k -I https://web.practicas.local'},
+{t:'ftp',title:'vsftpd.conf de la práctica',task:'Sin anónimos, usuarios locales que puedan subir, encerrados en su carpeta (sin el error 500 OOPS), archivos nuevos en 644 y pasivo en el rango 50000–50100.',file:'/etc/vsftpd.conf',
+ checks:[[/anonymous_enable=NO/,'anonymous_enable=NO'],[/local_enable=YES/,'local_enable=YES'],[/write_enable=YES/,'write_enable=YES'],[/local_umask=022/,'local_umask=022'],[/chroot_local_user=YES/,'chroot_local_user=YES'],[/allow_writeable_chroot=YES/,'allow_writeable_chroot=YES'],[/pasv_enable=YES/,'pasv_enable=YES'],[/pasv_min_port=50000/,'pasv_min_port=50000'],[/pasv_max_port=50100/,'pasv_max_port=50100']],
+ sol:'anonymous_enable=NO\nlocal_enable=YES\nwrite_enable=YES\nlocal_umask=022\nchroot_local_user=YES\nallow_writeable_chroot=YES\npasv_enable=YES\npasv_min_port=50000\npasv_max_port=50100'},
+{t:'ftp',title:'Usuario y prueba de FTP',task:'Crear el usuario alumno1, reiniciar vsftpd y, desde el cliente Linux, conectar a ftp.practicas.local, activar binario, subir informe.pdf y salir.',file:'Terminal',
+ checks:[[/adduser\s+alumno1/,'sudo adduser alumno1'],[/systemctl\s+restart\s+vsftpd/,'sudo systemctl restart vsftpd'],[/ftp\s+ftp\.practicas\.local/,'ftp ftp.practicas.local'],[/(^|\n)\s*binary\b/,'binary'],[/put\s+informe\.pdf/,'put informe.pdf'],[/(^|\n)\s*(bye|quit)\b/,'bye']],
+ sol:'sudo adduser alumno1\nsudo systemctl restart vsftpd\nftp ftp.practicas.local\nbinary\nput informe.pdf\nbye'},
+{t:'ssh',title:'sshd_config final',task:'Puerto 22, sin root directo, solo con clave y sin túneles.',file:'/etc/ssh/sshd_config',
+ checks:[[/Port\s+22/,'Port 22'],[/PermitRootLogin\s+no/,'PermitRootLogin no'],[/PasswordAuthentication\s+no/,'PasswordAuthentication no'],[/AllowTcpForwarding\s+no/,'AllowTcpForwarding no']],
+ sol:'Port 22\nPermitRootLogin no\nPasswordAuthentication no\nAllowTcpForwarding no'},
+{t:'ssh',title:'Comandos de SSH',task:'En el cliente: generar un par RSA de 4096 bits, copiar la pública a alumno1@servidor.practicas.local, subir informe.txt a /home/alumno1/ con scp y abrir un túnel local del 9000 de tu equipo al localhost:8000 del servidor (192.168.77.5). En el servidor: reiniciar el servicio.',file:'Terminal',
+ checks:[[/ssh-keygen\s+-t\s+rsa\s+-b\s+4096/,'ssh-keygen -t rsa -b 4096'],[/ssh-copy-id\s+alumno1@servidor\.practicas\.local/,'ssh-copy-id alumno1@servidor.practicas.local'],[/scp\s+informe\.txt\s+alumno1@servidor\.practicas\.local:\/home\/alumno1\/?/,'scp informe.txt alumno1@servidor.practicas.local:/home/alumno1/'],[/ssh\s+(-[fN]\s+)*-L\s+9000:localhost:8000\s+\S+@192\.168\.77\.5/,'ssh -L 9000:localhost:8000 alumno@192.168.77.5'],[/systemctl\s+restart\s+ssh\b/,'sudo systemctl restart ssh']],
+ sol:'ssh-keygen -t rsa -b 4096\nssh-copy-id alumno1@servidor.practicas.local\nscp informe.txt alumno1@servidor.practicas.local:/home/alumno1/\nssh -L 9000:localhost:8000 alumno1@192.168.77.5\n# en el servidor\nsudo systemctl restart ssh'}
+];
+makeW('w2-list',W2,'sri2-w-',LBL2);
+
+/* ---------- comandos ---------- */
+const CMDS2=[
+['http','Apache','sudo apt install apache2','Instala Apache2. Arranca solo con una página de bienvenida.',''],
+['http','Apache','sudo systemctl status apache2\nsudo systemctl reload apache2','Estado y recarga tras un cambio.',''],
+['http','Apache','sudo apache2ctl configtest','Valida la sintaxis. Debe decir Syntax OK.','Antes de cada reload.'],
+['http','Apache','sudo nano /etc/apache2/sites-available/practicas.conf','Editar la web (siempre en sites-available).',''],
+['http','Apache','sudo a2ensite practicas\nsudo a2dissite 000-default','Activar o desactivar una web.',''],
+['http','Apache','sudo a2enmod ssl','Activa el módulo SSL y abre el 443.',''],
+['http','Apache','sudo a2enconf charset','Activa un ajuste común (como AddDefaultCharset UTF-8).',''],
+['http','Apache','sudo openssl req -x509 -nodes -days 365 -newkey rsa:2048 -keyout /etc/ssl/private/practicas.key -out /etc/ssl/certs/practicas.crt','Certificado autofirmado. Common Name: web.practicas.local.',''],
+['http','Apache','sudo htpasswd -c /etc/apache2/.htpasswd admin\nsudo htpasswd /etc/apache2/.htpasswd ana','Crear el archivo de contraseñas (-c solo la primera vez) y añadir usuarios.',''],
+['http','Apache','sudo chmod 644 /var/www/practicas/index.html','Que www-data pueda leer el archivo.','Si no, 403.'],
+['http','Logs','sudo tail -f /var/log/apache2/access.log\nsudo tail -f /var/log/apache2/error.log','Qué pasó (access) y por qué (error).',''],
+['http','Logs','sudo journalctl -u apache2 -f','Mensajes del servicio en directo.',''],
+['http','Cliente','curl http://web.practicas.local\ncurl -I http://web.practicas.local\ncurl -k https://web.practicas.local','Contenido, solo cabeceras (HEAD) y aceptar autofirmado.',''],
+['ftp','vsftpd','sudo apt install vsftpd\nsudo systemctl restart vsftpd','Instalar y reiniciar tras cada cambio de /etc/vsftpd.conf.',''],
+['ftp','vsftpd','sudo journalctl -u vsftpd -f','Única forma de ver por qué no arranca (no hay validador).',''],
+['ftp','Usuarios','sudo adduser alumno1\nid alumno1\nsudo passwd alumno1\nsudo deluser --remove-home alumno1','Usuarios de FTP = usuarios del sistema.','adduser, no useradd.'],
+['ftp','Usuarios','sudo chmod a-w /home/alumno1','Raíz sin escritura (alternativa segura a allow_writeable_chroot).',''],
+['ftp','Cliente','ftp ftp.practicas.local','Conectar con el cliente de terminal (sudo apt install ftp).',''],
+['ftp','Cliente','pwd · cd · ls · dir','Carpeta remota: dónde estoy, cambiar, listar (ls/dir usan canal de datos).',''],
+['ftp','Cliente','!pwd · !ls · lcd','Carpeta local (tu equipo).',''],
+['ftp','Cliente','get · put · mget · mput · prompt · binary','Descargar, subir, varios, sin preguntar, modo binario.',''],
+['ftp','Cliente','mkdir · rmdir · delete · rename · size','Gestionar archivos remotos (rmdir solo vacía).',''],
+['ftp','Cliente','status · passive · debug · help · bye','Diagnóstico y salir.',''],
+['ssh','Servidor','sudo apt install openssh-server\nsudo systemctl status ssh\nsudo systemctl restart ssh','Instalar y gestionar. El servicio se llama ssh.',''],
+['ssh','Servidor','sudo nano /etc/ssh/sshd_config','PermitRootLogin, PasswordAuthentication, AllowTcpForwarding…',''],
+['ssh','Cliente','ssh alumno1@servidor.practicas.local','Conectar (igual en Windows 10 y Linux).','La primera vez, huella.'],
+['ssh','Claves','ssh-keygen -t rsa -b 4096\nssh-copy-id alumno1@servidor.practicas.local','Generar el par y copiar la pública.','La privada nunca sale.'],
+['ssh','Archivos','scp informe.txt alumno1@servidor.practicas.local:/home/alumno1/\nscp alumno1@servidor.practicas.local:/home/alumno1/informe.txt .','Subir y bajar con una orden.',''],
+['ssh','Archivos','sftp alumno1@servidor.practicas.local','Sesión cifrada tipo FTP: ls, get, put, bye.',''],
+['ssh','Túneles','ssh -L 9000:localhost:8000 alumno@192.168.77.5','Túnel local: puerto en tu equipo hacia algo que ve el servidor.',''],
+['ssh','Túneles','ssh -R 9000:localhost:3000 alumno@192.168.77.5','Túnel remoto: puerto en el servidor hacia tu equipo.',''],
+['ssh','Túneles','ssh -D 1080 -N alumno@192.168.77.5','Proxy SOCKS en tu equipo.',''],
+['ssh','Túneles','ssh -f -N -L 9000:localhost:8000 alumno@192.168.77.5\nss -tlnp | grep 9000','Solo túnel en segundo plano y comprobar el puerto.',''],
+['ssh','Escritorio','sudo apt install xrdp\nsudo systemctl status xrdp','Escritorio remoto RDP (3389). Necesita entorno gráfico.','']
+];
+(function(){
+  let f='all';
+  function draw(){
+    const q=document.getElementById('cmd2-q').value.trim().toLowerCase();
+    const it=CMDS2.filter(c=>(f==='all'||c[0]===f)&&(!q||c.join(' ').toLowerCase().includes(q)));
+    const box=document.getElementById('cmd2-list');
+    if(!it.length){box.innerHTML='<p class="muted">Nada coincide con «'+esc(q)+'».</p>';return;}
+    box.innerHTML='<div class="cmd-list">'+it.map(c=>'<div class="cmd '+c[0]+'"><div class="c"><code>'+esc(c[2])+'</code><button type="button" class="copy" data-i="'+CMDS2.indexOf(c)+'">Copiar</button></div><div class="d"><span class="g">'+LBL2[c[0]]+' · '+esc(c[1])+'</span><br>'+esc(c[3])+(c[4]?'<small>'+esc(c[4])+'</small>':'')+'</div></div>').join('')+'</div>';
+    box.querySelectorAll('.copy').forEach(bt=>bt.addEventListener('click',()=>{const t=CMDS2[+bt.dataset.i][2];try{navigator.clipboard.writeText(t).then(()=>{bt.textContent='Copiado';setTimeout(()=>bt.textContent='Copiar',1300)}).catch(()=>{bt.textContent='Selecciona el texto'})}catch(e){bt.textContent='Selecciona el texto'}}));
+  }
+  document.getElementById('cmd2-q').addEventListener('input',draw);
+  document.querySelectorAll('#cmd2-filter button').forEach(b=>b.addEventListener('click',()=>{f=b.dataset.f; document.querySelectorAll('#cmd2-filter button').forEach(x=>x.setAttribute('aria-pressed',x===b)); draw();}));
+  draw();
+})();
+
+/* ---------- test ---------- */
+const BANK2=[{"t": 3, "s": "3.1 Qué es una página web por dentro: petición y respuesta", "q": "¿Qué significa un código 404?", "o": ["Que el servidor ha respondido bien, y te dice que ese recurso no existe", "Que el servidor está apagado", "Que hay un problema de cable o de red", "Que el navegador tiene un fallo"], "a": 0, "e": "404 es una respuesta completa y válida. El servidor te dice claramente \"esto no existe\", igual que un NXDOMAIN en DNS."}, {"t": 3, "s": "3.1 Qué es una página web por dentro: petición y respuesta", "q": "¿Qué método se usa para enviar los datos de un formulario?", "o": ["GET", "POST", "HEAD", "200"], "a": 1, "e": "POST está pensado para mandar datos al servidor. GET está pensado para pedir algo que ya existe."}, {"t": 3, "s": "3.1 Qué es una página web por dentro: petición y respuesta", "q": "¿Qué familia de códigos avisa de un error del propio servidor?", "o": ["2xx", "4xx", "5xx", "3xx"], "a": 2, "e": "Los códigos 5xx (como el 500) indican que el fallo está en el servidor, no en lo que ha pedido el cliente."}, {"t": 3, "s": "3.2 La URL y los tipos MIME: qué pides y qué te devuelven", "q": "En la URL `http://web.practicas.local/fotos/playa.jpg#arriba`, ¿qué parte NO llega al servidor?", "o": ["`#arriba`", "`/fotos/playa.jpg`", "`web.practicas.local`", "`http://`"], "a": 0, "e": "El fragmento solo lo usa el navegador para bajar a un punto de la página. La petición lleva la ruta y, en la cabecera Host, el nombre del servidor."}, {"t": 3, "s": "3.2 La URL y los tipos MIME: qué pides y qué te devuelven", "q": "La URL `https://intranet.practicas.local/notas/` no lleva puerto. ¿A qué puerto se conecta el navegador?", "o": ["80", "443", "8080", "A ninguno: falta el puerto"], "a": 1, "e": "Si la URL no trae puerto, se usa el del esquema: 80 para http y 443 para https."}, {"t": 3, "s": "3.2 La URL y los tipos MIME: qué pides y qué te devuelven", "q": "Estás en `http://web.practicas.local/smr/index.html` y pulsas un enlace con `href=\"../img/logo.png\"`. ¿A qué URL vas?", "o": ["`http://web.practicas.local/img/logo.png`", "`http://web.practicas.local/smr/img/logo.png`", "`http://img/logo.png`", "`http://web.practicas.local/smr/../logo.png`"], "a": 0, "e": "`../` sube una carpeta: de /smr/ a la raíz. Desde allí se entra en img/."}, {"t": 3, "s": "3.2 La URL y los tipos MIME: qué pides y qué te devuelven", "q": "Un servidor responde a `index.html` con `Content-Type: text/plain`. ¿Qué ve el usuario?", "o": ["La página dibujada con normalidad", "El código HTML como texto, con las etiquetas a la vista", "Un error 404", "Una ventana para descargar el archivo"], "a": 1, "e": "El navegador obedece al Content-Type, no a la extensión: si le dicen que es texto plano, lo enseña como texto."}, {"t": 3, "s": "3.2 La URL y los tipos MIME: qué pides y qué te devuelven", "q": "¿Dónde mira Apache, en Debian, qué tipo MIME corresponde a cada extensión?", "o": ["En `/etc/mime.types`", "En `/etc/apache2/ports.conf`", "Dentro de cada archivo, en sus primeros bytes", "En la cabecera `Accept` del navegador"], "a": 0, "e": "El módulo mod_mime consulta /etc/mime.types (y las directivas AddType de la configuración). No abre el archivo para ver qué hay dentro."}, {"t": 3, "s": "3.3 Apache2: instalar el servidor web en Debian 13", "q": "¿Qué diferencia hay entre sites-available y sites-enabled?", "o": ["available tiene todas las webs definidas; enabled solo las que están activas", "Son exactamente la misma carpeta", "enabled es solo para pruebas", "available ya no se usa en Debian 13"], "a": 0, "e": "available guarda todo lo que has definido. enabled contiene solo enlaces a lo que está realmente activo ahora mismo."}, {"t": 3, "s": "3.3 Apache2: instalar el servidor web en Debian 13", "q": "¿Qué comando comprueba si la configuración de Apache2 tiene errores antes de recargar?", "o": ["apache2 --test", "apache2ctl configtest", "systemctl check apache2", "a2ensite --validate"], "a": 1, "e": "apache2ctl configtest hace con Apache lo mismo que named-checkconf hacía con bind9: revisa la sintaxis antes de aplicar el cambio."}, {"t": 3, "s": "3.3 Apache2: instalar el servidor web en Debian 13", "q": "¿Qué hace el comando a2ensite mi-sitio.conf?", "o": ["Crea el enlace en sites-enabled para activar ese sitio", "Crea un archivo de configuración nuevo desde cero", "Reinicia Apache2 inmediatamente", "Borra el sitio de sites-available"], "a": 0, "e": "a2ensite crea automáticamente el enlace entre sites-available y sites-enabled, sin que tengas que hacerlo tú a mano."}, {"t": 3, "s": "3.4 Tu primera web: DocumentRoot y permisos", "q": "¿Con qué usuario se ejecuta Apache2 en Debian?", "o": ["root", "www-data", "apache", "httpd"], "a": 1, "e": "www-data es el usuario limitado con el que corre Apache2, igual que otros servicios que ya viste con su propio usuario en el Tema 0."}, {"t": 3, "s": "3.4 Tu primera web: DocumentRoot y permisos", "q": "Un archivo tiene permisos rw------- y es de tu usuario. ¿Qué error da Apache al intentar servirlo?", "o": ["200 OK", "404", "403 Prohibido", "500"], "a": 2, "e": "www-data no tiene permiso de lectura sobre ese archivo. El resultado típico es un 403, no un 404: el archivo existe, pero no se puede leer."}, {"t": 3, "s": "3.4 Tu primera web: DocumentRoot y permisos", "q": "¿Qué controla `Require all granted`?", "o": ["La autorización de Apache para esa carpeta", "Los permisos Unix del archivo", "El usuario que ejecuta Apache", "El puerto en el que escucha el servidor"], "a": 0, "e": "Es una directiva propia de Apache, distinta de los permisos del sistema de archivos. Las dos capas deben estar correctas."}, {"t": 3, "s": "3.5 Un servidor, varias webs: hosts virtuales", "q": "¿Qué cabecera usa Apache para elegir el VirtualHost?", "o": ["Content-Type", "Host", "User-Agent", "Referer"], "a": 1, "e": "La cabecera Host indica el nombre pedido. Apache la compara con cada ServerName declarado."}, {"t": 3, "s": "3.5 Un servidor, varias webs: hosts virtuales", "q": "Si ningún VirtualHost coincide con el Host recibido, ¿qué hace Apache?", "o": ["Devuelve un 404 siempre", "Usa el primer VirtualHost declarado", "Corta la conexión sin respuesta", "Mezcla el contenido de todos los sitios"], "a": 1, "e": "Sin coincidencia, Apache aplica el primero como opción por defecto. Esto puede ocultar un error de configuración."}, {"t": 3, "s": "3.5 Un servidor, varias webs: hosts virtuales", "q": "Una web con nombre propio no carga. ¿Qué compruebas primero?", "o": ["Si el nombre resuelve bien con dig", "Los logs de error de Apache directamente", "Los permisos del archivo index.html", "El certificado HTTPS"], "a": 0, "e": "Antes de mirar Apache, se descarta lo más básico: si el nombre ni siquiera resuelve, el problema no está en el servidor web."}, {"t": 3, "s": "3.6 HTTPS: cifrar tu web con un certificado propio", "q": "¿Por qué el navegador avisa con un certificado autofirmado?", "o": ["Porque no lo ha firmado ninguna empresa de confianza reconocida por el navegador", "Porque el sitio tiene un error seguro", "Porque HTTPS con certificado propio está prohibido", "Porque el certificado siempre está caducado"], "a": 0, "e": "Es un aviso normal y esperado. No significa que haya un error real de configuración."}, {"t": 3, "s": "3.6 HTTPS: cifrar tu web con un certificado propio", "q": "¿Qué código se usa para redirigir de forma permanente de HTTP a HTTPS?", "o": ["200", "404", "301", "500"], "a": 2, "e": "301 es el código de \"esto se ha movido para siempre\", el mismo visto en la primera sesión del tema."}, {"t": 3, "s": "3.6 HTTPS: cifrar tu web con un certificado propio", "q": "¿Qué tres directivas son obligatorias para activar HTTPS con tu propio certificado?", "o": ["Solo DocumentRoot", "SSLEngine on, SSLCertificateFile y SSLCertificateKeyFile", "Solo ServerName", "Redirect permanent"], "a": 1, "e": "Sin estas tres líneas, el puerto 443 no tiene ni el cifrado activado ni sabe qué certificado usar."}, {"t": 3, "s": "3.7 Proteger una carpeta con contraseña", "q": "¿Qué comando crea el archivo de contraseñas de Apache?", "o": ["passwd", "htpasswd", "apache2-auth", "a2enauth"], "a": 1, "e": "htpasswd es la herramienta de Apache para esto. Con -c se crea por primera vez."}, {"t": 3, "s": "3.7 Proteger una carpeta con contraseña", "q": "¿Por qué no debe guardarse .htpasswd dentro del DocumentRoot?", "o": ["Porque podría descargarse como un archivo más de la web", "Porque Apache no lo permite técnicamente", "Porque htpasswd lo prohíbe", "Porque ocupa mucho espacio"], "a": 0, "e": "Guardarlo dentro de la carpeta servida arriesga a que alguien lo descargue directamente, exponiendo las contraseñas."}, {"t": 3, "s": "3.7 Proteger una carpeta con contraseña", "q": "¿Por qué es importante combinar esta autenticación con HTTPS?", "o": ["Porque sin cifrado, las credenciales viajan de forma que se pueden interceptar", "Porque Apache lo exige y no funciona sin HTTPS", "Porque HTTPS hace la autenticación más rápida", "No es importante, son cosas totalmente independientes"], "a": 0, "e": "La autenticación básica codifica, pero no cifra. Sin HTTPS, cualquiera que capture el tráfico puede leer usuario y contraseña."}, {"t": 3, "s": "3.8 Los registros de Apache2: access.log y error.log", "q": "¿Qué NO aparece en una línea normal de access.log?", "o": ["El código de respuesta", "La IP del cliente", "El motivo exacto de un error interno", "El recurso pedido"], "a": 2, "e": "access.log dice qué pasó (código, recurso, IP), pero no explica el motivo detallado de un fallo. Eso está en error.log."}, {"t": 3, "s": "3.8 Los registros de Apache2: access.log y error.log", "q": "¿Qué comando ves las líneas nuevas de error.log en tiempo real?", "o": ["cat /var/log/apache2/error.log", "tail -f /var/log/apache2/error.log", "head /var/log/apache2/error.log", "less /var/log/apache2/error.log"], "a": 1, "e": "tail -f va mostrando lo nuevo que se añade al archivo, útil para ver en directo qué pasa mientras pruebas algo."}, {"t": 3, "s": "3.8 Los registros de Apache2: access.log y error.log", "q": "Ante un error 403 o 500, ¿qué orden de comprobación es el correcto?", "o": ["Ver el código en access.log, y luego el motivo en error.log", "Solo mirar error.log, access.log no sirve para nada", "Reiniciar Apache directamente sin mirar nada", "Solo mirar access.log, error.log no aporta nada"], "a": 0, "e": "access.log confirma el código; error.log explica el motivo. Los dos juntos dan el diagnóstico completo."}, {"t": 3, "s": "3.9 Comprobar la web desde el cliente: navegador y curl", "q": "¿Qué hace la opción -I de curl?", "o": ["Muestra todo el contenido de la respuesta", "Pide solo las cabeceras, sin contenido", "Ignora certificados no verificados", "Sigue las redirecciones automáticamente"], "a": 1, "e": "-I usa el método HEAD, mostrando solo cabeceras, sin descargar el contenido completo."}, {"t": 3, "s": "3.9 Comprobar la web desde el cliente: navegador y curl", "q": "¿Qué opción necesitas para conectar por HTTPS a un certificado autofirmado con curl?", "o": ["-I", "-k", "-H", "-X"], "a": 1, "e": "-k le dice a curl que acepte la conexión aunque el certificado no esté verificado por una autoridad reconocida."}, {"t": 3, "s": "3.9 Comprobar la web desde el cliente: navegador y curl", "q": "¿Por qué curl es más preciso que un navegador para ver el código real de una respuesta?", "o": ["Porque el navegador puede aplicar caché, seguir redirecciones o mostrar pantallas que ocultan el código", "Porque el navegador no puede usar nombres de dominio internos", "Porque curl siempre es más rápido", "No hay ninguna diferencia"], "a": 0, "e": "El navegador añade capas (caché, redirecciones automáticas, pantallas de error) que curl no añade. Con -I ves la respuesta tal cual."}, {"t": 3, "s": "3.10 Diagnóstico de Apache2: journalctl y errores frecuentes", "q": "¿Qué comando ves los mensajes de Apache2 en tiempo real en el registro del sistema?", "o": ["tail -f /var/log/apache2/access.log", "sudo journalctl -u apache2 -f", "apache2ctl status", "curl -I localhost"], "a": 1, "e": "journalctl -u apache2 -f muestra en directo los mensajes del sistema sobre el servicio, complementando a los logs propios."}, {"t": 3, "s": "3.10 Diagnóstico de Apache2: journalctl y errores frecuentes", "q": "Un sitio muestra el contenido de otro distinto. Según la tabla, ¿qué causas son las más probables?", "o": ["Un problema de permisos", "Que el ServerName no coincida, o que el DNS resuelva mal", "Que falte el módulo SSL", "Que el archivo de contraseñas esté mal"], "a": 1, "e": "Este síntoma, visto en la sesión 3.5, apunta a ServerName o DNS, no a permisos ni a autenticación."}, {"t": 3, "s": "3.10 Diagnóstico de Apache2: journalctl y errores frecuentes", "q": "¿Por qué muchos problemas de HTTP no están dentro de la configuración de Apache?", "o": ["Porque dependen de capas ya vistas antes, como DNS o permisos", "Porque Apache nunca falla", "Porque todos los problemas de HTTP son de red física", "Porque HTTP no depende de nada más"], "a": 0, "e": "Un 403 por permisos o un sitio equivocado por DNS no son fallos de Apache en sí, sino de capas ya cubiertas en temas anteriores."}, {"t": 3, "s": "3.11 Programa completo: tu portal web con DNS y HTTPS", "q": "En el camino DHCP → DNS → HTTP, ¿qué recibe el cliente en el mismo momento que ya usará después para resolver el nombre de la web?", "o": ["El certificado HTTPS", "La IP del servidor DNS", "El contenido del DocumentRoot", "El archivo de contraseñas"], "a": 1, "e": "Igual que en el cierre del Tema 1, la opción domain-name-servers del DHCP entrega la IP del DNS en el mismo proceso."}, {"t": 3, "s": "3.11 Programa completo: tu portal web con DNS y HTTPS", "q": "Un cliente no carga la web, pero sí resuelve el nombre con dig y hace ping al servidor. ¿Dónde te centras?", "o": ["En DHCP", "En Apache, porque DNS y la red ya están confirmados", "Es imposible saberlo", "En DNS"], "a": 1, "e": "Con DNS y red confirmados, el diagnóstico se concentra razonablemente en la configuración de Apache."}, {"t": 3, "s": "3.11 Programa completo: tu portal web con DNS y HTTPS", "q": "¿Por qué no basta con comprobar cada servicio por separado?", "o": ["Porque pueden aparecer fallos justo en el punto donde se conectan", "Porque los tres servicios comparten el mismo archivo", "Porque no se puede probar cada uno por separado", "Si cada uno funciona solo, ya es suficiente"], "a": 0, "e": "El punto de conexión entre servicios (como un nombre que no coincide) puede fallar aunque cada pieza funcione perfectamente por separado."}, {"t": 4, "s": "4.1 Qué resuelve FTP: canal de control y de datos", "q": "¿Qué viaja por el canal de control de FTP?", "o": ["Las órdenes y respuestas, no el contenido de los archivos", "El contenido completo de los archivos", "Solo la contraseña", "Nada, es un canal de reserva"], "a": 0, "e": "El canal de control (puerto 21) lleva las órdenes; el contenido va por el canal de datos, aparte."}, {"t": 4, "s": "4.1 Qué resuelve FTP: canal de control y de datos", "q": "¿Qué diferencia hay entre modo activo y modo pasivo?", "o": ["En activo el servidor abre la conexión de datos; en pasivo la abre el cliente", "En pasivo el servidor abre la conexión; en activo la abre el cliente", "Solo cambia la velocidad de transferencia", "No hay ninguna diferencia real"], "a": 0, "e": "El modo define quién inicia la conexión del canal de datos."}, {"t": 4, "s": "4.1 Qué resuelve FTP: canal de control y de datos", "q": "¿Por qué el modo pasivo es el más usado hoy?", "o": ["Porque el firewall del cliente ya permite conexiones que él mismo inicia", "Porque es más rápido siempre", "Porque el modo activo está prohibido por el protocolo", "Porque usa menos ancho de banda"], "a": 0, "e": "En modo activo, el firewall del cliente bloquearía la conexión entrante que el servidor intenta abrir. En pasivo, es el cliente quien abre, algo que su propio firewall permite sin problema."}, {"t": 4, "s": "4.2 Instalar vsftpd en Debian 13", "q": "¿Cómo se llama el archivo de configuración principal de vsftpd?", "o": ["/etc/ftp/vsftpd.conf", "/etc/vsftpd.conf", "/etc/vsftpd/config", "/etc/default/vsftpd solamente"], "a": 1, "e": "Toda la configuración de vsftpd vive en un único archivo, /etc/vsftpd.conf."}, {"t": 4, "s": "4.2 Instalar vsftpd en Debian 13", "q": "¿Qué pasa si vsftpd.conf tiene un error de sintaxis?", "o": ["El servicio puede no arrancar, sin una herramienta de validación dedicada", "vsftpd corrige el error automáticamente", "No pasa nada, vsftpd ignora los errores", "Apache2 avisa del error"], "a": 0, "e": "A diferencia de bind9 o Apache2, vsftpd no trae una herramienta de checkconf propia; journalctl es la fuente principal para diagnosticar errores de configuración."}, {"t": 4, "s": "4.2 Instalar vsftpd en Debian 13", "q": "¿Qué comando aplica un cambio hecho en vsftpd.conf?", "o": ["sudo systemctl reload bind9", "sudo systemctl restart vsftpd", "sudo apt install vsftpd otra vez", "No hace falta ningún comando"], "a": 1, "e": "Como con los demás servicios del módulo, hay que reiniciar para que lea la configuración nueva."}, {"t": 4, "s": "4.3 Usuarios FTP: anónimo, autenticado y chroot", "q": "¿Qué hace chroot_local_user=YES?", "o": ["Encierra a cada usuario en su propia carpeta, sin acceso al resto del sistema", "Permite el acceso anónimo", "Desactiva la escritura para todos", "Cifra la conexión FTP"], "a": 0, "e": "chroot aísla al usuario dentro de su propio directorio, una medida de seguridad importante."}, {"t": 4, "s": "4.3 Usuarios FTP: anónimo, autenticado y chroot", "q": "¿Qué usuarios permite entrar local_enable=YES?", "o": ["Los usuarios ya existentes del sistema Linux", "Solo el usuario anónimo", "Solo el usuario root", "Ningún usuario, hay que crear cuentas FTP aparte"], "a": 0, "e": "local_enable permite el acceso con las cuentas normales del sistema operativo, las mismas ya vistas en el Tema 0."}, {"t": 4, "s": "4.3 Usuarios FTP: anónimo, autenticado y chroot", "q": "Quieres que una nueva alumna, `marta`, pueda entrar por FTP. ¿Qué haces?", "o": ["Crear un usuario del sistema con `sudo adduser marta`", "Añadir `marta` en `/etc/vsftpd.conf`", "Crear la carpeta `/home/marta` con `mkdir`", "Nada: vsftpd crea los usuarios la primera vez que entran"], "a": 0, "e": "vsftpd usa los usuarios de Linux. adduser crea el usuario, su contraseña y su carpeta personal."}, {"t": 4, "s": "4.3 Usuarios FTP: anónimo, autenticado y chroot", "q": "Si activas el acceso anónimo, ¿qué permiso debería tener por seguridad?", "o": ["Lectura y escritura completas", "Solo lectura", "Solo escritura", "Ningún permiso, es incompatible con anónimo"], "a": 1, "e": "El acceso anónimo con escritura permitiría a cualquiera subir archivos sin control, un riesgo de seguridad evidente."}, {"t": 4, "s": "4.4 Modo pasivo: rango de puertos y firewall", "q": "¿Qué hacen pasv_min_port y pasv_max_port?", "o": ["Fijan el rango de puertos que usará el canal de datos en modo pasivo", "Fijan el puerto del canal de control", "Desactivan el modo pasivo", "Cifran las conexiones de datos"], "a": 0, "e": "Definen el rango concreto dentro del cual vsftpd elegirá el puerto de cada conexión de datos en modo pasivo."}, {"t": 4, "s": "4.4 Modo pasivo: rango de puertos y firewall", "q": "El servidor responde `227 Entering Passive Mode (192,168,77,5,156,70)`. ¿A qué puerto se conecta el cliente para los datos?", "o": ["40006", "15670", "70", "21"], "a": 0, "e": "Los dos últimos números son el puerto: 156 × 256 + 70 = 39936 + 70 = 40006. Los cuatro primeros son la IP."}, {"t": 4, "s": "4.4 Modo pasivo: rango de puertos y firewall", "q": "¿Cómo se entera el cliente del puerto del canal de datos en modo pasivo?", "o": ["Lo pregunta con PASV por el canal de control y el servidor se lo dice en su respuesta", "Lo tiene configurado de antemano en el cliente", "Siempre es el puerto 20", "Lo averigua probando puertos hasta que uno responde"], "a": 0, "e": "El canal de control sirve precisamente para eso: negociar dónde se abrirá cada conexión de datos."}, {"t": 4, "s": "4.4 Modo pasivo: rango de puertos y firewall", "q": "¿Por qué conviene fijar un rango de puertos pasivos, en vez de dejarlo aleatorio?", "o": ["Para poder escribir una regla de firewall razonable y concreta", "Porque vsftpd no funciona sin un rango fijo", "Porque acelera las transferencias", "Porque así se cifran automáticamente los datos"], "a": 0, "e": "Un rango fijo permite una regla de firewall concreta, sin tener que abrir un rango enorme ni desactivar el firewall."}, {"t": 4, "s": "4.4 Modo pasivo: rango de puertos y firewall", "q": "Además del rango pasivo, ¿qué otro puerto necesita estar abierto en el firewall para que FTP funcione?", "o": ["Solo el rango pasivo, nada más", "El puerto 21, del canal de control", "El puerto 80", "El puerto 53"], "a": 1, "e": "Sin el puerto 21 abierto, ni siquiera se completa el login, independientemente del resto de la configuración."}, {"t": 4, "s": "4.5 Permisos de subida y descarga", "q": "¿Qué activa write_enable=YES?", "o": ["La posibilidad de subir, borrar o renombrar archivos", "El acceso anónimo", "El modo pasivo", "El cifrado de la conexión"], "a": 0, "e": "write_enable es la directiva general que permite cualquier operación de escritura en vsftpd."}, {"t": 4, "s": "4.5 Permisos de subida y descarga", "q": "Con `local_umask=022`, ¿qué permisos tiene un archivo que un usuario acaba de subir?", "o": ["644 (`rw-r--r--`): la umask quita la escritura al grupo y a otros", "022 (`----w--w-`): la umask son los permisos del archivo", "666 (`rw-rw-rw-`): 022 da escritura a todos", "777 (`rwxrwxrwx`)"], "a": 0, "e": "La umask resta: 666 − 022 = 644. No son los permisos que se dan, sino los que se quitan."}, {"t": 4, "s": "4.5 Permisos de subida y descarga", "q": "Además de write_enable=YES, ¿qué más necesita un usuario para poder subir un archivo?", "o": ["Permiso de escritura Unix sobre su propia carpeta", "Nada más, write_enable es suficiente", "Ser el usuario root", "Tener el modo activo configurado"], "a": 0, "e": "Igual que con Apache2 en el Tema 3, son dos capas independientes: la configuración del servicio y los permisos del sistema de archivos."}, {"t": 4, "s": "4.5 Permisos de subida y descarga", "q": "Si write_enable=YES está activo pero el usuario no tiene permiso Unix de escritura en su carpeta, ¿qué pasa al intentar subir un archivo?", "o": ["La subida falla, aunque vsftpd esté configurado para permitirla", "La subida funciona igualmente", "vsftpd cambia los permisos automáticamente", "El servicio se detiene"], "a": 0, "e": "Las dos capas deben estar correctas a la vez; con una fallando, la operación no se completa."}, {"t": 4, "s": "4.6 Cliente FTP en Windows y Linux", "q": "¿Qué orden del cliente ftp de Linux descarga un archivo?", "o": ["put", "get", "bye", "ls"], "a": 1, "e": "get descarga un archivo del servidor al cliente; put hace lo contrario, subir del cliente al servidor."}, {"t": 4, "s": "4.6 Cliente FTP en Windows y Linux", "q": "¿Cómo se accede a un servidor FTP desde el explorador de archivos de Windows?", "o": ["No es posible, hace falta un cliente dedicado", "Escribiendo ftp://servidor en la barra de direcciones", "Solo mediante PowerShell", "Solo con FileZilla"], "a": 1, "e": "El explorador de Windows admite direcciones ftp:// directamente en la barra de direcciones."}, {"t": 4, "s": "4.6 Cliente FTP en Windows y Linux", "q": "¿Qué orden se usa dentro de una sesión FTP de terminal en Linux para forzar el modo pasivo?", "o": ["pasivo", "passive", "mode passive", "set-pasv"], "a": 1, "e": "La orden interactiva dentro de una sesión ftp de terminal es passive, que alterna entre activo y pasivo."}, {"t": 4, "s": "4.7 Las órdenes del cliente FTP: pruébalas una a una", "q": "Estás dentro de una sesión `ftp`. ¿Qué orden cambia la carpeta de **tu equipo** (la local)?", "o": ["`cd`", "`lcd`", "`pwd`", "`put`"], "a": 1, "e": "cd cambia la carpeta del servidor; lcd, la local. Los archivos que descargues con get irán a la carpeta local."}, {"t": 4, "s": "4.7 Las órdenes del cliente FTP: pruébalas una a una", "q": "Quieres subir de una vez todos los `.txt` de tu carpeta local sin que te pregunte por cada uno. ¿Qué escribes?", "o": ["`prompt` y después `mput *.txt`", "`put *.txt`", "`mget *.txt`", "`binary` y después `put *`"], "a": 0, "e": "mput sube varios archivos con comodines; prompt desactiva la pregunta de confirmación de cada uno."}, {"t": 4, "s": "4.7 Las órdenes del cliente FTP: pruébalas una a una", "q": "`rmdir trabajos` contesta `550 Remove directory operation failed.` ¿Qué es lo más probable?", "o": ["El servidor está caído", "La carpeta no está vacía", "El modo pasivo está desactivado", "Has escrito mal la contraseña"], "a": 1, "e": "rmdir solo borra carpetas vacías. Hay que borrar antes su contenido con delete."}, {"t": 4, "s": "4.7 Las órdenes del cliente FTP: pruébalas una a una", "q": "¿Cuál de estas órdenes NO abre el canal de datos?", "o": ["`ls`", "`get informe.txt`", "`rename informe.txt final.txt`", "`put notas.txt`"], "a": 2, "e": "rename solo envía órdenes (RNFR y RNTO) por el canal de control. Listar, descargar y subir mandan contenido, y eso va por el canal de datos."}, {"t": 4, "s": "4.8 Diagnóstico FTP: logs y journalctl", "q": "¿Qué comando ves los mensajes de vsftpd en tiempo real?", "o": ["tail -f /var/log/vsftpd.log siempre", "sudo journalctl -u vsftpd -f", "systemctl watch vsftpd", "vsftpd --debug"], "a": 1, "e": "journalctl -u vsftpd -f es la herramienta de diagnóstico en tiempo real para este servicio, igual que con los demás del módulo."}, {"t": 4, "s": "4.8 Diagnóstico FTP: logs y journalctl", "q": "Login correcto, pero listar archivos falla. Según la tabla, ¿qué sospechas primero?", "o": ["El firewall bloqueando el rango de puertos pasivos", "Que el usuario no existe", "Que local_enable está en NO", "Que el servicio está caído"], "a": 0, "e": "Si el login (canal de control) funciona, el servicio y las credenciales están bien; el problema se traslada al canal de datos."}, {"t": 4, "s": "4.8 Diagnóstico FTP: logs y journalctl", "q": "¿Cuál es el orden correcto de diagnóstico en FTP?", "o": ["Servicio activo, después canal de control, después canal de datos", "Canal de datos, servicio, canal de control", "Cualquier orden es igual de eficiente", "Solo hace falta mirar journalctl, nada más"], "a": 0, "e": "Cada capa descarta un conjunto de causas antes de pasar a investigar la siguiente, ahorrando tiempo."}, {"t": 4, "s": "4.9 Programa completo: FTP integrado con DNS", "q": "¿Qué registro DNS necesitas para que `ftp.practicas.local` funcione?", "o": ["Un CNAME o A apuntando a la IP del servidor FTP", "Un registro MX", "Un registro PTR obligatoriamente", "Ninguno, FTP no usa DNS"], "a": 0, "e": "Igual que con el resto de servicios, hace falta un registro (A o CNAME) que resuelva el nombre a la IP del servidor."}, {"t": 4, "s": "4.9 Programa completo: FTP integrado con DNS", "q": "Un cliente resuelve ftp.practicas.local correctamente y hace login, pero no puede listar archivos. ¿Dónde se concentra el diagnóstico?", "o": ["En el DNS, hay que revisar el registro", "En el canal de datos: firewall del rango pasivo", "En las credenciales de usuario", "Es imposible que ocurra esto"], "a": 1, "e": "Con DNS y login ya confirmados, el fallo se traslada al canal de datos, tal y como se vio en la sesión 4.8."}, {"t": 4, "s": "4.9 Programa completo: FTP integrado con DNS", "q": "¿Por qué la integración de FTP con DNS puede fallar aunque cada uno funcione por separado?", "o": ["Porque el punto de conexión entre ambos (el registro DNS concreto) es un fallo propio de la integración", "Porque FTP y DNS son incompatibles", "Porque hace falta reinstalar los dos servicios juntos", "No puede fallar si cada uno funciona por separado"], "a": 0, "e": "Es el mismo principio ya visto en los cierres de temas anteriores: el punto de conexión introduce posibilidades de fallo propias."}, {"t": 5, "s": "5.1 Qué resuelve SSH: acceso remoto cifrado", "q": "¿Qué problema de Telnet resuelve SSH?", "o": ["Que Telnet no cifra nada, ni siquiera la contraseña", "Que Telnet es más lento", "Que Telnet no funciona en Linux", "Que Telnet necesita más ancho de banda"], "a": 0, "e": "Telnet manda todo en texto plano, incluida la contraseña, algo interceptable por cualquiera con acceso a la red."}, {"t": 5, "s": "5.1 Qué resuelve SSH: acceso remoto cifrado", "q": "¿Qué puerto usa SSH por defecto?", "o": ["21", "22", "23", "443"], "a": 1, "e": "El puerto 22 es el estándar para SSH."}, {"t": 5, "s": "5.1 Qué resuelve SSH: acceso remoto cifrado", "q": "¿Sigue teniendo algún uso Telnet hoy en día?", "o": ["Sí, como herramienta de diagnóstico genérica de puertos, no para administración remota", "No, ha desaparecido completamente", "Sí, es más seguro que SSH para contraseñas", "Sí, pero solo en Windows"], "a": 0, "e": "Telnet se sigue usando como cliente genérico para probar si un puerto responde, pero nunca para sesiones administrativas reales."}, {"t": 5, "s": "5.2 Instalar y configurar OpenSSH en Debian 13", "q": "¿Cómo se llama el servicio de SSH en systemd?", "o": ["openssh", "ssh", "sshd", "ssh-server"], "a": 1, "e": "El nombre del servicio gestionado por systemd es simplemente ssh."}, {"t": 5, "s": "5.2 Instalar y configurar OpenSSH en Debian 13", "q": "¿Qué hace PermitRootLogin no?", "o": ["Impide entrar directamente como root por SSH", "Desactiva SSH completamente", "Impide cualquier login por SSH", "Cifra las contraseñas"], "a": 0, "e": "Obliga a entrar con un usuario normal, usando sudo para tareas administrativas después, en vez de loguearse directamente como root."}, {"t": 5, "s": "5.2 Instalar y configurar OpenSSH en Debian 13", "q": "¿Por qué PermitRootLogin no es una buena práctica?", "o": ["Porque sigue el mismo principio de no trabajar siempre como root, ya visto en el Tema 0", "Porque root no puede usar SSH técnicamente", "Porque ralentiza la conexión", "Porque es obligatorio por el protocolo SSH"], "a": 0, "e": "Es la misma idea de limitar el margen de error y dejar constancia de quién hizo qué, usando sudo en vez de una sesión root directa."}, {"t": 5, "s": "5.3 Autenticación por clave pública", "q": "¿Qué archivo se copia al servidor al configurar autenticación por clave?", "o": ["La clave privada", "La clave pública", "Ambas claves", "Ninguna, se copia la contraseña cifrada"], "a": 1, "e": "Solo la clave pública viaja al servidor; la privada se queda siempre en el equipo del usuario."}, {"t": 5, "s": "5.3 Autenticación por clave pública", "q": "¿Qué comando genera un par de claves SSH?", "o": ["ssh-copy-id", "ssh-keygen", "ssh-genkey", "openssh-keygen"], "a": 1, "e": "ssh-keygen crea el par de claves, privada y pública."}, {"t": 5, "s": "5.3 Autenticación por clave pública", "q": "¿Por qué conviene desactivar PasswordAuthentication tras configurar el acceso por clave?", "o": ["Porque elimina de raíz los ataques de fuerza bruta contra contraseñas", "Porque la autenticación por clave lo exige técnicamente", "Porque acelera la conexión", "Porque libera espacio en disco"], "a": 0, "e": "Sin la opción de entrar por contraseña, un ataque de fuerza bruta (amenaza ya vista en el Tema 0) deja de ser una vía de entrada posible."}, {"t": 5, "s": "5.4 Clientes SSH: Windows y Linux", "q": "¿Qué comando conecta por SSH, tanto en Windows moderno como en Linux?", "o": ["connect-ssh", "ssh usuario@servidor", "putty usuario@servidor", "open-ssh usuario@servidor"], "a": 1, "e": "El mismo comando ssh funciona de forma prácticamente idéntica en ambos sistemas modernos."}, {"t": 5, "s": "5.4 Clientes SSH: Windows y Linux", "q": "¿Para qué sirve el aviso de huella digital la primera vez que conectas a un servidor?", "o": ["Para poder detectar, en el futuro, si alguien se hace pasar por ese servidor", "Es solo un mensaje decorativo sin función real", "Para acelerar la siguiente conexión", "Para elegir el puerto de conexión"], "a": 0, "e": "La huella guardada permite a SSH avisar si en una conexión futura el servidor \"cambia\" de identidad sin explicación."}, {"t": 5, "s": "5.4 Clientes SSH: Windows y Linux", "q": "Si la huella digital de un servidor cambia de golpe sin que tú hayas reinstalado nada, ¿qué deberías hacer?", "o": ["Tratarlo como una señal de alarma y no conectar sin investigar", "Aceptar el cambio sin más, es normal", "Reinstalar tu propio cliente SSH", "Ignorarlo, es un error habitual sin importancia"], "a": 0, "e": "Un cambio de huella inesperado puede indicar un intento de suplantación del servidor real."}, {"t": 5, "s": "5.5 Transferencia segura de archivos: scp y sftp", "q": "¿Qué hace `scp informe.txt usuario@servidor:/ruta/`?", "o": ["Copia informe.txt del cliente al servidor, en la ruta indicada", "Copia informe.txt del servidor al cliente", "Abre una sesión interactiva", "Borra informe.txt del servidor"], "a": 0, "e": "El origen (local) va primero, el destino (remoto) después, en scp."}, {"t": 5, "s": "5.5 Transferencia segura de archivos: scp y sftp", "q": "¿Qué tienen en común scp/sftp y el acceso por clave del Tema 5.3?", "o": ["Reutilizan la misma autenticación SSH, incluida la clave si ya está configurada", "No tienen nada en común", "scp no admite autenticación por clave", "sftp requiere una contraseña distinta siempre"], "a": 0, "e": "Al basarse en el mismo protocolo SSH, ambos aprovechan la misma configuración de autenticación ya hecha."}, {"t": 5, "s": "5.5 Transferencia segura de archivos: scp y sftp", "q": "¿Qué diferencia principal hay entre sftp y el FTP normal del Tema 4?", "o": ["sftp cifra todo el tráfico, FTP normal no", "sftp es más lento siempre", "FTP normal no permite listar archivos", "No hay ninguna diferencia real"], "a": 0, "e": "sftp viaja sobre SSH, cifrado de extremo a extremo, a diferencia del FTP normal visto en el Tema 4."}, {"t": 5, "s": "5.6 Túneles SSH: llevar otras conexiones dentro de SSH", "q": "En `ssh -L 9000:localhost:8000 alumno@192.168.77.5`, ¿a qué máquina se refiere `localhost`?", "o": ["Al servidor 192.168.77.5, porque es él quien hace esa conexión", "Al equipo cliente", "A cualquier máquina de la red", "A ninguna: es un error de sintaxis"], "a": 0, "e": "En un -L, el destino se interpreta desde el servidor. El localhost del cliente es el del navegador: http://localhost:9000."}, {"t": 5, "s": "5.6 Túneles SSH: llevar otras conexiones dentro de SSH", "q": "Has lanzado `ssh -L 9000:localhost:8000 alumno@192.168.77.5`. ¿Qué escribes en el navegador de tu equipo?", "o": ["`http://localhost:9000`", "`http://192.168.77.5:8000`", "`http://localhost:8000`", "`http://192.168.77.5:9000`"], "a": 0, "e": "El túnel abre el 9000 en tu equipo; lo que llega ahí sale por el servidor hacia su 8000."}, {"t": 5, "s": "5.6 Túneles SSH: llevar otras conexiones dentro de SSH", "q": "Un firewall entre tu equipo y el servidor solo deja pasar el puerto 22. ¿Funciona un túnel SSH a un servicio del puerto 8000?", "o": ["Sí: el tráfico del 8000 viaja dentro de la conexión SSH por el 22", "No: hay que abrir el 8000 en el firewall", "Solo si el servicio usa HTTPS", "Solo con un túnel remoto"], "a": 0, "e": "El firewall solo ve una conexión SSH al 22; lo que va dentro no lo ve."}, {"t": 5, "s": "5.6 Túneles SSH: llevar otras conexiones dentro de SSH", "q": "¿Qué tipo de túnel usarías para navegar con Firefox como si estuvieras en el servidor, a cualquier web?", "o": ["Local (-L)", "Remoto (-R)", "Dinámico (-D)", "Ninguno: hace falta una VPN"], "a": 2, "e": "El -D abre un proxy SOCKS en tu equipo y el servidor hace cada conexión que le pidas."}, {"t": 5, "s": "5.7 Escritorio remoto gráfico con xrdp", "q": "¿Qué protocolo implementa xrdp sobre Linux?", "o": ["SSH", "RDP, el mismo del Escritorio remoto de Windows", "FTP", "HTTP"], "a": 1, "e": "xrdp permite que clientes RDP estándar (como el de Windows) se conecten a un escritorio Linux."}, {"t": 5, "s": "5.7 Escritorio remoto gráfico con xrdp", "q": "¿Qué necesita el servidor Linux, además de xrdp, para que el escritorio remoto muestre algo?", "o": ["Un entorno gráfico instalado", "Nada más, xrdp genera su propio escritorio", "Una licencia de Windows", "Un segundo servidor SSH"], "a": 0, "e": "Sin un entorno gráfico de por medio, xrdp no tiene ningún escritorio que mostrar al cliente remoto."}, {"t": 5, "s": "5.7 Escritorio remoto gráfico con xrdp", "q": "¿Qué puerto usa RDP por defecto?", "o": ["22", "21", "3389", "443"], "a": 2, "e": "3389 es el puerto estándar del protocolo RDP."}];
+const HARD_SRI2=[
+['http','Lanzas curl -I http://web.practicas.local/doc y responde 404. ¿Qué sabes seguro?',['El servidor responde y ese recurso no existe','Apache está caído','El nombre no resuelve en el DNS','Falta Require all granted'],0,'Un 404 es una respuesta válida. Apache caído no respondería y Require daría 403.'],
+['http','index.html tiene permisos 600 y su dueño es tu usuario. ¿Qué ve el navegador?',['403 Prohibido','404 No encontrado','500 Error interno','Una página en blanco con 200'],0,'Apache es www-data: el archivo existe pero no puede leerlo.'],
+['http','La web está en /srv/practicas, con permisos 644 correctos, y el bloque Directory no tiene Require all granted. ¿Resultado?',['403 Prohibido','404 No encontrado','Funciona, porque los permisos están bien','Redirección 301'],0,'Son dos capas: fuera de /var/www, sin autorización de Apache, sale 403.'],
+['http','Guardas la web como sites-available/practicas, sin extensión, y la enlazas en sites-enabled. ¿Qué pasa?',['Apache la ignora sin dar error: solo carga *.conf','Apache no arranca','Funciona igual','Se convierte en el sitio por defecto'],0,'apache2.conf incluye sites-enabled/*.conf.'],
+['http','Hay webs para web y otro.practicas.local. Pides http://intranet.practicas.local, que resuelve a la IP del servidor pero no tiene VirtualHost. ¿Qué responde?',['El primer VirtualHost leído, sin dar error','Un 404','Un error de DNS','Un 403'],0,'Si ningún ServerName coincide, responde el primero (000-default si sigue activo).'],
+['http','Una web con nombre propio no carga desde el cliente. ¿Qué compruebas primero?',['Que el nombre resuelve, con dig','apache2ctl configtest','Los permisos de index.html','Reinstalar Apache'],0,'Orden por capas: el DNS va antes que el servicio de aplicación.'],
+['http','Has escrito el VirtualHost *:443 pero Apache no escucha en el 443. ¿Qué falta?',['sudo a2enmod ssl','sudo a2ensite default-ssl','Escribir Listen 443 en apache2.conf','Abrir el 443 en sites-enabled'],0,'Activar el módulo SSL es lo que abre el 443 (ports.conf ya lo prevé).'],
+['http','Un VirtualHost *:443 no tiene SSLEngine on. ¿Qué ocurre?',['El 443 habla HTTP sin cifrar','Apache cifra igualmente','Da 404','Usa el certificado por defecto'],0,'Las tres directivas SSL son obligatorias.'],
+['http','curl https://web.practicas.local falla por el certificado autofirmado. ¿Qué haces?',['curl -k https://web.practicas.local','Arreglar el servidor: está mal','Usar curl -I','Cambiar al puerto 80'],0,'curl no deja aceptar el riesgo: se le dice con -k.'],
+['http','Con Redirect permanent / https://web.practicas.local/, pides http://web.practicas.local/admin/x.html. ¿A dónde vas?',['A https://web.practicas.local/admin/x.html con un 301','A https://web.practicas.local/ con un 301','A la misma URL con un 302','A un 404'],0,'Apache conserva el resto de la ruta.'],
+['http','Ya tienes admin en .htpasswd y ejecutas sudo htpasswd -c /etc/apache2/.htpasswd ana. ¿Qué pasa?',['El archivo se crea de cero: admin desaparece','Se añade ana junto a admin','Da error porque el archivo existe','Se crea una copia del archivo'],0,'-c solo la primera vez.'],
+['http','¿Por qué .htpasswd va en /etc/apache2 y no en /var/www/practicas?',['Dentro del DocumentRoot se podría descargar','Apache no puede leer /var/www','Solo root puede leer /var/www','Por rendimiento'],0,'Separar configuración y contenido servido.'],
+['http','Proteges /admin con autenticación básica pero se entra también por HTTP sin cifrar. ¿Qué riesgo hay?',['Usuario y contraseña viajan codificados, legibles si se captura el tráfico','Ninguno: la autenticación básica cifra','La carpeta deja de estar protegida','Solo se expone el usuario'],0,'Codifica pero no cifra: hace falta HTTPS.'],
+['http','Un AddType mal puesto hace que un .html se sirva como text/plain. ¿Qué ve el usuario?',['El código HTML con sus etiquetas','La página dibujada igual','Una descarga del archivo','Un error 415'],0,'El navegador obedece al Content-Type.'],
+['http','De http://web.practicas.local:8080/buscar.php?q=redes#res, ¿qué llega en la primera línea de la petición?',['GET /buscar.php?q=redes HTTP/1.1','GET /buscar.php?q=redes#res HTTP/1.1','GET http://web.practicas.local:8080/buscar.php HTTP/1.1','GET /buscar.php HTTP/1.1'],0,'El fragmento no se envía; host y puerto van en la cabecera Host.'],
+['http','Estás en http://web.practicas.local/ciclo/smr/index.html y pulsas un enlace a ../index.html. ¿A dónde vas?',['http://web.practicas.local/ciclo/index.html','http://web.practicas.local/ciclo/smr/index.html','http://web.practicas.local/index.html','http://web.practicas.local/../index.html'],0,'Cada ../ sube una carpeta desde la de la página.'],
+['http','Ante un 403, ¿cómo usas los logs?',['access.log para confirmar el código y error.log para ver el motivo','Solo error.log','Solo access.log','journalctl -u ssh'],0,'access = qué pasó; error = por qué.'],
+['http','Renombras foto.png a foto.pdf y la pides. ¿Qué pasa?',['Apache manda application/pdf y el visor dice que está dañada','Apache detecta que es una imagen','El navegador muestra la foto','Da 404'],0,'Apache decide por la extensión, sin abrir el archivo.'],
+['ftp','Login correcto (230), cd y pwd funcionan, pero ls se queda colgado. ¿Dónde está el problema?',['En el canal de datos: rango pasivo cerrado o cliente en modo activo','En la contraseña','El servicio está caído','En el chroot'],0,'ls usa el canal de datos; login, cd y pwd no.'],
+['ftp','El servidor responde 227 Entering Passive Mode (192,168,77,5,156,70). ¿A qué puerto conecta el cliente?',['40006','15670','70','156'],0,'156 × 256 + 70 = 39936 + 70 = 40006.'],
+['ftp','Rango pasivo 40000–40100 y el firewall solo abre el 21 y el 40000. ¿Qué pasará?',['Fallarán las transferencias en las que el servidor dé otro puerto del rango','Funciona siempre','Falla el login','Funciona en modo activo sin cambios'],0,'Cada PASV puede dar otro puerto: hay que abrir el rango entero.'],
+['ftp','¿Cuál de estas órdenes NO abre canal de datos?',['mkdir','ls','get','mput'],0,'mkdir solo usa el canal de control.'],
+['ftp','Con local_umask=022, ¿con qué permisos queda un archivo subido?',['644','755','022','666'],0,'666 menos la escritura de grupo y otros.'],
+['ftp','No has escrito local_umask en vsftpd.conf. ¿Cómo quedan los archivos subidos?',['600: vsftpd usa 077 por defecto','644','666','777'],0,'Solo los ve su dueño.'],
+['ftp','Con local_umask=002, ¿con qué permisos queda una carpeta nueva?',['775','664','755','002'],0,'777 menos la escritura de otros.'],
+['ftp','Al entrar sale «500 OOPS: refusing to run with writable root inside chroot()». ¿Qué pasa?',['chroot_local_user=YES y la carpeta del usuario es escribible','La contraseña es incorrecta','Falta el modo pasivo','write_enable está en NO'],0,'Solución: allow_writeable_chroot=YES o quitar la escritura de la raíz.'],
+['ftp','root intenta entrar por FTP y recibe 530. ¿Por qué?',['Está vetado en /etc/ftpusers','Falta local_enable','El servicio está caído','Por el chroot'],0,'Y debe seguir así: FTP envía la contraseña en claro.'],
+['ftp','write_enable=YES, pero put devuelve 550. Causa más probable:',['La carpeta de destino no tiene permiso Unix de escritura para el usuario','Falta el modo pasivo','El login es incorrecto','El cliente está en modo binario'],0,'Dos capas: configuración y permisos del sistema.'],
+['ftp','Creas un usuario con useradd, sin opciones, y no puede entrar por FTP. ¿Por qué?',['useradd no crea la carpeta ni pone contraseña: hay que usar adduser','vsftpd tiene su propia lista de usuarios','Falta anonymous_enable=YES','Falta reiniciar ssh'],0,'adduser crea usuario, grupo, carpeta y pide contraseña.'],
+['ftp','Cambias vsftpd.conf y el servicio no arranca. ¿Con qué miras el motivo?',['journalctl -u vsftpd','vsftpd -t','apache2ctl configtest','named-checkconf'],0,'vsftpd no tiene validador propio.'],
+['ftp','Con el ftp.exe de Windows y su firewall activo, el login va pero ls falla. ¿Por qué?',['ftp.exe solo funciona en modo activo','La contraseña está mal','ftp.exe no admite login','Falta escribir passive'],0,'No tiene orden passive: usa el explorador, FileZilla o curl.exe.'],
+['ftp','get informe.pdf terminó con 226, pero el archivo no está en Descargas. ¿Dónde está?',['En la carpeta local desde la que lanzaste ftp (o la de lcd)','En el servidor','Se ha borrado','En /tmp'],0,'Compruébalo con !pwd y !ls.'],
+['ftp','En modo pasivo, ¿quién abre la conexión de datos?',['El cliente, hacia un puerto del rango del servidor','El servidor, hacia el cliente','El cliente, al puerto 21','El servidor, al puerto 20 del cliente'],0,'Por eso el firewall del cliente no la bloquea.'],
+['ftp','Activas anon_upload_enable=YES. ¿Qué implica?',['Cualquiera, sin identificarse, puede subir archivos','Solo los usuarios locales suben','Es necesario para que funcione put','El anónimo queda en solo lectura'],0,'Si hay anónimo, siempre de solo lectura.'],
+['ftp','rmdir trabajos devuelve 550. ¿Lo más probable?',['La carpeta no está vacía','El login es incorrecto','La transferencia ha terminado','El modo pasivo está desactivado'],0,'550 = no se puede (no existe, sin permiso o no vacía).'],
+['ssh','sudo systemctl status openssh dice que no encuentra el servicio. ¿Por qué?',['El servicio se llama ssh','No está instalado','El puerto 22 está cerrado','Falta sshd_config'],0,'Paquete openssh-server, servicio ssh.'],
+['ssh','Pones PasswordAuthentication no sin haber probado la clave, y la copia de la clave había fallado. ¿Qué pasa?',['Te quedas sin forma de entrar en remoto','Sigues entrando con contraseña','SSH crea la clave automáticamente','Se reactiva la contraseña sola'],0,'Primero probar la clave, después quitar la contraseña.'],
+['ssh','¿Qué archivo termina en el servidor tras ssh-copy-id?',['El contenido de id_rsa.pub','id_rsa','Los dos','Ninguno: solo se guarda la huella'],0,'La privada nunca sale de tu equipo.'],
+['ssh','En un servidor que usas desde hace semanas, sin reinstalarlo, sale el aviso de huella cambiada. ¿Qué haces?',['Investigar antes de aceptar: puede ser un ataque de intermediario','Aceptar: es normal','Cambiar la contraseña y seguir','Reiniciar el cliente'],0,'La huella sirve para detectar suplantaciones.'],
+['ssh','Con PermitRootLogin no, ¿cómo se administra el servidor por SSH?',['Entrando con un usuario normal y usando sudo','No se puede administrar','Entrando por Telnet','Con scp como root'],0,'Y cada acción queda asociada a una persona.'],
+['ssh','¿Qué hace scp alumno1@servidor:/home/alumno1/informe.txt . ?',['Descarga el archivo a la carpeta actual','Sube el archivo al servidor','Da error de sintaxis','Copia el archivo dentro del servidor'],0,'El punto es «aquí».'],
+['ssh','En ssh -L 9000:localhost:8000 alumno@192.168.77.5, ¿qué máquina es el localhost del medio?',['El servidor 192.168.77.5','Tu equipo','El router','El primer equipo de la red'],0,'La conexión al destino la hace el servidor.'],
+['ssh','Con ese túnel abierto, ¿qué escribes en tu navegador?',['http://localhost:9000','http://localhost:8000','http://192.168.77.5:9000','http://192.168.77.5:8000'],0,'El 9000 se abre en tu equipo.'],
+['ssh','Lanzas ssh -R 9000:localhost:3000 alumno@servidor y un compañero no puede usar servidor:9000. ¿Por qué?',['Por defecto ese puerto solo escucha en 127.0.0.1 del servidor (GatewayPorts no)','El túnel está mal escrito','Había que usar -L','El firewall de tu equipo lo bloquea'],0,'Se prueba desde el propio servidor.'],
+['ssh','Cierras la terminal donde estaba el ssh del túnel. ¿Qué pasa?',['El túnel desaparece','Sigue abierto hasta reiniciar','Queda abierto en el firewall','Pasa a ser un túnel dinámico'],0,'El túnel vive mientras la sesión esté abierta.'],
+['ssh','Quieres usar el xrdp del servidor sin abrir el 3389 a la red. ¿Qué haces?',['ssh -L 13389:localhost:3389 alumno@servidor y conectar a localhost:13389','ssh -R 3389:localhost:13389 alumno@servidor','Abrir el 22 y el 3389','Conectar por Telnet al 3389'],0,'Solo viaja el 22.'],
+['ssh','Instalas xrdp en un Debian en modo consola y te conectas desde Windows. ¿Qué pasa?',['Falla o sale pantalla negra: falta un entorno gráfico','Funciona sin más','Se abre una terminal SSH','Conecta por el puerto 22'],0,'xrdp necesita un escritorio que mostrar.'],
+['ssh','¿Para qué sigue siendo útil Telnet hoy?',['Para probar si un puerto TCP responde','Para administrar servidores de forma segura','Para copiar archivos','Para hacer túneles'],0,'Nunca para administrar: va en claro.'],
+['ssh','¿Qué directiva prohíbe los túneles en el servidor?',['AllowTcpForwarding no','GatewayPorts no','PermitRootLogin no','PasswordAuthentication no'],0,'GatewayPorts solo controla dónde escuchan los -R.'],
+['ssh','¿Qué hace ssh -D 1080 -N alumno@servidor?',['Abre un proxy SOCKS en tu equipo','Abre el puerto 1080 en el servidor','Crea un túnel a un destino fijo','Monta una VPN completa'],0,'Todo lo que pase por él sale desde el servidor.']
+];
+makeTest(document.getElementById('test-sri2'), {
+  key:'sri2-fallos',
+  questions: BANK2.map(b=>({t:['','','','http','ftp','ssh'][b.t], s:b.s, q:b.q, o:b.o, a:b.a, e:b.e, l:'b'}))
+    .concat(HARD_SRI2.map(x=>({t:x[0], s:'Nivel examen', q:x[1], o:x[2], a:x[3], e:x[4], l:'d'}))),
+  topics:[{v:'http',label:'HTTP',cls:'http'},{v:'ftp',label:'FTP',cls:'ftp'},{v:'ssh',label:'SSH',cls:'ssh'}],
+  sim:{label:'Simulacro mezclado', fn:(Q,L)=>shuf([...pickBy(Q,L,'http',9),...pickBy(Q,L,'ftp',7),...pickBy(Q,L,'ssh',6)])}
+});
+
 </script>
 
 </body>
