@@ -14,7 +14,7 @@
   --t0:#8a5a2b; --t0-soft:#f3e9de; --dhcp:#c85a14; --dhcp-soft:#fbe9dc; --dns:#1d5fc2; --dns-soft:#e1ebfa; --http:#0f7a5c; --http-soft:#dcf1ea; --ftp:#7a3fb8; --ftp-soft:#efe5fa; --ssh:#b3264a; --ssh-soft:#fae2e8;
   --ok:#1f7a4a; --ok-soft:#dff2e7; --bad:#b3261e; --bad-soft:#f9e1df; --warn:#8a6100; --warn-soft:#fbf0d2;
   --extra:#6b4bb0; --extra-soft:#ece6f7;
-  --seg:#2e7d3c; --seg-soft:#e1f1e3; --sor:#9b2f6e; --sor-soft:#f7e3ee; --calc:#0d7377; --calc-soft:#dcf0f0;
+  --seg:#2e7d3c; --seg-soft:#e1f1e3; --sor:#9b2f6e; --sor-soft:#f7e3ee; --aw:#4a3fc9; --aw-soft:#e8e6fb; --calc:#0d7377; --calc-soft:#dcf0f0;
   --f-display:"Archivo","Arial Narrow",system-ui,sans-serif;
   --f-body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
   --f-mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
@@ -23,12 +23,12 @@
   --bg:#0e1419; --surface:#151d24; --ink:#e2e8ee; --muted:#95a3b0; --line:#28333d; --code:#0b1116; --code-ink:#d5dee6;
   --t0:#d39a62; --t0-soft:#2a2016; --dhcp:#f08a45; --dhcp-soft:#2d1d12; --dns:#6ea6f7; --dns-soft:#132238; --http:#4fcfa6; --http-soft:#112a23; --ftp:#b98cf0; --ftp-soft:#22172f; --ssh:#f07a98; --ssh-soft:#311520;
   --ok:#5cc58c; --ok-soft:#12271c; --bad:#f07b72; --bad-soft:#2e1614; --warn:#e3b54a; --warn-soft:#2a2210;
-  --extra:#b49af0; --extra-soft:#221b33; --seg:#6cc77c; --seg-soft:#13261a; --sor:#ea8fc4; --sor-soft:#2d1623; --calc:#4ec4c8; --calc-soft:#0f2a2b; color-scheme:dark}}
+  --extra:#b49af0; --extra-soft:#221b33; --seg:#6cc77c; --seg-soft:#13261a; --sor:#ea8fc4; --sor-soft:#2d1623; --aw:#a59df5; --aw-soft:#1c1934; --calc:#4ec4c8; --calc-soft:#0f2a2b; color-scheme:dark}}
 :root[data-theme="dark"]{
   --bg:#0e1419; --surface:#151d24; --ink:#e2e8ee; --muted:#95a3b0; --line:#28333d; --code:#0b1116; --code-ink:#d5dee6;
   --t0:#d39a62; --t0-soft:#2a2016; --dhcp:#f08a45; --dhcp-soft:#2d1d12; --dns:#6ea6f7; --dns-soft:#132238; --http:#4fcfa6; --http-soft:#112a23; --ftp:#b98cf0; --ftp-soft:#22172f; --ssh:#f07a98; --ssh-soft:#311520;
   --ok:#5cc58c; --ok-soft:#12271c; --bad:#f07b72; --bad-soft:#2e1614; --warn:#e3b54a; --warn-soft:#2a2210;
-  --extra:#b49af0; --extra-soft:#221b33; --seg:#6cc77c; --seg-soft:#13261a; --sor:#ea8fc4; --sor-soft:#2d1623; --calc:#4ec4c8; --calc-soft:#0f2a2b; color-scheme:dark}
+  --extra:#b49af0; --extra-soft:#221b33; --seg:#6cc77c; --seg-soft:#13261a; --sor:#ea8fc4; --sor-soft:#2d1623; --aw:#a59df5; --aw-soft:#1c1934; --calc:#4ec4c8; --calc-soft:#0f2a2b; color-scheme:dark}
 
 [hidden]{display:none!important}
 *{box-sizing:border-box}
@@ -79,7 +79,9 @@ section.view{display:grid;gap:28px}
 .dns .block>h3 .sid{background:var(--dns-soft);color:var(--dns)}
 .view.seg .block>h3 .sid,.view.calc .block>h3 .sid,.view.sor .block>h3 .sid{background:var(--cs);color:var(--c)}
 .topic-head{border-left:4px solid var(--c);padding-left:14px}
-.t0{--c:var(--t0);--cs:var(--t0-soft)} .dhcp{--c:var(--dhcp);--cs:var(--dhcp-soft)} .dns{--c:var(--dns);--cs:var(--dns-soft)} .seg{--c:var(--seg);--cs:var(--seg-soft)} .calc{--c:var(--calc);--cs:var(--calc-soft)} .sri{--c:var(--dns);--cs:var(--dns-soft)} .sor{--c:var(--sor);--cs:var(--sor-soft)} .http{--c:var(--http);--cs:var(--http-soft)} .ftp{--c:var(--ftp);--cs:var(--ftp-soft)} .ssh{--c:var(--ssh);--cs:var(--ssh-soft)}
+.t0{--c:var(--t0);--cs:var(--t0-soft)} .dhcp{--c:var(--dhcp);--cs:var(--dhcp-soft)} .dns{--c:var(--dns);--cs:var(--dns-soft)} .seg{--c:var(--seg);--cs:var(--seg-soft)} .calc{--c:var(--calc);--cs:var(--calc-soft)} .sri{--c:var(--dns);--cs:var(--dns-soft)} .sor{--c:var(--sor);--cs:var(--sor-soft)} .http{--c:var(--http);--cs:var(--http-soft)} .ftp{--c:var(--ftp);--cs:var(--ftp-soft)} .ssh{--c:var(--ssh);--cs:var(--ssh-soft)} .aw{--c:var(--aw);--cs:var(--aw-soft)}
+.view.aw .block>h3 .sid,.block.aw>h3 .sid{background:var(--cs);color:var(--c)}
+#awtr-sel{font:inherit;font-size:16px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink)}
 .http .block>h3 .sid,.ftp .block>h3 .sid,.ssh .block>h3 .sid,.block.http>h3 .sid,.block.ftp>h3 .sid,.block.ssh>h3 .sid{background:var(--cs);color:var(--c)}
 .exam-sw{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 4px}.exam-sw[hidden]{display:none!important}.exam-sw a{font-size:.85rem;font-weight:600;text-decoration:none;color:var(--muted);border:1px solid var(--line);background:var(--surface);padding:4px 12px;border-radius:999px}@media (max-width:640px){.exam-sw .exl{display:none}.exam-sw{display:inline-flex}}.exam-sw a[aria-current=page]{color:var(--surface);background:var(--ink);border-color:var(--ink)}
 .pts{display:inline-block;font-family:var(--f-mono);font-size:.8rem;font-weight:600;color:var(--c,var(--ink));background:var(--cs,var(--bg));padding:3px 9px;border-radius:999px}
@@ -255,6 +257,7 @@ footer{border-top:1px solid var(--line);padding-block:20px;font-size:.85rem;colo
     <a href="#sri" data-subj="sri"><span class="dot" style="background:var(--dns)"></span>Servicios en Red</a>
     <a href="#seg" data-subj="seg"><span class="dot" style="background:var(--seg)"></span>Seguridad</a>
     <a href="#sor" data-subj="sor"><span class="dot" style="background:var(--sor)"></span>Sistemas Operativos en Red</a>
+    <a href="#aw" data-subj="aw"><span class="dot" style="background:var(--aw)"></span>Aplicaciones web</a>
   </nav>
   <nav class="exam-sw" aria-label="Examen" hidden><a href="#sri" data-ex="sri">Examen 1<span class="exl"> · T0 · DHCP · DNS</span></a><a href="#sri2" data-ex="sri2">Examen 2<span class="exl"> · HTTP · FTP · SSH</span></a></nav>
   <nav class="tabs" aria-label="Secciones de la asignatura">
@@ -289,6 +292,15 @@ footer{border-top:1px solid var(--line);padding-block:20px;font-size:.85rem;colo
     <a href="#supuestos" data-subj="sor">Supuestos</a>
     <a href="#sor-rutas" data-subj="sor">Rutas y comandos</a>
     <a href="#sor-test" data-subj="sor">Test</a>
+    <a href="#aw" data-subj="aw">Resumen</a>
+    <a href="#appinv" data-subj="aw"><span class="dot" style="background:var(--aw)"></span>1 App Inventor</a>
+    <a href="#pseint" data-subj="aw"><span class="dot" style="background:var(--aw)"></span>2 Pseudocódigo</a>
+    <a href="#java" data-subj="aw"><span class="dot" style="background:var(--aw)"></span>3 Java</a>
+    <a href="#aw-ejer" data-subj="aw">Ejercicios resueltos</a>
+    <a href="#aw-traza" data-subj="aw">Trazas</a>
+    <a href="#aw-errores" data-subj="aw">Encuentra el error</a>
+    <a href="#aw-escribir" data-subj="aw">Escribe el código</a>
+    <a href="#aw-test" data-subj="aw">Test</a>
   </nav>
 </div></header>
 
@@ -319,6 +331,12 @@ footer{border-top:1px solid var(--line);padding-block:20px;font-size:.85rem;colo
       <h3>Sistemas Operativos en Red</h3>
       <ul><li>Directivas de grupo (GPO) en Windows Server</li><li>Herencia, No reemplazar y Bloquear herencia, con simulador</li><li>Derechos de usuario, contraseñas y cuotas de disco</li><li>Supuestos, rutas y test</li></ul>
       <span class="go">Entrar en Sistemas Operativos en Red →</span>
+    </a>
+    <a class="home-card aw" href="#aw">
+      <span class="eyebrow">Asignatura</span>
+      <h3>Aplicaciones web</h3>
+      <ul><li>App Inventor, pseudocódigo (PSeInt) y Java</li><li>Ejercicios de clase con su código y sus fallos</li><li>Trazas paso a paso y «¿qué imprime?»</li><li>Encuentra el error, escribe el código y test</li></ul>
+      <span class="go">Entrar en Aplicaciones web →</span>
     </a>
   </div>
 </section>
@@ -2749,6 +2767,606 @@ HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Policies</pre>
   <div id="test-sor"></div>
 </section>
 
+<!-- ============ APLICACIONES WEB · RESUMEN ============ -->
+<section class="view aw" id="v-aw" data-view="aw" hidden>
+  <div class="head">
+    <span class="eyebrow">Aplicaciones web · Fundamentos de programación</span>
+    <h1>Repaso de App Inventor, pseudocódigo y Java</h1>
+    <p class="lead">Basado en el manual de clase. La prioridad es <b>Java</b>: lee la teoría, predice qué imprime cada programa y compruébalo después. Los códigos de clase se conservan tal cual; sus errores se señalan aparte.</p>
+  </div>
+  <div class="legend">
+    <a href="#appinv" class="aw"><b>1 · App Inventor</b>Diseñador y bloques, menús, propiedades, eventos y métodos, y los ejemplos de clase.</a>
+    <a href="#pseint" class="aw"><b>2 · Pseudocódigo</b>Definir, Leer, Escribir, operadores, Si/Sino, Segun y Mientras en PSeInt.</a>
+    <a href="#java" class="aw"><b>3 · Java</b>Tipos, Scanner, operadores, if/else, switch, while y for, contadores, arrays y métodos.</a>
+  </div>
+  <div class="grid2">
+    <div class="block">
+      <h3>La idea de todo el tema</h3>
+      <div class="formula">Entrada → procesamiento → salida</div>
+      <p class="prose">Un <b>algoritmo</b> es una secuencia finita de instrucciones para resolver un problema. Los programas de clase siguen siempre el mismo esquema, en PSeInt y en Java:</p>
+      <ol class="steps" style="--c:var(--aw);--cs:var(--aw-soft)">
+        <li><div><b>Definir variables</b><span class="muted"><code>Definir x Como Entero</code> · <code>int x;</code></span></div></li>
+        <li><div><b>Entrada de datos</b><span class="muted"><code>Leer x</code> · <code>x = scanner.nextInt();</code></span></div></li>
+        <li><div><b>Procesamiento</b><span class="muted">Cálculos, condiciones y bucles</span></div></li>
+        <li><div><b>Salida</b><span class="muted"><code>Escribir x</code> · <code>System.out.println(x);</code></span></div></li>
+      </ol>
+      <h3 style="margin-top:16px">Plan de estudio</h3>
+      <ol class="plan prose" style="padding-left:1.2em">
+        <li>Java: tipos, división entera y <code>%</code>, <code>if</code>, <code>switch</code>, <code>while</code>/<code>for</code>, arrays y métodos.</li>
+        <li><b>Trazas</b>: sigue los programas paso a paso y luego predice la salida tú solo.</li>
+        <li>Ejercicios resueltos: entiende cada línea y los fallos que tienen.</li>
+        <li>Encuentra el error, Escribe el código y el test en nivel examen.</li>
+      </ol>
+    </div>
+    <div class="block">
+      <h3>Las 10 cosas que más se fallan</h3>
+      <ol class="plan prose" style="padding-left:1.2em">
+        <li><code>7/2</code> entre <code>int</code> da <b>3</b> (trunca). Para 3.5: <code>7/2F</code> o un cast <code>(float)</code>.</li>
+        <li><code>%</code> es el <b>resto</b>: <code>7%2</code> = 1. Sirve para pares (<code>n%2==0</code>) y múltiplos.</li>
+        <li><code>=</code> asigna, <code>==</code> compara. Los <code>String</code> se comparan con <b><code>equals</code></b>.</li>
+        <li><code>"Total: "+2+3</code> da <b>Total: 23</b>: en cuanto hay texto, <code>+</code> concatena.</li>
+        <li>Sin llaves, solo la <b>primera instrucción</b> pertenece al <code>if</code> o al bucle.</li>
+        <li>Un array de 7 elementos va del índice <b>0 al 6</b> (<code>length−1</code>). Acceder a <code>[length]</code> da error.</li>
+        <li>Si no actualizas la variable del <code>while</code>, el bucle es <b>infinito</b>.</li>
+        <li>Contador cuenta sucesos (<code>c++</code>); acumulador suma valores (<code>suma+=x</code>); bandera es un <code>boolean</code>.</li>
+        <li><code>return</code> devuelve un valor; <code>void</code> = no devuelve nada; <code>static</code> se llama con <code>Clase.metodo()</code>.</li>
+        <li>App Inventor: <b>.aia</b> es el proyecto editable; <b>APK</b> se instala en Android.</li>
+      </ol>
+    </div>
+  </div>
+  <div class="note pro"><b class="k">De dónde sale</b><p>Del «Manual 2.º SMR» de clase: App Inventor, PSeInt y Java, sus ejercicios resueltos y el repaso del examen. Todas las salidas de Java de esta web se han comprobado ejecutando el código.</p></div>
+</section>
+
+<!-- ============ 1 APP INVENTOR ============ -->
+<section class="view aw" id="v-appinv" data-view="appinv" hidden>
+  <div class="head topic-head">
+    <span class="eyebrow">Tema 1 · MIT App Inventor</span>
+    <h2>App Inventor: aplicaciones con componentes y bloques</h2>
+    <p class="lead">MIT App Inventor permite crear aplicaciones móviles con componentes visuales y bloques. Se programa <b>por eventos</b>: una pulsación, un temporizador o un sensor desencadenan instrucciones.</p>
+  </div>
+  <div class="toc"><a href="#ai-entorno">Entorno</a><a href="#ai-menus">Menús</a><a href="#ai-pem">Propiedad, evento, método</a><a href="#ai-ejemplos">Ejemplos de clase</a></div>
+
+  <div class="block" id="ai-entorno">
+    <h3><span class="sid">1.1</span>Las dos pantallas: Diseñador y Bloques</h3>
+    <div class="grid2">
+      <div class="prose">
+        <h4>Diseñador</h4>
+        <div class="tw"><table>
+          <tr><th>Zona</th><th>Para qué</th></tr>
+          <tr><td><b>Paleta</b></td><td>Los componentes que se arrastran: Button, Label, TextBox, Clock…</td></tr>
+          <tr><td><b>Visor</b></td><td>La pantalla simulada del móvil</td></tr>
+          <tr><td><b>Componentes</b></td><td>El árbol: Screen1 y lo que contiene (btnCalcular, txtNumero, etiResultado)</td></tr>
+          <tr><td><b>Medios</b></td><td>Imágenes y sonidos subidos</td></tr>
+          <tr><td><b>Propiedades</b></td><td>Text, Visible, Enabled, Width… del componente elegido</td></tr>
+        </table></div>
+        <div class="note key"><b class="k">No visibles</b><p>Componentes como <b>Clock</b> no se ven en la app: aparecen <b>fuera de la pantalla simulada</b>.</p></div>
+      </div>
+      <div class="prose">
+        <h4>Bloques</h4>
+        <ul>
+          <li><b>Categorías integradas</b>: Control, Logic, Math, Text, Lists, Variables, Procedures.</li>
+          <li><b>Bloques de cada componente</b>: sus eventos (<code>when btnCalcular.Click</code>), sus propiedades (<code>set etiResultado.Text</code>) y sus métodos.</li>
+          <li><b>Área de trabajo</b>: donde se encajan los bloques.</li>
+        </ul>
+        <pre class="code" data-file="Nombres de clase">btn  → Button   (btnCalcular)
+txt  → TextBox  (txtNumero)
+eti  → Label    (etiResultado)</pre>
+      </div>
+    </div>
+  </div>
+
+  <div class="block" id="ai-menus">
+    <h3><span class="sid">1.2</span>Menús</h3>
+    <div class="tw"><table>
+      <tr><th>Menú</th><th>Qué se hace</th></tr>
+      <tr><td><b>Projects</b></td><td>Crear, abrir, importar y exportar proyectos (<b>.aia</b>, editable)</td></tr>
+      <tr><td><b>Connect</b></td><td>Probar la app: <b>AI Companion</b> (código QR en el móvil), <b>emulador</b> o <b>USB</b></td></tr>
+      <tr><td><b>Build</b></td><td>Generar el <b>APK</b> para instalar en Android o el <b>AAB</b> para distribución</td></tr>
+      <tr><td><b>Settings</b> · <b>Help</b></td><td>Preferencias y ayuda</td></tr>
+    </table></div>
+    <div class="note trap"><b class="k">Trampa</b><p>El archivo para <b>seguir editando</b> el proyecto es el <b>.aia</b>. El <b>APK</b> es para <b>instalar</b>: no se puede abrir en App Inventor para modificarlo. (Los nombres exactos de los menús pueden variar con el idioma y la versión.)</p></div>
+  </div>
+
+  <div class="block" id="ai-pem">
+    <h3><span class="sid">1.3</span>Propiedad, evento y método</h3>
+    <div class="tw"><table>
+      <tr><th>Concepto</th><th>Qué es</th><th>Ejemplos</th><th>Bloque típico</th></tr>
+      <tr><td><b>Propiedad</b></td><td>Estado de un componente</td><td>Text, Enabled, Visible</td><td><code>set etiResultado.Text to …</code></td></tr>
+      <tr><td><b>Evento</b></td><td>Algo que ocurre</td><td>Click, Timer</td><td><code>when btnCalcular.Click do …</code></td></tr>
+      <tr><td><b>Método</b></td><td>Acción que se pide al componente</td><td>Mostrar un aviso</td><td><code>call Notifier1.ShowAlert …</code></td></tr>
+    </table></div>
+  </div>
+
+  <div class="block" id="ai-ejemplos">
+    <h3><span class="sid">1.4</span>Ejemplos de clase</h3>
+    <div class="grid2">
+      <div class="prose">
+        <h4>ValorAbsoluto</h4>
+        <pre class="code" data-file="Bloques (escritos como texto)">when btnCalcular.Click
+  if  txtNumero.Text &lt; 0
+  then set etiResultado.Text to txtNumero.Text × −1
+  else set etiResultado.Text to txtNumero.Text</pre>
+        <p>Compara el número con cero; si es negativo lo multiplica por −1, y si no, lo copia.</p>
+      </div>
+      <div class="prose">
+        <h4>Adivino</h4>
+        <pre class="code" data-file="Bloques">initialize global númeroSecreto to random integer 1..10
+initialize global intentos to 0
+when btnProbar.Click
+  set intentos to intentos + 1
+  if intentos &lt; 4
+  then comparar el número y mostrar una pista
+when btnNuevaPartida.Click
+  set intentos to 0
+  set númeroSecreto to random integer 1..10</pre>
+        <div class="note trap"><b class="k">Límite del original</b><p>El evento Timer está vacío y el <b>cuarto intento no se comprueba</b>: con <code>intentos &lt; 4</code>, en el 4.º Click intentos vale 4 y no entra.</p></div>
+      </div>
+    </div>
+    <div class="grid2">
+      <div class="prose">
+        <h4>ContarPulsaciones</h4>
+        <pre class="code" data-file="Bloques">when Button1.Click
+  set contador to contador + 1
+  set Button1.Text to contador
+when Clock1.Timer
+  if segundos &gt; 0
+  then set segundos to segundos − 1
+  else set Button1.Enabled to false
+       call Notifier1.ShowAlert "Fin"
+when btnReset.Click
+  set contador to 0
+  set segundos to 10</pre>
+        <p class="muted">En el original, el temporizador vuelve a asignar 20 al llegar a cero.</p>
+      </div>
+      <div class="prose">
+        <h4>BrainTraining</h4>
+        <ul>
+          <li><b>ScreenAritmetica</b>: genera dos números del 1 al 10, muestra la suma y comprueba la respuesta. Si acierta, incrementa <code>aciertos</code> y prepara otra operación.</li>
+          <li><b>ScreenMemoria</b>: recorre una lista de palabras con un <b>bucle por rango</b>, las muestra y después comprueba si la palabra introducida pertenece a la lista.</li>
+        </ul>
+        <div class="note trap"><b class="k">Límites del original</b><p>No evita contar repetidas, y la navegación a la pantalla de memoria no está implementada en los bloques de Screen1.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 2 PSEUDOCÓDIGO ============ -->
+<section class="view aw" id="v-pseint" data-view="pseint" hidden>
+  <div class="head topic-head">
+    <span class="eyebrow">Tema 2 · Pseudocódigo y PSeInt</span>
+    <h2>Pseudocódigo: variables, condiciones y bucles</h2>
+    <p class="lead">Antes de escribir en Java se piensa el algoritmo en pseudocódigo. Las ideas (variables, Si, Segun, Mientras) son las mismas; solo cambia la forma de escribirlas.</p>
+  </div>
+  <div class="toc"><a href="#ps-var">Variables y operadores</a><a href="#ps-si">Si / Sino</a><a href="#ps-segun">Segun</a><a href="#ps-mientras">Mientras</a><a href="#ps-equiv">PSeInt ↔ Java</a><a href="#ps-prog">Programas de clase</a></div>
+
+  <div class="block" id="ps-var">
+    <h3><span class="sid">2.1</span>Variables y operadores</h3>
+    <div class="grid2">
+      <div class="prose">
+        <ul>
+          <li><b><code>Definir</code></b> reserva una variable de un tipo: <b>Entero</b>, <b>Real</b>, <b>Cadena</b>/<b>Caracter</b> o <b>Logico</b>.</li>
+          <li><b><code>Leer</code></b> recibe datos; <b><code>Escribir</code></b> muestra resultados.</li>
+          <li>La <b>asignación</b> cambia el contenido: <code>&lt;-</code> o <code>=</code> según el perfil de PSeInt.</li>
+          <li>La <b>comparación</b> <code>==</code> pregunta si dos valores son iguales.</li>
+        </ul>
+        <pre class="code" data-file="PSeInt">Definir precioUnidad, precioTotal Como Real
+Definir cantidadCamisetas Como Entero
+Escribir "Intro precio "
+Leer precioUnidad</pre>
+      </div>
+      <div class="tw"><table>
+        <tr><th>Lógico</th><th>Significa</th><th>Java</th></tr>
+        <tr><td><code>Y</code></td><td>Exige <b>ambas</b> condiciones</td><td><code>&amp;&amp;</code></td></tr>
+        <tr><td><code>O</code></td><td>Exige <b>al menos una</b></td><td><code>||</code></td></tr>
+        <tr><td><code>NO</code></td><td>Niega</td><td><code>!</code></td></tr>
+      </table></div>
+    </div>
+  </div>
+
+  <div class="block" id="ps-si">
+    <h3><span class="sid">2.2</span>Si / Sino: tomar decisiones</h3>
+    <div class="grid2">
+      <pre class="code" data-file="PSeInt">Si edad &gt;= 18 Entonces
+    Escribir "Mayor de edad"
+Sino
+    Escribir "Menor de edad"
+FinSi</pre>
+      <div class="prose">
+        <p>Una <b>condición</b> es una expresión lógica: verdadera o falsa. Si es verdadera se ejecuta la primera rama; si es falsa, la rama <b>Sino</b> (si existe). Después se sigue tras <b>FinSi</b>.</p>
+        <p>Un <b>Si anidado</b> es una decisión dentro de otra: permite tomar decisiones sucesivas (como en JuegoPreguntas o ecuación).</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="block" id="ps-segun">
+    <h3><span class="sid">2.3</span>Segun: elegir entre varios casos</h3>
+    <div class="grid2">
+      <pre class="code" data-file="PSeInt">Segun opcion Hacer
+    1: Escribir "Alta"
+    2: Escribir "Baja"
+    De Otro Modo: Escribir "Opción incorrecta"
+FinSegun</pre>
+      <p class="prose">Selecciona una alternativa <b>según el valor</b> de una variable. <b>De Otro Modo</b> recoge cualquier valor no previsto (como <code>default</code> en Java). La sintaxis exacta puede variar según el perfil de PSeInt.</p>
+    </div>
+  </div>
+
+  <div class="block" id="ps-mientras">
+    <h3><span class="sid">2.4</span>Mientras: repetir instrucciones</h3>
+    <div class="grid2">
+      <pre class="code" data-file="PSeInt">contador &lt;- 1
+Mientras contador &lt;= 3 Hacer
+    Escribir contador
+    contador &lt;- contador + 1
+FinMientras</pre>
+      <div class="prose">
+        <p>Se comprueba la condición <b>antes de cada vuelta</b>. Si es falsa desde el principio, el cuerpo <b>no se ejecuta ninguna vez</b>.</p>
+        <p>Salida: <b>1, 2, 3</b>. Al llegar a 4 la condición es falsa y termina.</p>
+        <div class="note trap"><b class="k">Bucle infinito</b><p>Hay que actualizar la variable que controla la condición. Sin <code>contador &lt;- contador + 1</code>, el bucle no termina nunca.</p></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="block" id="ps-equiv">
+    <h3><span class="sid">2.5</span>De PSeInt a Java</h3>
+    <div class="tw"><table>
+      <tr><th>PSeInt</th><th>Java</th></tr>
+      <tr><td><code>Definir n Como Entero</code></td><td><code>int n;</code></td></tr>
+      <tr><td><code>Definir x Como Real</code></td><td><code>double x;</code> o <code>float x;</code></td></tr>
+      <tr><td><code>Definir t Como Cadena</code></td><td><code>String t;</code></td></tr>
+      <tr><td><code>Definir ok Como Logico</code></td><td><code>boolean ok;</code></td></tr>
+      <tr><td><code>Leer n</code></td><td><code>n = scanner.nextInt();</code></td></tr>
+      <tr><td><code>Escribir "Hola" n</code></td><td><code>System.out.println("Hola" + n);</code></td></tr>
+      <tr><td><code>Si … Entonces … Sino … FinSi</code></td><td><code>if (…) { … } else { … }</code></td></tr>
+      <tr><td><code>Segun … Hacer … De Otro Modo</code></td><td><code>switch (…) { case 1 -&gt; …; default -&gt; …; }</code></td></tr>
+      <tr><td><code>Mientras … Hacer … FinMientras</code></td><td><code>while (…) { … }</code></td></tr>
+      <tr><td><code>Y</code> · <code>O</code> · <code>NO</code></td><td><code>&amp;&amp;</code> · <code>||</code> · <code>!</code></td></tr>
+      <tr><td><code>Raiz(x)</code> · <code>x^2</code></td><td><code>Math.sqrt(x)</code> · <code>Math.pow(x, 2)</code></td></tr>
+      <tr><td><code>Aleatorio(1,100)</code></td><td>(número aleatorio entre 1 y 100)</td></tr>
+    </table></div>
+  </div>
+
+  <div class="block" id="ps-prog">
+    <h3><span class="sid">2.6</span>Programas de clase</h3>
+    <div class="grid2">
+      <div class="prose">
+        <h4>Descuento</h4>
+        <p>A partir de <b>tres</b> camisetas se paga el 80 % del total (20 % de descuento).</p>
+        <pre class="code" data-file="Descuento.psc">Algoritmo Descuento
+    Definir precioUnidad, precioTotal Como Real
+    Definir cantidadCamisetas Como Entero
+    Escribir "Intro precio "
+    Leer precioUnidad
+    Escribir "Intro nº de camisetas"
+    Leer cantidadCamisetas
+    Si cantidadCamisetas &lt; 3 Entonces
+        precioTotal = cantidadCamisetas * precioUnidad
+    Sino
+        precioTotal = cantidadCamisetas * precioUnidad * 0.80
+    FinSi
+    Escribir "Precio a pagar: " precioTotal
+FinAlgoritmo</pre>
+        <p class="muted">3 camisetas a 20 € → 3 · 20 · 0,80 = <b>48</b>. 2 camisetas → 40 (sin descuento).</p>
+      </div>
+      <div class="prose">
+        <h4>Juego (adivinar el 67)</h4>
+        <pre class="code" data-file="Juego.psc">Definir acertado Como Logico
+Definir numSecreto, num, numIntentos Como Entero
+numSecreto = 67   // Aleatorio(1,100)
+acertado = Falso
+numIntentos = 5
+Mientras numIntentos &gt; 0 Y acertado == Falso Hacer
+    Escribir "Intro num: "
+    Leer num
+    Si num == numSecreto Entonces acertado = Verdadero
+    Sino Si numSecreto &gt; num Entonces
+            Escribir " El numero secreto es mayor"
+         Sino Escribir " El numero secreto es menor"
+         FinSi
+    FinSi
+    numIntentos = numIntentos - 1
+FinMientras
+Si acertado == Falso Escribir "Intentos agotados, vuelve a intentarlo"
+Sino Escribir "Acertaste el numero"
+FinSi</pre>
+        <p class="muted">Bandera <code>acertado</code>, cinco intentos y pistas. El decremento ocurre <b>incluso al acertar</b> (no afecta: el bucle termina igual).</p>
+      </div>
+    </div>
+    <div class="grid2">
+      <div class="prose">
+        <h4>while (cuenta atrás con bandera)</h4>
+        <pre class="code" data-file="while.psc">vueltas = 10
+seguir = Verdadero
+Mientras vueltas &gt;= 0 Y seguir == Verdadero Hacer
+    Escribir vueltas
+    vueltas = vueltas - 1
+    Si vueltas % 5 == 0 Entonces
+        seguir = Falso
+    FinSi
+    Esperar 1 Segundos
+FinMientras</pre>
+        <p class="muted">Muestra <b>10, 9, 8, 7, 6</b>: al bajar a 5, <code>5 % 5 == 0</code> y la bandera <code>seguir</code> pasa a Falso.</p>
+      </div>
+      <div class="prose">
+        <h4>Los demás, y lo que les falta</h4>
+        <div class="tw"><table>
+          <tr><th>Programa</th><th>Qué hace / qué le falta</th></tr>
+          <tr><td><b>DiaSemana</b></td><td>Borrador con <code>Segun numDia</code>: tiene una plantilla sin completar y los casos 2 y 3 dicen «Lunes». Hay que completar los siete días.</td></tr>
+          <tr><td><b>ecuación</b></td><td><code>b^b</code> debe ser <code>b^2</code>, y el denominador <code>(2*a)</code> entre paréntesis en las dos raíces. Controla a = 0 y radicando negativo.</td></tr>
+          <tr><td><b>JuegoNumeroAleatorio</b></td><td>Borrador: el 34 es fijo; el secreto debe salir de <code>Aleatorio(1,100)</code>.</td></tr>
+          <tr><td><b>JuegoPreguntas</b></td><td>Si anidados: solo se llega a la siguiente pregunta si se acierta la anterior. El último mensaje de error es confuso.</td></tr>
+          <tr><td><b>presupuesto</b></td><td>Incompleto: hay que calcular <code>presupuesto*0.80</code> (2SMR), <code>*0.02</code> (2DAM) y <code>*0.18</code> (2Bach) y mostrar los tres.</td></tr>
+        </table></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 3 JAVA ============ -->
+<section class="view aw" id="v-java" data-view="java" hidden>
+  <div class="head topic-head">
+    <span class="eyebrow">Tema 3 · Java · prioridad del examen</span>
+    <h2>Java: de los tipos a los arrays y los métodos</h2>
+    <p class="lead">Lo mismo que en pseudocódigo, con la sintaxis de Java: condiciones entre paréntesis, bloques entre llaves y punto y coma al final de cada instrucción.</p>
+  </div>
+  <div class="toc"><a href="#j-fund">3.1 Fundamentos</a><a href="#j-ops">Operadores</a><a href="#j-if">3.2 if / else</a><a href="#j-switch">3.3 switch</a><a href="#j-bucles">3.4 while y for</a><a href="#j-cont">3.5 Contadores</a><a href="#j-arrays">3.6 Arrays</a><a href="#j-metodos">3.7 Métodos</a></div>
+
+  <div class="block" id="j-fund">
+    <h3><span class="sid">3.1</span>Fundamentos: estructura, tipos y Scanner</h3>
+    <div data-ann="jbase"></div>
+    <div class="grid2">
+      <div class="prose">
+        <ul>
+          <li>Java <b>distingue mayúsculas y minúsculas</b> (<code>edad</code> ≠ <code>Edad</code>).</li>
+          <li>Cada instrucción suele terminar en <b><code>;</code></b>. Las <b>llaves</b> agrupan instrucciones.</li>
+          <li><b><code>main</code></b> es el punto de entrada del programa.</li>
+          <li><b><code>final</code></b> impide reasignar: es una constante (<code>final int MAYORIA = 18;</code>).</li>
+        </ul>
+        <div class="tw"><table>
+          <tr><th>Tipo</th><th>Guarda</th><th>Ejemplo</th></tr>
+          <tr><td><code>int</code></td><td>Entero</td><td><code>int edad = 17;</code></td></tr>
+          <tr><td><code>float</code> · <code>double</code></td><td>Decimales</td><td><code>1.25F</code> es literal float</td></tr>
+          <tr><td><code>boolean</code></td><td><code>true</code> / <code>false</code></td><td><code>boolean fin = false;</code></td></tr>
+          <tr><td><code>String</code></td><td>Texto</td><td><code>String nombre = "Ana";</code></td></tr>
+        </table></div>
+      </div>
+      <div class="prose">
+        <div class="tw"><table>
+          <tr><th>Scanner</th><th>Lee</th></tr>
+          <tr><td><code>nextInt()</code></td><td>Un entero</td></tr>
+          <tr><td><code>nextFloat()</code> · <code>nextDouble()</code></td><td>Un decimal</td></tr>
+          <tr><td><code>next()</code></td><td>Una <b>palabra</b></td></tr>
+          <tr><td><code>nextLine()</code></td><td>Una <b>línea</b> entera</td></tr>
+        </table></div>
+        <div class="tw"><table>
+          <tr><th>Salida</th><th>Qué hace</th></tr>
+          <tr><td><code>System.out.print(x)</code></td><td>Escribe <b>sin</b> saltar de línea</td></tr>
+          <tr><td><code>System.out.println(x)</code></td><td>Escribe <b>y</b> salta de línea</td></tr>
+          <tr><td><code>"\n"</code> · <code>"\t"</code></td><td>Salto de línea · tabulador dentro de un texto</td></tr>
+        </table></div>
+        <div class="note trap"><b class="k">import</b><p>Para usar <code>Scanner</code> hace falta <code>import java.util.Scanner;</code> al principio del archivo.</p></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="block" id="j-ops">
+    <h3><span class="sid">3.1</span>Operadores y las trampas de la división</h3>
+    <div class="grid2">
+      <div class="tw"><table>
+        <tr><th>Operador</th><th>Significa</th></tr>
+        <tr><td><code>+ - * /</code></td><td>Aritmética. <code>/</code> entre enteros <b>trunca</b></td></tr>
+        <tr><td><code>%</code></td><td>Resto de la división</td></tr>
+        <tr><td><code>=</code></td><td><b>Asigna</b></td></tr>
+        <tr><td><code>==</code> · <code>!=</code></td><td>Igual · distinto</td></tr>
+        <tr><td><code>&lt; &gt; &lt;= &gt;=</code></td><td>Comparan (<code>&lt;=</code>, <code>&gt;=</code> incluyen la igualdad)</td></tr>
+        <tr><td><code>&amp;&amp;</code> · <code>||</code> · <code>!</code></td><td>Y · O · NO</td></tr>
+        <tr><td><code>i++</code> · <code>i--</code> · <code>i += 2</code></td><td>Suma uno · resta uno · suma dos</td></tr>
+      </table></div>
+      <div class="tw"><table>
+        <tr><th>Expresión</th><th>Resultado</th><th>Por qué</th></tr>
+        <tr><td><code>7 / 2</code></td><td><b>3</b></td><td>Los dos son int: trunca</td></tr>
+        <tr><td><code>7 / 2F</code></td><td><b>3.5</b></td><td>2F es float</td></tr>
+        <tr><td><code>7 % 2</code></td><td><b>1</b></td><td>Resto</td></tr>
+        <tr><td><code>10 / 4.0</code></td><td><b>2.5</b></td><td>4.0 es double</td></tr>
+        <tr><td><code>suma / (float) n</code></td><td>decimal</td><td>El cast convierte antes de dividir</td></tr>
+        <tr><td><code>"Total: " + 2 + 3</code></td><td><b>Total: 23</b></td><td>Con texto, + concatena</td></tr>
+        <tr><td><code>2 + 3 + " total"</code></td><td><b>5 total</b></td><td>Primero suma 2+3, luego concatena</td></tr>
+        <tr><td><code>Math.pow(2, 3)</code></td><td><b>8.0</b></td><td>Base y exponente; devuelve double</td></tr>
+        <tr><td><code>Math.sqrt(16)</code></td><td><b>4.0</b></td><td>Raíz cuadrada; devuelve double</td></tr>
+      </table></div>
+    </div>
+    <div class="note trap"><b class="k">Comparar textos</b><p>Para comparar el <b>contenido</b> de dos <code>String</code> se usa <code>a.equals(b)</code>, no <code>==</code>.</p></div>
+  </div>
+
+  <div class="block" id="j-if">
+    <h3><span class="sid">3.2</span>Condicionales if / else</h3>
+    <div class="grid2">
+      <pre class="code" data-file="Java">int nota = 7;
+if (nota &gt;= 9) {
+    System.out.println("Sobresaliente");
+} else if (nota &gt;= 5) {
+    System.out.println("Aprobado");
+} else {
+    System.out.println("Suspenso");
+}</pre>
+      <div class="prose">
+        <p>La condición va <b>entre paréntesis</b> y cada rama <b>entre llaves</b>. Con nota 7 se ejecuta <b>solo</b> «Aprobado»: en cuanto una rama se cumple, las demás se saltan.</p>
+        <p>Para varias condiciones alternativas: <b><code>else if</code></b>.</p>
+        <div class="note trap"><b class="k">Sin llaves</b><p>Solo la instrucción inmediata pertenece al <code>if</code>. En <code>if (x &gt; 3) print("A"); print("B");</code> la B se escribe siempre.</p></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="block" id="j-switch">
+    <h3><span class="sid">3.3</span>Selección con switch</h3>
+    <div class="grid2">
+      <pre class="code" data-file="Java · versión moderna (la de clase)">String dia = switch (numDia) {
+    case 1 -&gt; "Lunes";
+    case 2 -&gt; "Martes";
+    default -&gt; "Fuera de rango";
+};</pre>
+      <div class="prose">
+        <p>Elige una rama según el valor. Con <b>flechas</b> no cae en el caso siguiente; usado como expresión <b>produce un valor</b> y termina con <b>punto y coma</b> tras la llave. <b><code>default</code></b> cubre los valores no previstos.</p>
+        <p>En el switch <b>clásico</b> (<code>case 1:</code>) se pone <b><code>break</code></b> para que no continúe al caso siguiente.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="block" id="j-bucles">
+    <h3><span class="sid">3.4</span>Bucles while y for</h3>
+    <div class="grid2">
+      <pre class="code" data-file="Java">int i = 0;            // inicialización
+while (i &lt; 3) {       // condición
+    System.out.println(i);
+    i++;              // actualización
+}
+
+for (int i = 0; i &lt; 3; i++) {
+    System.out.println(i);
+}</pre>
+      <div class="prose">
+        <p>Un bucle tiene <b>inicialización, condición, cuerpo y actualización</b>. Los dos de arriba escriben <b>0, 1, 2</b>.</p>
+        <ul>
+          <li><b>while</b> comprueba antes de cada vuelta: si empieza siendo falsa, no hace ninguna.</li>
+          <li><b>for</b> reúne inicialización, condición y actualización en la cabecera. La actualización (<code>i++</code>) se ejecuta al final de cada vuelta.</li>
+          <li><code>for (int i = 0; i &lt; 5; i++)</code> da <b>5 vueltas</b>: 0 a 4.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="block" id="j-cont">
+    <h3><span class="sid">3.5</span>Contadores, acumuladores y banderas</h3>
+    <div class="grid2">
+      <pre class="code" data-file="Java">int contador = 0;
+int suma = 0;
+for (int i = 1; i &lt;= 5; i++) {
+    if (i % 2 == 0) {
+        contador++;
+        suma += i;
+    }
+}
+// contador = 2, suma = 6
+boolean encontrado = false;</pre>
+      <div class="tw"><table>
+        <tr><th>Variable</th><th>Qué hace</th><th>Cómo</th></tr>
+        <tr><td><b>Contador</b></td><td>Cuenta cuántas veces ocurre algo</td><td><code>contador++</code></td></tr>
+        <tr><td><b>Acumulador</b></td><td>Guarda una suma progresiva</td><td><code>suma += i</code></td></tr>
+        <tr><td><b>Bandera</b></td><td><code>boolean</code> que indica un estado; puede terminar un bucle</td><td><code>encontrado = true</code></td></tr>
+      </table></div>
+    </div>
+    <p class="prose">Se cuentan los pares 2 y 4: contador 2 y suma 6. Una <b>media</b> es suma ÷ contador, comprobando antes que el contador no sea cero.</p>
+  </div>
+
+  <div class="block" id="j-arrays">
+    <h3><span class="sid">3.6</span>Arrays</h3>
+    <div class="grid2">
+      <pre class="code" data-file="Java">int[] edades = {23,17,19,20,18,16,25};
+int suma = 0;
+for (int i = 0; i &lt; edades.length; i++)
+    suma += edades[i];
+float media = suma / (float) edades.length;
+// suma = 138, media = 19.714285</pre>
+      <div class="prose">
+        <ul>
+          <li>Un array guarda elementos <b>del mismo tipo</b>.</li>
+          <li>El primer índice es <b>0</b> y el último <b><code>length − 1</code></b>. Con 7 elementos: 0 a 6.</li>
+          <li>Acceder a <code>edades[edades.length]</code> produce un <b>error</b> (fuera de rango).</li>
+          <li>Se recorre con un <code>for</code> de <code>0</code> a <code>&lt; length</code>.</li>
+          <li><code>nombres[3] = "Ana";</code> cambia el cuarto elemento.</li>
+        </ul>
+        <div class="note trap"><b class="k">Media sin cast</b><p><code>suma / edades.length</code> da <b>19</b> (división entera). Con <code>(float)</code>: 19.714285.</p></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="block" id="j-metodos">
+    <h3><span class="sid">3.7</span>Métodos</h3>
+    <div class="grid2">
+      <div data-ann="jmet"></div>
+      <div class="prose">
+        <p>Un <b>método</b> agrupa código reutilizable con un nombre para poder llamarlo (es lo mismo que una función).</p>
+        <ul>
+          <li>Los <b>parámetros</b> reciben datos (<code>int numA, int numB</code>).</li>
+          <li><b><code>return</code></b> devuelve un resultado a quien llamó.</li>
+          <li><b><code>void</code></b> indica que no devuelve nada.</li>
+          <li><b><code>static</code></b> permite llamarlo con el nombre de la clase: <code>Metodos.sumar(3, 6)</code> → <b>9</b>.</li>
+          <li><b><code>throws InterruptedException</code></b> declara la posible interrupción de <code>Thread.sleep(1000)</code> (pausa de 1 s).</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ EJERCICIOS RESUELTOS ============ -->
+<section class="view aw" id="v-aw-ejer" data-view="aw-ejer" hidden>
+  <div class="head">
+    <span class="eyebrow">Ejercicios de clase · Java</span>
+    <h2>Ejercicios resueltos</h2>
+    <p class="lead">El código original de cada ejercicio, qué hace, qué imprime y qué le falla. Pulsa <b>Ver código</b> para abrirlo.</p>
+  </div>
+  <div id="aw-ejer-list" style="display:grid;gap:16px"></div>
+</section>
+
+<!-- ============ TRAZAS ============ -->
+<section class="view aw" id="v-aw-traza" data-view="aw-traza" hidden>
+  <div class="head">
+    <span class="eyebrow">Práctica · seguir el código</span>
+    <h2>Trazas</h2>
+    <p class="lead">Primero sigue los programas paso a paso viendo cómo cambian las variables. Después, predice tú la salida sin ayuda.</p>
+  </div>
+  <div class="block">
+    <h3><span class="sid">paso a paso</span>Traza guiada</h3>
+    <div class="row"><select id="awtr-sel" aria-label="Programa" style="min-width:220px"></select></div>
+    <div class="grid2" style="margin-top:10px">
+      <div style="min-width:0"><div class="bug-lines" id="awtr-code"></div></div>
+      <div style="display:grid;gap:10px;align-content:start;min-width:0">
+        <div class="tw"><table id="awtr-vars"></table></div>
+        <div class="expl" id="awtr-note"></div>
+        <div><div class="eyebrow">Consola</div><pre class="code" id="awtr-out" style="min-height:3em;margin:4px 0 0"></pre></div>
+      </div>
+    </div>
+    <div class="row"><button type="button" class="btn" id="awtr-prev">◀ Atrás</button><button type="button" class="btn primary" id="awtr-next">Paso siguiente ▶</button><button type="button" class="btn" id="awtr-reset">Reiniciar</button><span class="muted" id="awtr-pos"></span></div>
+  </div>
+  <div class="block">
+    <h3><span class="sid">sin ayuda</span>¿Qué imprime?</h3>
+    <p class="muted">Escribe la salida tal cual. Si imprime varias cosas, sepáralas con espacios.</p>
+    <pre class="code" id="pr-code" style="margin:0"></pre>
+    <div class="row"><input type="text" id="pr-ans" autocomplete="off" spellcheck="false" aria-label="Salida" style="flex:1;min-width:200px"><button type="button" class="btn primary" id="pr-check">Comprobar</button><button type="button" class="btn" id="pr-show">Ver solución</button><button type="button" class="btn" id="pr-next">Otro</button><span class="muted" id="pr-score"></span></div>
+    <div class="expl" id="pr-expl" hidden></div>
+  </div>
+</section>
+
+<!-- ============ ERRORES ============ -->
+<section class="view aw" id="v-aw-errores" data-view="aw-errores" hidden>
+  <div class="head">
+    <span class="eyebrow">Práctica</span>
+    <h2>Encuentra el error</h2>
+    <p class="lead">Toca las líneas que están mal y pulsa <b>Comprobar</b>. Muchos son los fallos reales de los ejercicios de clase.</p>
+  </div>
+  <div class="row"><div class="segc" id="awerr-filter" role="group" aria-label="Filtrar"><button type="button" data-f="all" aria-pressed="true">Todos</button><button type="button" data-f="ja" aria-pressed="false">Java</button><button type="button" data-f="ps" aria-pressed="false">PSeInt</button></div><span class="muted" id="awerr-score"></span></div>
+  <div id="awerr-list" style="display:grid;gap:20px"></div>
+</section>
+
+<!-- ============ ESCRIBIR ============ -->
+<section class="view aw" id="v-aw-escribir" data-view="aw-escribir" hidden>
+  <div class="head">
+    <span class="eyebrow">Práctica · de memoria</span>
+    <h2>Escribe el código</h2>
+    <p class="lead">Escribe el programa sin mirar. <b>Corregir</b> revisa las piezas clave; después compara con la solución.</p>
+  </div>
+  <div id="aww-list" style="display:grid;gap:20px"></div>
+</section>
+
+<!-- ============ TEST ============ -->
+<section class="view aw" id="v-aw-test" data-view="aw-test" hidden>
+  <div class="head">
+    <span class="eyebrow">Autoevaluación</span>
+    <h2>Test de Aplicaciones web</h2>
+    <p class="lead">Por defecto, nivel <b>Examen</b>: trazas de código y opciones que se parecen. El nivel <b>Básico</b> tiene preguntas directas del manual. Los fallos se guardan en este navegador.</p>
+  </div>
+  <div id="test-aw"></div>
+</section>
+
 </main>
 <footer><div class="wrap">Servicios en Red: basado en el curso phergar23.github.io/Servicios-De-Red (Temas 0, 1 y 2, solo lo dado en clase). Seguridad: basado en los apuntes UD01 y UD02 del IES Almunia y las prácticas SAI I y Potencia y costes. Sistemas Operativos en Red: basado en los apuntes «Directivas de grupo» y «Cuotas de disco» y en somebooks.es (5.5 Asignación de derechos a usuarios y grupos). Lo marcado como «extra pro» no está en los apuntes.</div></footer>
 
@@ -2758,6 +3376,36 @@ const BANK = [{"t": 0, "s": "0.1 Capas: por qué un mensaje no viaja de un salto
 
 /* ---------- archivos anotados ---------- */
 const ANN = {
+jbase:{file:'Edad.java · estructura de un programa',rows:[
+ ['import java.util.Scanner;','Importa Scanner para poder leer del teclado.'],
+ ['public class Edad {','La clase que agrupa el código. El archivo se llama igual: Edad.java.'],
+ ['    public static void main(String[] args) {','main: el punto de entrada. El programa empieza aquí.'],
+ ['        final int MAYORIA = 18;','Constante: final impide reasignarla.'],
+ ['        int edad;','Declara una variable entera.'],
+ ['        Scanner entrada = new Scanner(System.in);','Crea el lector del teclado.'],
+ ['        System.out.println("Intro edad: ");','Escribe el texto y salta de línea.'],
+ ['        edad = entrada.nextInt();','Lee un entero y lo guarda en edad.'],
+ ['        if (edad >= MAYORIA) System.out.println("Mayor");','Condición entre paréntesis.'],
+ ['        else System.out.println("Menor");','Rama cuando la condición es falsa.'],
+ ['    }','Cierra main.'],
+ ['}','Cierra la clase.']]},
+jmet:{file:'Metodos.java y TestMetodos.java',rows:[
+ ['public class Metodos {','Esta clase no tiene main: solo define métodos.'],
+ ['    public static int sumar(int numA, int numB) {','static: se llama con Metodos.sumar. int: devuelve un entero. Dos parámetros.'],
+ ['        return numA + numB;','Devuelve la suma a quien llamó.'],
+ ['    }',''],
+ ['    public static void cuentaAtras() throws InterruptedException {','void: no devuelve nada. throws por Thread.sleep.'],
+ ['        int contador = 10;','Inicialización.'],
+ ['        while (contador >= 0) {','Condición.'],
+ ['            System.out.println(contador);',''],
+ ['            contador = contador - 1;','Actualización: sin ella, bucle infinito.'],
+ ['            Thread.sleep(1000);','Espera 1000 ms = 1 segundo.'],
+ ['        }',''],
+ ['        System.err.println("Despegando...");','System.err: salida de errores (sale en rojo en la consola).'],
+ ['    }',''],
+ ['}',''],
+ ['// En TestMetodos.main:',''],
+ ['System.out.println(Metodos.sumar(3, 6));','Llama al método con 3 y 6 y escribe lo que devuelve: 9.']]},
 vh2s:{file:'/etc/apache2/sites-available/practicas.conf · dos sitios en un archivo',rows:[
  ['<VirtualHost *:80>','Primera web. * = cualquier IP del servidor; :80 = puerto HTTP.'],
  ['    ServerName web.practicas.local','Su nombre: Apache lo compara con la cabecera Host.'],
@@ -2887,8 +3535,8 @@ document.querySelectorAll('pre.code[data-file]').forEach(pre=>{
 });
 
 /* ---------- navegación ---------- */
-const VIEWS=['inicio','sri','t0','dhcp','dns','errores','escribir','comandos','test','seg','ud1','ud2','sai','formulas','calculos','seg-test','sor','gpo','herencia','derechos','cuotas','supuestos','sor-rutas','sor-test','sri2','http','ftp','ssh','errores2','escribir2','comandos2','test2'];
-const SUBJ=v=>v==='inicio'?null:['sri2','http','ftp','ssh','errores2','escribir2','comandos2','test2'].includes(v)?'sri2':(['seg','ud1','ud2','sai','formulas','calculos','seg-test'].includes(v)?'seg':['sor','gpo','herencia','derechos','cuotas','supuestos','sor-rutas','sor-test'].includes(v)?'sor':'sri');
+const VIEWS=['inicio','sri','t0','dhcp','dns','errores','escribir','comandos','test','seg','ud1','ud2','sai','formulas','calculos','seg-test','sor','gpo','herencia','derechos','cuotas','supuestos','sor-rutas','sor-test','sri2','http','ftp','ssh','errores2','escribir2','comandos2','test2','aw','appinv','pseint','java','aw-ejer','aw-traza','aw-errores','aw-escribir','aw-test'];
+const SUBJ=v=>v==='inicio'?null:['aw','appinv','pseint','java','aw-ejer','aw-traza','aw-errores','aw-escribir','aw-test'].includes(v)?'aw':['sri2','http','ftp','ssh','errores2','escribir2','comandos2','test2'].includes(v)?'sri2':(['seg','ud1','ud2','sai','formulas','calculos','seg-test'].includes(v)?'seg':['sor','gpo','herencia','derechos','cuotas','supuestos','sor-rutas','sor-test'].includes(v)?'sor':'sri');
 function route(){
   const h=(location.hash||'#inicio').slice(1);
   let view=VIEWS.includes(h)?h:null, anchor=null;
@@ -2899,7 +3547,7 @@ function route(){
   document.querySelectorAll('nav.tabs a').forEach(a=>{a.hidden=a.dataset.subj!==subj; a.setAttribute('aria-current',a.getAttribute('href')==='#'+view?'page':'false');});
   document.querySelectorAll('nav.subj a').forEach(a=>a.setAttribute('aria-current',(a.dataset.subj===subj||(subj==='sri2'&&a.dataset.subj==='sri'))?'page':'false'));
   {const sw=document.querySelector('nav.exam-sw'); sw.hidden=!(subj==='sri'||subj==='sri2'); sw.querySelectorAll('a').forEach(a=>a.setAttribute('aria-current',a.dataset.ex===subj?'page':'false'));}
-  document.title=subj==='sor'?'Sistemas Operativos en Red · Repaso 2.º SMR':subj==='seg'?'Seguridad · Repaso 2.º SMR':subj==='sri2'?'Servicios en Red · Examen 2 · Repaso 2.º SMR':subj==='sri'?'Servicios en Red · Repaso 2.º SMR':'Repaso 2.º SMR';
+  document.title=subj==='aw'?'Aplicaciones web · Repaso 2.º SMR':subj==='sor'?'Sistemas Operativos en Red · Repaso 2.º SMR':subj==='seg'?'Seguridad · Repaso 2.º SMR':subj==='sri2'?'Servicios en Red · Examen 2 · Repaso 2.º SMR':subj==='sri'?'Servicios en Red · Repaso 2.º SMR':'Repaso 2.º SMR';
   const cur=document.querySelector('nav.tabs a[aria-current="page"]'); if(cur) cur.scrollIntoView({block:'nearest',inline:'nearest'});
   if(anchor){ requestAnimationFrame(()=>{const y=anchor.getBoundingClientRect().top+scrollY-document.querySelector('header.top').offsetHeight-12; scrollTo(0,y);}); } else scrollTo(0,0);
 }
@@ -4178,6 +4826,595 @@ makeTest(document.getElementById('test-sri2'), {
     .concat(HARD_SRI2.map(x=>({t:x[0], s:'Nivel examen', q:x[1], o:x[2], a:x[3], e:x[4], l:'d'}))),
   topics:[{v:'http',label:'HTTP',cls:'http'},{v:'ftp',label:'FTP',cls:'ftp'},{v:'ssh',label:'SSH',cls:'ssh'}],
   sim:{label:'Simulacro mezclado', fn:(Q,L)=>shuf([...pickBy(Q,L,'http',9),...pickBy(Q,L,'ftp',7),...pickBy(Q,L,'ssh',6)])}
+});
+
+
+/* ================= APLICACIONES WEB ================= */
+const LBLAW={ai:'App Inventor',ps:'PSeInt',ja:'Java'};
+
+/* ---------- ejercicios resueltos ---------- */
+const AWEJ=[
+{n:'Ejer1ValorAbsoluto',d:'Lee un número; si es negativo le cambia el signo (× −1) y si no, lo conserva.',o:'Con −4: <code>|-4|=4</code>',f:'Funciona. La variable se llama <code>valorAbosoluto</code> (errata en el nombre, pero es coherente en todo el código).',c:String.raw`import java.util.Scanner;
+
+public class Ejer1ValorAbsoluto {
+
+	public static void main(String[] args) {
+		//Las variables
+		Scanner scanner = new Scanner(System.in);
+		int num, valorAbosoluto;
+
+		//Entrada
+		System.out.println("intro  num: ");
+		num = scanner.nextInt();
+
+		//proceso de la info
+		if (num < 0) valorAbosoluto = num * -1;
+		else valorAbosoluto = num;
+
+		//Salida
+		System.out.println("|" + num+"|=" + valorAbosoluto );
+	}
+}`},
+{n:'Ejer2Pulsaciones',d:'Calcula <code>(MAX_PULSACIONES − edad) / TIEMPO</code> con dos constantes <code>final</code>.',o:'Con 20 años: (2−20)/6 = <b>−3</b>',f:'<code>MAX_PULSACIONES</code> vale 2, y da resultados negativos. Para la fórmula didáctica (220 − edad)/6 debe ser <b>220</b>. Además es división entera. (No es una recomendación médica.)',c:String.raw`import java.util.Scanner;
+
+public class Ejer2Pulsaciones {
+
+	public static void main(String[] args)
+	{
+	//Las variables
+		Scanner scanner = new Scanner(System.in);//Objeto para leer por teclado
+	    int edad, numPulsaciones; //int es Entero
+	    final int MAX_PULSACIONES=2, TIEMPO=6;//final significa constante.
+
+	//Entrada
+	     System.out.println("Intro edad: ");// Escribir por pantalla
+	     edad= scanner.nextInt();//Leer por teclado
+
+	//Proceso de la info
+	     numPulsaciones = (MAX_PULSACIONES-edad)/TIEMPO;
+
+	//Salida
+		System.out.println("Sus pulsaciones no deberian subir de: " + numPulsaciones);
+	}
+}`},
+{n:'Ejer3_hipotenusa',d:'Teorema de Pitágoras: <code>Math.sqrt(Math.pow(c1, 2) + c2*c2)</code> con <code>double</code>.',o:'Con 3 y 4: <code>Hipotenusa: 5.0</code>',f:'Las dos primeras líneas (<code>Math.sqrt(8); Math.pow(2, 3);</code>) calculan algo y <b>descartan el resultado</b>: no sirven para nada.',c:String.raw`import java.util.Scanner;
+
+public class Ejer3_hipotenusa {
+
+	public static void main(String[] args) {
+
+		Math.sqrt(8);
+	    Math.pow(2, 3); // 2 es la base, y 3 el exponente
+	  //Declaración variables
+	    double cateto1, cateto2, hipotenusa;
+	    Scanner scanner = new Scanner(System.in);
+
+		//Entrada
+		System.out.println("Intro cateto 1: ");
+		cateto1 = scanner.nextDouble();
+		System.out.println("Intro cateto 2: ");
+		cateto2 = scanner.nextDouble();
+
+		//Proceso de la info
+		   hipotenusa = Math.sqrt(Math.pow(cateto1, 2) + cateto2*cateto2);
+
+		//Salida
+		  System.out.print("Hipotenusa: " + hipotenusa);
+	}
+}`},
+{n:'Ejer4_Porcentajes',d:'Porcentaje de mujeres y hombres. El <code>(float)</code> hace que la división sea real.',o:'30 mujeres y 10 hombres: 75.0 y 25.0',f:'Si los dos son 0, <code>total</code> es 0 y habría que controlarlo. Los comentarios dan las tres formas de división real: literal <code>100F</code>, variable <code>float</code> o cast.',c:String.raw`import java.util.Scanner;
+
+public class Ejer4_Porcentajes {
+
+	public static void main(String[] args) {
+		//Las variables
+	     int numHombres, numMujeres, total;
+	     float porcentajeHombres, porcentajeMujeres;
+	     Scanner entrada = new Scanner(System.in);
+
+		//Entrada
+		 System.out.println("Mujeres: ");
+		 numMujeres = entrada.nextInt();
+		 System.out.println("Hombres: ");
+		 numHombres = entrada.nextInt();
+
+		//Proceso de la info
+		  total = numHombres + numMujeres;
+		  porcentajeMujeres = (numMujeres *100)/ (float)total;
+		  porcentajeHombres = (numHombres *100)/ (float)total;
+		   // soluciones para que la división sea real en vez de entera
+		  // un litearal como float 100F
+		  // declarar una de las variables como float
+		   // cast - convertir
+
+		//Salida
+		  System.out.println("Mujeres %: " +porcentajeMujeres);
+		  System.out.println("Hombres %: " +porcentajeHombres);
+	}
+}`},
+{n:'Ejer5_Salario',d:'Sube el salario un 25 %: <code>salario * 1.25F</code>.',o:'Con 1000: <code>Tu nuevo salario es: 1250.0</code>',f:'Funciona. <code>1.25F</code> es un literal <code>float</code> (sin la F sería double y no compilaría al guardarlo en un float).',c:String.raw`import java.util.Scanner;
+
+public class Ejer5_Salario {
+
+	public static void main(String[] args) {
+		//Las variables
+	     float salario;
+		 Scanner entrada = new Scanner(System.in);
+
+		//Entrada
+		System.out.println("Salario: ");
+		salario = entrada.nextFloat();
+
+		//Proceso de la info
+		   salario = salario * 1.25F;
+
+		//Salida
+		   System.out.println("Tu nuevo salario es: " + salario);
+	}
+}`},
+{n:'Ejer9_Ecuacion',d:'Ecuación de 2.º grado con coeficientes fijos (a=2, b=16, c=5). Condiciones anidadas: controla a = 0 y discriminante negativo.',o:'<code>x1 = -0.3257…</code> y <code>x2= -7.6742…</code> (radicando 216)',f:'No calcula raíces complejas, y los coeficientes son fijos (la entrada se iba a añadir al final). Aquí el denominador sí está bien: <code>(2*a)</code>.',c:String.raw`public class Ejer9_Ecuacion {
+
+	public static void main(String[] args) {
+		//Declaración de variables
+	     int a=2,b=16,c=5;
+		 // int a,b,c;
+	     double raiz, radicando,x1,x2;
+
+		//Proceso de la info
+		 if(a==0) System.out.println("Error de división entre 0");
+		 else
+		 { radicando = b*b -(4*a*c);
+		   if (radicando<0) System.out.println("Número conjugado...");
+		   else
+		     { raiz = Math.sqrt(radicando);
+		       x1= (-b + raiz)/(2*a);
+		       x2= (-b - raiz)/(2*a);
+			   System.out.println("x1 = " + x1 +"\nx2= " + x2);
+		      }
+		 }
+	}
+}`},
+{n:'Ejer10_dia',d:'Número de día → nombre con un <code>switch</code> con flechas usado como expresión.',o:'Con 1: <code>Lunes</code> · con 9: <code>Valor fuera de rango</code>',f:'<b>No compila</b>: hay texto suelto después del println («yo puedo escribir sin mirar»). Hay que borrarlo. Los días 2–7 están abreviados (M, Mi, J…).',c:String.raw`import java.util.Scanner;
+
+public class Ejer10_dia {
+
+	public static void main(String[] args) {
+		 int numDia;
+		 String nombreDia;
+		 Scanner entrada = new Scanner(System.in);
+
+		System.out.println("Número del día: ");
+		numDia = entrada.nextInt();
+
+         nombreDia = switch (numDia) {
+		case 1 -> "Lunes";
+		case 2 -> "M";
+		case 3 -> "Mi";
+		case 4 -> "J";
+		case 5-> "V";
+		case 6-> "S";
+		case 7-> "D";
+		default-> "Valor fuera de rango";
+		};
+
+		System.out.println(nombreDia); yo puedo escribir sin mirar
+	}
+}`},
+{n:'HolaMundo',d:'Lee edad y nombre, escribe Menor o Mayor, «hola» y abre una ventana con <code>JOptionPane.showMessageDialog</code>.',o:'Con 17: <code>Menor</code>, <code>hola</code> y la ventana «Hola»',f:'El <code>nombre</code> se lee con <code>next()</code> pero <b>no se usa</b>. El if/else sin llaves funciona porque cada rama tiene una sola instrucción.',c:String.raw`import java.util.Scanner;
+import javax.swing.JOptionPane;
+
+public class HolaMundo {
+
+	public static void main(String[] args) {
+		int edad;
+		String nombre;
+
+		Scanner scanner = new Scanner(System.in);
+
+		System.out.println("Intro edad");
+		edad = scanner.nextInt();
+		System.out.println("Intro nombre: ");
+		nombre = scanner.next();
+
+		if (edad<18 )
+			System.out.println("Menor");
+		else
+			System.out.println("Mayor");
+
+		System.out.println("hola");
+		JOptionPane.showMessageDialog(null, "Hola");
+	}
+}`},
+{n:'Metodos y TestMetodos',d:'<code>Metodos</code> define <code>sumar</code> (devuelve int) y <code>cuentaAtras</code> (void, con <code>Thread.sleep</code>); no tiene main. <code>TestMetodos</code> llama a <code>Metodos.sumar(3, 6)</code>.',o:'<code>9</code>',f:'Funciona. <code>cuentaAtras</code> escribiría 10…0 y «Despegando...» por <code>System.err</code>, pero su llamada está comentada.',c:String.raw`public class Metodos {
+// Un método es lo mismo que una función: es un trozo de código al que le ponemos
+// un nombre o etequeta para poder llamarlo o ejecutarlo.
+
+ public static  int  sumar ( int numA, int numB)
+ {
+	 return numA+ numB;
+ }
+
+public static void cuentaAtras() throws InterruptedException
+{
+	int contador=10;//inicialización
+	 while (contador >= 0)//condición
+	 {
+		 System.out.println(contador);
+		 contador = contador - 1;//variación
+		 Thread.sleep(1000);
+	 }
+	 System.err.println("Despegando...");
+}
+}
+
+public class TestMetodos {
+	public static void main(String[] args) throws InterruptedException {
+		//Metodos.cuentaAtras();
+		System.out.println(Metodos.sumar(3, 6));
+	}
+}`},
+{n:'Multiplos3',d:'Seis ejercicios en uno: múltiplos de 3, array de nombres, media, mínimo, mayores/menores y el ascensor con bandera.',o:'0 3 6 … 99 (34 números) · Ana · media 19.714285 · mínimo 16 · Mayores: 5 Menores: 2 · Nº de personas: 2',f:'El ascensor imprime <b>2</b> aunque solo entra una persona: el índice cuenta también el intento rechazado (<code>ind++</code> se ejecuta tras poner <code>fin=true</code>). Hay que usar un contador de admitidos aparte.',c:String.raw`import java.awt.Toolkit;
+
+public class Multiplos3 {
+
+	public static void main(String[] args) throws InterruptedException {
+	    int multiplo=0;
+		for (int cont=1; multiplo<100   ; cont++)
+		{
+		   System.out.println(multiplo);
+		   multiplo =cont*3;
+		}
+
+		String[] nombres ={"Juan","Alberto","Josefa","Apolonio"};
+		nombres[3]= "Ana";
+		System.out.println(nombres[nombres.length-1]);
+		for (int ind=0; ind<nombres.length; ind++)
+			System.out.println(nombres[ind]);
+
+		// Media de un array de enteros
+		int[] edades= {23,17,19,20,18,16,25};
+		int suma=0;//variable acumuladora
+		for (int ind=0; ind<edades.length; ind++)
+			 suma =  suma + edades[ind];
+		//acaba el bucle, se repite solo la linea de suma=... pq no hay llaves
+		float media = suma/ (float)edades.length;
+		  System.out.println(media);
+
+		int minimo= edades[0];
+		for (int ind=1; ind<edades.length; ind++)
+		{ if (edades[ind]< minimo) minimo= edades[ind];
+		}
+		System.out.println(minimo);
+
+		int contMayores=0, contMenores=0;
+		for (int ind=0; ind<edades.length; ind++ )
+		{ if (edades[ind]<18) contMenores++;
+		  else  contMayores++;
+		}
+		System.out.println("Mayores: " + contMayores + "\tMenores: " +contMenores);
+
+		// pitar y cerrar la puerta del ascensor cuando supere 300kg de peso.
+		int[] pesos= {300,79,180,59,89,120,63,85};
+		int totalPeso =0;
+		boolean fin=false;
+		int ind;
+		for ( ind=0; ind<pesos.length && fin==false; ind++)
+		{ if (totalPeso + pesos[ind] > 300 )
+			{pitar();
+			 fin=true;
+			}
+		  else totalPeso = totalPeso + pesos[ind];
+		}
+		System.out.println("\nNº de personas en el ascensor: "+ ind);
+	}
+
+	public static void pitar() throws InterruptedException
+	{ System.out.print("pi");
+      for (int cont=0;cont<80 ;cont++)
+      { Thread.sleep(50);
+    	  System.out.print("i");
+    	  Toolkit.getDefaultToolkit().beep();
+      }
+	}
+}`},
+{n:'Pares',d:'Pares entre dos números: si el mínimo es impar lo sube al siguiente par y avanza de 2 en 2, como máximo tres.',o:'Entre 3 y 15: <code>4</code>, <code>6</code>, <code>8</code>',f:'No intercambia los límites si se introducen al revés (mínimo mayor que máximo).',c:String.raw`import java.util.Scanner;
+
+public class Pares {
+
+	public static void main(String[] args) {
+		// mostrar pares entre un numero  y otro número introcido por teclado.
+		int numMin, numMax, contador=0, cantidad=0; // inicialización
+		Scanner scanner = new Scanner(System.in);
+
+		System.out.println("Intro numMin");
+		numMin= scanner.nextInt();
+		System.out.println("Intro numMax");
+		numMax= scanner.nextInt();
+
+		if (numMin % 2 !=0 ) numMin++;
+		contador = numMin;
+		// intercambiar cambiar max por min
+
+		while (contador <= numMax && cantidad<3)
+		{  cantidad++;
+			System.out.println(contador);
+			contador = contador +2;
+		}
+	}
+}`},
+{n:'Prueba',d:'Un <code>while</code> que cuenta de 10 a −1 sin escribir nada y un <code>for</code> que escribe de 10 a 0 con una pausa de 1 s.',o:'<code>Despegando...</code> (en System.err) y después 10, 9, … 0',f:'El while no imprime nada porque el <code>println</code> está comentado. En el for, <code>conta--</code> se ejecuta al final de cada vuelta.',c:String.raw`public class Prueba {
+
+	 public static void main(String [] v) throws InterruptedException
+	 {  int contador=10;//inicialización
+
+		 while (contador >= 0)//condición
+		 {
+			 //System.out.println(contador);
+			 contador = contador - 1;//variación
+			// Thread.sleep(1000);
+		 }
+		 System.err.println("Despegando...");
+
+	   for (int conta=10; conta >=0; conta--)
+		   // for (inicialización; condición; incremento)
+	   { System.out.println(conta);
+	     Thread.sleep(1000);
+	   }//aquí es donde se ejecuta conta--
+	 }
+}`}
+];
+(function(){
+  const box=document.getElementById('aw-ejer-list');
+  box.innerHTML=AWEJ.map((x,i)=>'<div class="block aw"><h3><span class="sid">Java</span>'+esc(x.n)+'</h3><div class="grid2"><div class="prose"><p><b>Qué hace.</b> '+x.d+'</p><p><b>Qué imprime.</b> '+x.o+'</p></div><div class="note '+(/No compila|negativ|imprime <b>2|descartan/.test(x.f)?'trap':'key')+'"><b class="k">Fallos y detalles</b><p>'+x.f+'</p></div></div><details class="sol-d"><summary>Ver código</summary><div data-awc="'+i+'"></div></details></div>').join('');
+  box.querySelectorAll('[data-awc]').forEach(el=>{const x=AWEJ[+el.dataset.awc]; el.replaceWith(codeBox(x.n+'.java','<pre class="code">'+esc(x.c)+'</pre>',x.c));});
+})();
+
+/* ---------- traza guiada ---------- */
+const TRZ=[
+{t:'if / else if · nota = 7',code:['int nota = 7;','if (nota >= 9) {','    System.out.println("Sobresaliente");','} else if (nota >= 5) {','    System.out.println("Aprobado");','} else {','    System.out.println("Suspenso");','}'],
+ s:[{l:0,v:{nota:7},n:'Se crea nota con el valor 7.'},{l:1,n:'¿7 >= 9? Falso: se salta esta rama.'},{l:3,n:'¿7 >= 5? Verdadero: entra aquí.'},{l:4,o:'Aprobado',n:'Escribe Aprobado.'},{l:7,n:'Como ya se cumplió una rama, el else se salta. Fin.'}]},
+{t:'for · i de 0 a 2',code:['for (int i = 0; i < 3; i++) {','    System.out.println(i);','}','System.out.println("fin");'],
+ s:[{l:0,v:{i:0},n:'Inicialización: i = 0. ¿0 < 3? Sí.'},{l:1,o:'0',n:'Escribe 0.'},{l:0,v:{i:1},n:'Al final de la vuelta, i++ → 1. ¿1 < 3? Sí.'},{l:1,o:'1'},{l:0,v:{i:2},n:'i++ → 2. ¿2 < 3? Sí.'},{l:1,o:'2'},{l:0,v:{i:3},n:'i++ → 3. ¿3 < 3? No: sale del bucle.'},{l:3,o:'fin',n:'Tres vueltas: 0, 1 y 2.'}]},
+{t:'Contador y acumulador · pares de 1 a 5',code:['int contador = 0, suma = 0;','for (int i = 1; i <= 5; i++) {','    if (i % 2 == 0) {','        contador++;','        suma += i;','    }','}','System.out.println(contador + " " + suma);'],
+ s:[{l:0,v:{contador:0,suma:0},n:'Contador y acumulador empiezan en 0.'},{l:1,v:{i:1},n:'i = 1. ¿1 <= 5? Sí.'},{l:2,n:'1 % 2 = 1: no es par.'},{l:1,v:{i:2},n:'i = 2.'},{l:2,n:'2 % 2 = 0: es par.'},{l:3,v:{contador:1},n:'El contador cuenta un par.'},{l:4,v:{suma:2},n:'El acumulador suma 2.'},{l:1,v:{i:3}},{l:2,n:'3 no es par.'},{l:1,v:{i:4}},{l:2,n:'4 es par.'},{l:3,v:{contador:2}},{l:4,v:{suma:6},n:'2 + 4 = 6.'},{l:1,v:{i:5}},{l:2,n:'5 no es par.'},{l:1,v:{i:6},n:'¿6 <= 5? No: sale.'},{l:7,o:'2 6',n:'Dos pares, que suman 6.'}]},
+{t:'Mínimo de un array',code:['int[] v = {4, 9, 2, 7};','int minimo = v[0];','for (int i = 1; i < v.length; i++) {','    if (v[i] < minimo) minimo = v[i];','}','System.out.println(minimo);'],
+ s:[{l:0,v:{'v.length':4},n:'Cuatro elementos: índices 0 a 3.'},{l:1,v:{minimo:4},n:'El primero es el mínimo para empezar.'},{l:2,v:{i:1},n:'Empieza en el segundo (i = 1).'},{l:3,n:'v[1] = 9. ¿9 < 4? No.'},{l:2,v:{i:2}},{l:3,v:{minimo:2},n:'v[2] = 2. ¿2 < 4? Sí: minimo = 2.'},{l:2,v:{i:3}},{l:3,n:'v[3] = 7. ¿7 < 2? No.'},{l:2,v:{i:4},n:'¿4 < 4? No: sale.'},{l:5,o:'2'}]},
+{t:'Ascensor · bandera fin',code:['int[] pesos = {300,79,180,59,89,120,63,85};','int totalPeso = 0; boolean fin = false; int ind;','for (ind = 0; ind < pesos.length && fin == false; ind++) {','    if (totalPeso + pesos[ind] > 300) {','        pitar(); fin = true;','    } else totalPeso = totalPeso + pesos[ind];','}','System.out.println("Nº de personas: " + ind);'],
+ s:[{l:0,n:'Fila de personas con su peso.'},{l:1,v:{totalPeso:0,fin:'false'},n:'Nadie dentro y la bandera en falso.'},{l:2,v:{ind:0},n:'¿0 < 8 y fin == false? Sí.'},{l:3,n:'0 + 300 = 300. ¿300 > 300? No (no es mayor).'},{l:5,v:{totalPeso:300},n:'Entra la primera persona.'},{l:2,v:{ind:1},n:'ind++ → 1. Condiciones ciertas.'},{l:3,n:'300 + 79 = 379 > 300: sí.'},{l:4,v:{fin:'true'},n:'Pita y la bandera pasa a true.'},{l:2,v:{ind:2},n:'ind++ se ejecuta igualmente → 2. Ahora fin == false es falso: sale.'},{l:7,o:'Nº de personas: 2',n:'Imprime 2, pero solo entró una persona: el índice cuenta también el intento rechazado.'}]},
+{t:'Pares entre 3 y 15 (máx. tres)',code:['int numMin = 3, numMax = 15, contador, cantidad = 0;','if (numMin % 2 != 0) numMin++;','contador = numMin;','while (contador <= numMax && cantidad < 3) {','    cantidad++;','    System.out.println(contador);','    contador = contador + 2;','}'],
+ s:[{l:0,v:{numMin:3,numMax:15,cantidad:0}},{l:1,v:{numMin:4},n:'3 % 2 = 1 ≠ 0: es impar, sube a 4.'},{l:2,v:{contador:4}},{l:3,n:'¿4 <= 15 y 0 < 3? Sí.'},{l:4,v:{cantidad:1}},{l:5,o:'4'},{l:6,v:{contador:6}},{l:3,n:'¿6 <= 15 y 1 < 3? Sí.'},{l:4,v:{cantidad:2}},{l:5,o:'6'},{l:6,v:{contador:8}},{l:3,n:'¿8 <= 15 y 2 < 3? Sí.'},{l:4,v:{cantidad:3}},{l:5,o:'8'},{l:6,v:{contador:10}},{l:3,n:'10 <= 15, pero ¿3 < 3? No: sale. Escribe como máximo tres pares.'}]},
+{t:'Valor absoluto · num = −4',code:['int num = -4, valorAbsoluto;','if (num < 0) valorAbsoluto = num * -1;','else valorAbsoluto = num;','System.out.println("|" + num + "|=" + valorAbsoluto);'],
+ s:[{l:0,v:{num:-4}},{l:1,v:{valorAbsoluto:4},n:'¿−4 < 0? Sí: −4 × −1 = 4.'},{l:3,o:'|-4|=4',n:'La rama else se ha saltado.'}]},
+{t:'PSeInt · Descuento (3 camisetas a 20 €)',code:['Leer precioUnidad','Leer cantidadCamisetas','Si cantidadCamisetas < 3 Entonces','    precioTotal = cantidadCamisetas * precioUnidad','Sino','    precioTotal = cantidadCamisetas * precioUnidad * 0.80','FinSi','Escribir "Precio a pagar: " precioTotal'],
+ s:[{l:0,v:{precioUnidad:20},n:'El usuario escribe 20.'},{l:1,v:{cantidadCamisetas:3},n:'El usuario escribe 3.'},{l:2,n:'¿3 < 3? Falso: va al Sino.'},{l:5,v:{precioTotal:48},n:'3 · 20 · 0,80 = 48 (20 % de descuento).'},{l:7,o:'Precio a pagar: 48'}]}
+];
+(function(){
+  const sel=document.getElementById('awtr-sel'); let P=0,K=-1;
+  sel.innerHTML=TRZ.map((t,i)=>'<option value="'+i+'">'+esc(t.t)+'</option>').join('');
+  function draw(){
+    const t=TRZ[P]; let v={}, out=[];
+    for(let j=0;j<=K;j++){Object.assign(v,t.s[j].v||{}); if(t.s[j].o!==undefined) out.push(t.s[j].o);}
+    const cur=K>=0?t.s[K]:null;
+    document.getElementById('awtr-code').innerHTML=t.code.map((c,i)=>'<button type="button" tabindex="-1" class="'+(cur&&cur.l===i?'sel':'')+'"><span>'+(i+1)+'</span><span>'+(esc(c)||' ')+'</span></button>').join('');
+    const ks=Object.keys(v);
+    document.getElementById('awtr-vars').innerHTML='<tr><th>Variable</th><th>Valor</th></tr>'+(ks.length?ks.map(k=>'<tr><td><code>'+esc(k)+'</code></td><td><b>'+esc(String(v[k]))+'</b></td></tr>').join(''):'<tr><td colspan="2" class="muted">Aún sin variables</td></tr>');
+    document.getElementById('awtr-note').innerHTML=cur?(cur.n?esc(cur.n):'Línea '+(cur.l+1)+'.'):'Pulsa <b>Paso siguiente</b> para empezar.';
+    document.getElementById('awtr-out').textContent=out.join('\n');
+    document.getElementById('awtr-pos').textContent='Paso '+(K+1)+' de '+t.s.length;
+    document.getElementById('awtr-prev').disabled=K<0; document.getElementById('awtr-next').disabled=K>=t.s.length-1;
+  }
+  sel.addEventListener('change',()=>{P=+sel.value;K=-1;draw();});
+  document.getElementById('awtr-next').addEventListener('click',()=>{if(K<TRZ[P].s.length-1)K++;draw();});
+  document.getElementById('awtr-prev').addEventListener('click',()=>{if(K>=0)K--;draw();});
+  document.getElementById('awtr-reset').addEventListener('click',()=>{K=-1;draw();});
+  draw();
+})();
+
+/* ---------- ¿qué imprime? ---------- */
+const PRED=[
+['int a = 7, b = 2;\nSystem.out.println(a / b);','3',[],'Los dos son int: la división trunca.'],
+['System.out.println(7 / 2F);','3.5',['3,5'],'2F es float: división real.'],
+['System.out.println(7 % 2);','1',[],'% da el resto: 7 = 2·3 + 1.'],
+['System.out.println(10 / 4 + " " + 10 % 4);','2 2',[],'10/4 entre enteros = 2; resto 2.'],
+['System.out.println("Total: " + 2 + 3);','Total: 23',[],'Con texto delante, cada + concatena.'],
+['System.out.println(2 + 3 + " total");','5 total',[],'De izquierda a derecha: 2+3 = 5 y luego concatena.'],
+['int nota = 7;\nif (nota >= 9) System.out.println("Sobresaliente");\nelse if (nota >= 5) System.out.println("Aprobado");\nelse System.out.println("Suspenso");','Aprobado',[],'Solo se ejecuta la primera rama que se cumple.'],
+['int x = 2;\nif (x > 3) System.out.print("A");\nSystem.out.print("B");','B',[],'Sin llaves, solo la primera instrucción pertenece al if. La B se escribe siempre.'],
+['for (int i = 0; i < 3; i++)\n    System.out.print(i + " ");','0 1 2',[],'Tres vueltas: 0, 1 y 2.'],
+['int i = 10;\nwhile (i > 0) {\n    System.out.print(i + " ");\n    i -= 3;\n}','10 7 4 1',[],'Resta 3 cada vuelta; en −2 la condición es falsa.'],
+['int s = 0;\nfor (int k = 1; k <= 3; k++)\n    s += k;\nSystem.out.println(s);','6',[],'El println no está dentro del for (no hay llaves): se escribe una vez, 1+2+3.'],
+['int contador = 0, suma = 0;\nfor (int i = 1; i <= 5; i++)\n    if (i % 2 == 0) { contador++; suma += i; }\nSystem.out.println(contador + " " + suma);','2 6',[],'Pares 2 y 4: dos pares que suman 6.'],
+['int q = 0;\nfor (int k = 0; k < 10; k += 2) q++;\nSystem.out.println(q);','5',[],'k vale 0, 2, 4, 6, 8: cinco vueltas.'],
+['int w = 5;\nwhile (w < 3) {\n    System.out.println("x");\n}\nSystem.out.println("fin");','fin',[],'La condición es falsa desde el principio: el cuerpo no se ejecuta ninguna vez.'],
+['int c = 10;\nc--;\nc += 5;\nSystem.out.println(c);','14',[],'10 − 1 = 9; 9 + 5 = 14.'],
+['int z = 1;\nz += 2;\nz *= 3;\nSystem.out.println(z);','9',[],'1 + 2 = 3; 3 · 3 = 9.'],
+['int[] v = {4, 9, 2, 7};\nSystem.out.println(v[v.length - 1]);','7',[],'length = 4; el último índice es 3.'],
+['int[] v = {4, 9, 2, 7};\nint min = v[0];\nfor (int k = 1; k < v.length; k++)\n    if (v[k] < min) min = v[k];\nSystem.out.println(min);','2',[],'Empieza en 4 y se queda con el menor.'],
+['int[] e = {23,17,19,20,18,16,25};\nint su = 0;\nfor (int k = 0; k < e.length; k++) su += e[k];\nSystem.out.println(su / e.length);','19',[],'138 / 7 entre enteros = 19 (sin cast trunca).'],
+['int numDia = 3;\nString dia = switch (numDia) {\n    case 1 -> "Lunes";\n    case 2 -> "Martes";\n    default -> "Fuera de rango";\n};\nSystem.out.println(dia);','Fuera de rango',[],'Ningún case es 3: va al default.'],
+['public static int sumar(int a, int b) { return a + b; }\n// en main:\nSystem.out.println(sumar(3, 6));','9',[],'return devuelve 9 y println lo escribe.'],
+['System.out.println(Math.sqrt(16) + " " + Math.pow(2, 3));','4.0 8.0',['4,0 8,0'],'Math.sqrt y Math.pow devuelven double.'],
+['int n = -4, va;\nif (n < 0) va = n * -1;\nelse va = n;\nSystem.out.println("|" + n + "|=" + va);','|-4|=4',[],'Negativo: se multiplica por −1.'],
+['String t1 = "hola", t2 = new String("hola");\nSystem.out.println(t1.equals(t2));','true',[],'equals compara el contenido de los textos.']
+];
+(function(){
+  const norm=s=>s.trim().toLowerCase().replace(/\s+/g,' ');
+  let order=shuf(PRED.map((_,i)=>i)),i=0,ok=0,done=0,answered=false;
+  const code=document.getElementById('pr-code'),a=document.getElementById('pr-ans'),ex=document.getElementById('pr-expl');
+  function show(){const p=PRED[order[i]]; code.textContent=p[0]; a.value=''; a.className=''; ex.hidden=true; answered=false;}
+  document.getElementById('pr-check').addEventListener('click',()=>{const p=PRED[order[i]]; if(!a.value.trim())return; const good=[p[1]].concat(p[2]).some(x=>norm(x)===norm(a.value)); a.className=good?'ok':'ko'; if(!answered){done++; if(good)ok++; answered=true;} ex.hidden=false; ex.innerHTML='<b>'+(good?'Correcto. ':'No. ')+'</b>Imprime <code>'+esc(p[1])+'</code>. '+esc(p[3]); document.getElementById('pr-score').textContent=ok+' de '+done;});
+  document.getElementById('pr-show').addEventListener('click',()=>{const p=PRED[order[i]]; ex.hidden=false; ex.innerHTML='Imprime <code>'+esc(p[1])+'</code>. '+esc(p[3]);});
+  document.getElementById('pr-next').addEventListener('click',()=>{i++; if(i>=order.length){i=0;order=shuf(order);} show();});
+  a.addEventListener('keydown',e=>{if(e.key==='Enter')document.getElementById('pr-check').click();});
+  show();
+})();
+(function(){const s=document.createElement('style'); s.textContent='#pr-ans.ok{border-color:var(--ok);background:var(--ok-soft)}#pr-ans.ko{border-color:var(--bad);background:var(--bad-soft)}#awtr-code button{cursor:default}#awtr-code button.sel{background:var(--aw-soft);outline:2px solid var(--aw)}'; document.head.appendChild(s);})();
+
+/* ---------- encuentra el error ---------- */
+makeErrs('awerr-list','awerr-filter','awerr-score',[
+{t:'ja',title:'Ejer10_dia no compila',ctx:'Número de día → nombre con switch de flechas.',file:'Ejer10_dia.java',
+ lines:['nombreDia = switch (numDia) {','    case 1 -> "Lunes";','    case 2 -> "Martes";','    default -> "Valor fuera de rango";','}','System.out.println(nombreDia); yo puedo escribir sin mirar'],
+ bad:{4:'El switch usado como expresión termina con punto y coma: };',5:'El texto suelto después del println impide compilar: hay que borrarlo.'}},
+{t:'ja',title:'Pulsaciones negativas',ctx:'Fórmula didáctica: (220 − edad) / 6, con decimales.',file:'Ejer2Pulsaciones.java',
+ lines:['int edad, numPulsaciones;','final int MAX_PULSACIONES=2, TIEMPO=6;','edad = scanner.nextInt();','numPulsaciones = (MAX_PULSACIONES-edad)/TIEMPO;'],
+ bad:{1:'MAX_PULSACIONES debe valer 220. Con 2 el resultado es negativo.'}},
+{t:'ja',title:'La comparación que no compara',ctx:'Escribir «Aprobado» si la nota es 5 o más y comprobar si el usuario ha escrito «si».',file:'Notas.java',
+ lines:['int nota = scanner.nextInt();','if (nota = 5) {','    System.out.println("Aprobado");','}','String resp = scanner.next();','if (resp == "si") System.out.println("Vale");'],
+ bad:{1:'= asigna. Para comparar es == y, para «5 o más», nota >= 5.',5:'Los String se comparan con equals: resp.equals("si").'}},
+{t:'ja',title:'La media sale sin decimales',ctx:'Media de un array de edades con decimales.',file:'Media.java',
+ lines:['int[] edades = {23,17,19,20,18,16,25};','int suma = 0;','for (int i = 0; i <= edades.length; i++)','    suma += edades[i];','float media = suma / edades.length;','System.out.println(media);'],
+ bad:{2:'El último índice es length−1: la condición es i < edades.length. Con <= se sale del array (error).',4:'División entera: da 19. Hace falta suma / (float) edades.length.'}},
+{t:'ja',title:'Bucle infinito',ctx:'Cuenta atrás de 10 a 0.',file:'CuentaAtras.java',
+ lines:['int contador = 10;','while (contador >= 0) {','    System.out.println(contador);','}','System.out.println("Despegando...");'],
+ bad:{2:'Falta actualizar el contador dentro del bucle (contador--). Sin eso, el while no termina nunca. Marca esta línea: detrás de ella falta la actualización.'}},
+{t:'ja',title:'Porcentaje mal calculado',ctx:'Porcentaje de mujeres con decimales. Hay que importar Scanner y leer dos enteros.',file:'Ejer4_Porcentajes.java',
+ lines:['import java.util.scanner;','int numHombres, numMujeres, total;','float porcentajeMujeres;','numMujeres = entrada.nextLine();','total = numHombres + numMujeres;','porcentajeMujeres = (numMujeres * 100) / total;'],
+ bad:{0:'Java distingue mayúsculas: java.util.Scanner.',3:'Para un entero es nextInt(). nextLine() lee una línea de texto.',5:'División entera: hace falta (float) total o 100F.'}},
+{t:'ja',title:'Método que no devuelve nada',ctx:'Un método estático que suma dos enteros y su llamada desde main de otra clase.',file:'Metodos.java',
+ lines:['public static void sumar(int numA, int numB) {','    return numA + numB;','}','// en TestMetodos.main:','System.out.println(sumar(3, 6));'],
+ bad:{0:'Si devuelve un entero, el tipo es int, no void.',4:'Desde otra clase, un método static se llama con el nombre de la clase: Metodos.sumar(3, 6).'}},
+{t:'ja',title:'El ascensor cuenta de más',ctx:'Mostrar cuántas personas han entrado de verdad (sin contar la rechazada).',file:'Multiplos3.java',
+ lines:['int totalPeso = 0, admitidos = 0; boolean fin = false; int ind;','for (ind = 0; ind < pesos.length && fin == false; ind++) {','    if (totalPeso + pesos[ind] > 300) { pitar(); fin = true; }','    else totalPeso = totalPeso + pesos[ind];','}','System.out.println("Nº de personas: " + ind);'],
+ bad:{3:'Al admitir a alguien hay que contarlo: else { totalPeso += pesos[ind]; admitidos++; }',5:'ind cuenta también el intento rechazado: hay que imprimir admitidos.'}},
+{t:'ja',title:'switch clásico que se cae',ctx:'Con opción 1 solo debe escribir «Alta».',file:'Menu.java',
+ lines:['switch (opcion) {','    case 1:','        System.out.println("Alta");','    case 2:','        System.out.println("Baja");','        break;','    default:','        System.out.println("Opción incorrecta");','}'],
+ bad:{2:'En el switch clásico falta break; después de «Alta»: si no, sigue y escribe también «Baja».'}},
+{t:'ps',title:'Ecuación en PSeInt',ctx:'Raíces de ax² + bx + c.',file:'ecuacion.psc',
+ lines:['Si a==0 Entonces','    resultado= "Error: División entre 0"','Sino','    radicando = b^b - (4*a*c)','    Si radicando <0 Entonces','        resultado= "Numero conjugado...."','    Sino','        X1 = (-b + Raiz(radicando))/2*a','        X2 = (-b - Raiz(radicando))/2*a','    FinSi','FinSi'],
+ bad:{3:'b al cuadrado es b^2, no b^b.',7:'Sin paréntesis divide entre 2 y multiplica por a: debe ser /(2*a).',8:'Igual: /(2*a).'}},
+{t:'ps',title:'DiaSemana sin terminar',ctx:'Escribir el nombre del día del 1 al 7.',file:'DiaSemana.psc',
+ lines:['Segun numDia Hacer','    1:','        nombreDia = "Lunes"','    2:','        nombreDia = "Lunes"','    3:','        nombreDia = "Lunes"','    De Otro Modo:','        nombreDia = "Fuera de rango"','Fin Segun'],
+ bad:{4:'El caso 2 es "Martes".',6:'El caso 3 es "Miércoles". Y faltan los casos 4 a 7.'}},
+{t:'ps',title:'Descuento al revés',ctx:'A partir de 3 camisetas se paga el 80 %.',file:'Descuento.psc',
+ lines:['Leer precioUnidad','Leer cantidadCamisetas','Si cantidadCamisetas > 3 Entonces','    precioTotal = cantidadCamisetas * precioUnidad * 0.20','Sino','    precioTotal = cantidadCamisetas * precioUnidad','FinSi','Escribir "Precio a pagar: " precioTotal'],
+ bad:{2:'«A partir de 3» incluye el 3: cantidadCamisetas >= 3 (o, como en clase, < 3 para la rama sin descuento).',3:'Se paga el 80 %: * 0.80. Con 0.20 se cobraría solo el descuento.'}}
+],LBLAW);
+
+/* ---------- escribe el código ---------- */
+makeW('aww-list',[
+{t:'ja',title:'Valor absoluto',task:'Programa completo: importa Scanner, lee un entero num y escribe |num|=valor. Si es negativo, multiplícalo por −1.',file:'ValorAbsoluto.java',
+ checks:[[/import\s+java\.util\.Scanner\s*;/,'import java.util.Scanner;'],[/public\s+static\s+void\s+main\s*\(\s*String\s*\[\]\s*\w+\s*\)/,'public static void main(String[] args)'],[/new\s+Scanner\s*\(\s*System\.in\s*\)/,'new Scanner(System.in)'],[/\.nextInt\s*\(\s*\)/,'nextInt()'],[/if\s*\(\s*num\s*<\s*0\s*\)/,'if (num < 0)'],[/num\s*\*\s*-1|-\s*num/,'num * -1'],[/else/,'else'],[/System\.out\.println\s*\(/,'System.out.println(...)']],
+ sol:'import java.util.Scanner;\n\npublic class ValorAbsoluto {\n    public static void main(String[] args) {\n        Scanner scanner = new Scanner(System.in);\n        int num, valorAbsoluto;\n        System.out.println("Intro num: ");\n        num = scanner.nextInt();\n        if (num < 0) valorAbsoluto = num * -1;\n        else valorAbsoluto = num;\n        System.out.println("|" + num + "|=" + valorAbsoluto);\n    }\n}'},
+{t:'ja',title:'Salario +25 %',task:'Lee un salario float con Scanner, súbelo un 25 % y escríbelo.',file:'Salario.java',
+ checks:[[/float\s+salario/,'float salario'],[/\.nextFloat\s*\(\s*\)/,'nextFloat()'],[/salario\s*\*\s*1\.25F|salario\s*\*=\s*1\.25F/i,'salario * 1.25F'],[/System\.out\.println\s*\(.*salario/,'println con salario']],
+ sol:'float salario;\nScanner entrada = new Scanner(System.in);\nSystem.out.println("Salario: ");\nsalario = entrada.nextFloat();\nsalario = salario * 1.25F;\nSystem.out.println("Tu nuevo salario es: " + salario);'},
+{t:'ja',title:'Porcentaje con decimales',task:'Con int numMujeres, numHombres y total, calcula porcentajeMujeres (float) para que la división sea real.',file:'Porcentajes.java',
+ checks:[[/total\s*=\s*num(Hombres|Mujeres)\s*\+\s*num(Hombres|Mujeres)/,'total = numHombres + numMujeres'],[/porcentajeMujeres\s*=/,'porcentajeMujeres = ...'],[/\(\s*float\s*\)|100F|100\.0F/i,'(float) o 100F para la división real'],[/numMujeres\s*\*\s*100|100F?\s*\*\s*numMujeres/i,'numMujeres * 100']],
+ sol:'total = numHombres + numMujeres;\nporcentajeMujeres = (numMujeres * 100) / (float) total;'},
+{t:'ja',title:'Día de la semana con switch',task:'Con un switch de flechas usado como expresión, guarda en nombreDia «Lunes» para 1, «Martes» para 2 y «Fuera de rango» para el resto, y escríbelo.',file:'Dia.java',
+ checks:[[/nombreDia\s*=\s*switch\s*\(\s*numDia\s*\)\s*\{/,'nombreDia = switch (numDia) {'],[/case\s+1\s*->\s*"Lunes"\s*;/,'case 1 -> "Lunes";'],[/case\s+2\s*->\s*"Martes"\s*;/,'case 2 -> "Martes";'],[/default\s*->\s*"Fuera de rango"\s*;/,'default -> "Fuera de rango";'],[/\}\s*;/,'}; al final del switch'],[/System\.out\.println\s*\(\s*nombreDia\s*\)/,'System.out.println(nombreDia)']],
+ sol:'String nombreDia = switch (numDia) {\n    case 1 -> "Lunes";\n    case 2 -> "Martes";\n    default -> "Fuera de rango";\n};\nSystem.out.println(nombreDia);'},
+{t:'ja',title:'Media de un array',task:'Con int[] edades = {23,17,19,20,18,16,25}, suma todos los elementos con un for y calcula la media con decimales.',file:'Media.java',
+ checks:[[/int\s*\[\]\s*edades\s*=\s*\{/,'int[] edades = {...}'],[/int\s+suma\s*=\s*0/,'int suma = 0'],[/for\s*\(\s*int\s+\w+\s*=\s*0\s*;\s*\w+\s*<\s*edades\.length\s*;\s*\w+\+\+\s*\)/,'for (int i = 0; i < edades.length; i++)'],[/suma\s*(\+=|=\s*suma\s*\+)\s*edades\s*\[\s*\w+\s*\]/,'suma += edades[i]'],[/float\s+media\s*=\s*suma\s*\/\s*\(\s*float\s*\)\s*edades\.length/,'float media = suma / (float) edades.length']],
+ sol:'int[] edades = {23,17,19,20,18,16,25};\nint suma = 0;\nfor (int i = 0; i < edades.length; i++)\n    suma += edades[i];\nfloat media = suma / (float) edades.length;\nSystem.out.println(media);'},
+{t:'ja',title:'Mínimo de un array',task:'Calcula el mínimo de edades: empieza con el primer elemento y recorre desde el segundo.',file:'Minimo.java',
+ checks:[[/int\s+minimo\s*=\s*edades\s*\[\s*0\s*\]/,'int minimo = edades[0]'],[/for\s*\(\s*int\s+\w+\s*=\s*1\s*;\s*\w+\s*<\s*edades\.length/,'for desde 1 hasta < edades.length'],[/if\s*\(\s*edades\s*\[\s*\w+\s*\]\s*<\s*minimo\s*\)/,'if (edades[i] < minimo)'],[/minimo\s*=\s*edades\s*\[\s*\w+\s*\]\s*;/,'minimo = edades[i];']],
+ sol:'int minimo = edades[0];\nfor (int i = 1; i < edades.length; i++) {\n    if (edades[i] < minimo) minimo = edades[i];\n}\nSystem.out.println(minimo);'},
+{t:'ja',title:'Contar pares y sumarlos',task:'Con un for de 1 a 10, cuenta cuántos pares hay (contador) y súmalos (suma). Escribe los dos.',file:'Pares.java',
+ checks:[[/int\s+contador\s*=\s*0/,'int contador = 0'],[/(int\s+)?suma\s*=\s*0/,'suma = 0'],[/for\s*\(\s*int\s+(\w+)\s*=\s*1\s*;\s*\1\s*<=\s*10\s*;\s*\1\+\+\s*\)/,'for (int i = 1; i <= 10; i++)'],[/if\s*\(\s*\w+\s*%\s*2\s*==\s*0\s*\)/,'if (i % 2 == 0)'],[/contador\+\+|contador\s*\+=\s*1/,'contador++'],[/suma\s*(\+=|=\s*suma\s*\+)\s*\w+/,'suma += i']],
+ sol:'int contador = 0, suma = 0;\nfor (int i = 1; i <= 10; i++) {\n    if (i % 2 == 0) {\n        contador++;\n        suma += i;\n    }\n}\nSystem.out.println(contador + " " + suma);'},
+{t:'ja',title:'Método sumar',task:'Clase Metodos con un método estático sumar que recibe dos int y devuelve su suma. Escribe también la llamada desde otra clase que imprime el resultado de 3 y 6.',file:'Metodos.java',
+ checks:[[/public\s+static\s+int\s+sumar\s*\(\s*int\s+\w+\s*,\s*int\s+\w+\s*\)/,'public static int sumar(int numA, int numB)'],[/return\s+\w+\s*\+\s*\w+\s*;/,'return numA + numB;'],[/System\.out\.println\s*\(\s*Metodos\.sumar\s*\(\s*3\s*,\s*6\s*\)\s*\)/,'System.out.println(Metodos.sumar(3, 6))']],
+ sol:'public class Metodos {\n    public static int sumar(int numA, int numB) {\n        return numA + numB;\n    }\n}\n\n// en TestMetodos.main:\nSystem.out.println(Metodos.sumar(3, 6));'},
+{t:'ja',title:'Cuenta atrás con while',task:'Con while, escribe de 10 a 0 esperando un segundo entre números, y al final «Despegando...». El método debe declarar la excepción de Thread.sleep.',file:'CuentaAtras.java',
+ checks:[[/throws\s+InterruptedException/,'throws InterruptedException'],[/int\s+contador\s*=\s*10/,'int contador = 10'],[/while\s*\(\s*contador\s*>=\s*0\s*\)/,'while (contador >= 0)'],[/contador--|contador\s*=\s*contador\s*-\s*1|contador\s*-=\s*1/,'contador-- (actualización)'],[/Thread\.sleep\s*\(\s*1000\s*\)/,'Thread.sleep(1000)'],[/Despegando/,'«Despegando...»']],
+ sol:'public static void cuentaAtras() throws InterruptedException {\n    int contador = 10;\n    while (contador >= 0) {\n        System.out.println(contador);\n        contador = contador - 1;\n        Thread.sleep(1000);\n    }\n    System.out.println("Despegando...");\n}'},
+{t:'ps',title:'PSeInt · Descuento',task:'Lee el precio por unidad y el número de camisetas. A partir de 3 se paga el 80 %. Escribe el precio a pagar.',file:'Descuento.psc',
+ checks:[[/Algoritmo\s+\w+/i,'Algoritmo …'],[/Definir\s+.*Como\s+Real/i,'Definir … Como Real'],[/Leer\s+\w+/i,'Leer'],[/Si\s+\w+\s*(<\s*3|>=\s*3)\s+Entonces/i,'Si cantidad < 3 Entonces (o >= 3)'],[/0[.,]8/,'* 0.80'],[/Sino/i,'Sino'],[/FinSi/i,'FinSi'],[/Escribir/i,'Escribir'],[/FinAlgoritmo/i,'FinAlgoritmo']],
+ sol:'Algoritmo Descuento\n    Definir precioUnidad, precioTotal Como Real\n    Definir cantidadCamisetas Como Entero\n    Escribir "Intro precio "\n    Leer precioUnidad\n    Escribir "Intro nº de camisetas"\n    Leer cantidadCamisetas\n    Si cantidadCamisetas < 3 Entonces\n        precioTotal = cantidadCamisetas * precioUnidad\n    Sino\n        precioTotal = cantidadCamisetas * precioUnidad * 0.80\n    FinSi\n    Escribir "Precio a pagar: " precioTotal\nFinAlgoritmo'},
+{t:'ps',title:'PSeInt · presupuesto completo',task:'Termina el programa: reparte el presupuesto entre 2SMR (80 %), 2DAM (2 %) y 2Bach (18 %) y escribe los tres importes.',file:'presupuesto.psc',
+ checks:[[/Definir\s+presupuesto.*Como\s+Real/i,'Definir presupuesto Como Real'],[/Leer\s+presupuesto/i,'Leer presupuesto'],[/presupuesto\s*\*\s*0[.,]8/i,'presupuesto * 0.80'],[/presupuesto\s*\*\s*0[.,]02/i,'presupuesto * 0.02'],[/presupuesto\s*\*\s*0[.,]18/i,'presupuesto * 0.18'],[/Escribir[\s\S]*Escribir[\s\S]*Escribir/i,'Tres Escribir (o uno con los tres)']],
+ sol:'Algoritmo presupuesto\n    Definir presupuesto, smr, dam, bach Como Real\n    Escribir "Intro presupuesto"\n    Leer presupuesto\n    smr = presupuesto * 0.80\n    dam = presupuesto * 0.02\n    bach = presupuesto * 0.18\n    Escribir "2SMR: " smr\n    Escribir "2DAM: " dam\n    Escribir "2Bach: " bach\nFinAlgoritmo'}
+],'aw-w-',LBLAW);
+
+/* ---------- test ---------- */
+const AW_B=[
+['ai','¿Qué tipo de programación usa App Inventor?',['Por eventos: un Click, un temporizador o un sensor lanzan instrucciones','Secuencial, de la primera línea a la última','Solo escribiendo código Java','Por consola'],0,'Los bloques se enganchan a eventos como when Button.Click.'],
+['ai','¿Qué archivo permite seguir editando un proyecto de App Inventor?',['.aia','.apk','.aab','.java'],0,'APK es para instalar en Android; AAB, para distribución.'],
+['ai','¿Qué menú genera el APK?',['Build','Connect','Projects','Settings'],0,'Connect sirve para probar (AI Companion, emulador, USB).'],
+['ai','¿Qué opción de Connect usa un código QR para probar en el móvil?',['AI Companion','Emulador','USB','Build'],0,'Se escanea el QR con la app AI Companion.'],
+['ai','En App Inventor, ¿qué es Text o Enabled?',['Propiedades','Eventos','Métodos','Bloques de control'],0,'Propiedad = estado de un componente.'],
+['ai','¿Qué es Click o Timer?',['Eventos','Propiedades','Métodos','Variables'],0,'Evento = algo que ocurre.'],
+['ai','¿Dónde aparece un componente no visible como Clock en el Diseñador?',['Fuera de la pantalla simulada','En el centro del visor','No aparece en ningún sitio','En el menú Build'],0,'No se ve en la app, pero sí en el Diseñador, debajo del visor.'],
+['ai','¿Cuál NO es una categoría integrada de bloques?',['Screen1','Control','Math','Text'],0,'Screen1 es un componente. Las categorías son Control, Logic, Math, Text, Lists, Variables y Procedures.'],
+['ps','¿Qué hace la instrucción Leer en PSeInt?',['Recibe un dato del usuario','Muestra un resultado','Reserva una variable','Compara dos valores'],0,'Escribir muestra; Definir reserva.'],
+['ps','¿Qué tipos se usan con Definir?',['Entero, Real, Cadena/Caracter y Logico','int, double, String y boolean','Número y Texto','Solo Entero'],0,'Los de Java son int, double, String y boolean.'],
+['ps','¿Qué exige el operador Y?',['Que se cumplan ambas condiciones','Que se cumpla al menos una','Que no se cumpla ninguna','Que sean iguales'],0,'O = al menos una; NO = niega.'],
+['ps','En un Mientras, ¿cuándo se comprueba la condición?',['Antes de cada vuelta','Después de cada vuelta','Solo al principio','Solo al final'],0,'Si es falsa desde el principio, no hace ninguna vuelta.'],
+['ps','¿Para qué sirve De Otro Modo en un Segun?',['Para cualquier valor no previsto en los casos','Para repetir el Segun','Para terminar el programa','Para el primer caso'],0,'Equivale a default en Java.'],
+['ps','¿Qué es un Si anidado?',['Una decisión dentro de otra','Un Si sin Sino','Un bucle','Un Si con Y'],0,'Como en JuegoPreguntas: solo se pregunta la siguiente si se acierta la anterior.'],
+['ja','¿Cuál es el punto de entrada de un programa Java?',['El método main','La primera clase importada','El constructor Scanner','La primera línea del archivo'],0,'public static void main(String[] args).'],
+['ja','¿Qué significa final en final int MAYORIA = 18;?',['Que es una constante y no se puede reasignar','Que es la última variable','Que se borra al final','Que es de tipo float'],0,'final impide cambiar su valor.'],
+['ja','¿Qué método de Scanner lee una palabra?',['next()','nextLine()','nextInt()','nextWord()'],0,'nextLine lee una línea entera.'],
+['ja','¿Qué diferencia hay entre print y println?',['println salta de línea al final; print no','print salta de línea; println no','println solo escribe números','Ninguna'],0,'print deja el cursor en la misma línea.'],
+['ja','¿Cuánto vale 7/2 en Java si los dos son int?',['3','3.5','4','3.0'],0,'La división entre enteros trunca. 7/2F da 3.5.'],
+['ja','¿Qué devuelve el operador %?',['El resto de la división','El porcentaje','El cociente','La división real'],0,'7 % 2 = 1.'],
+['ja','¿Cómo se comparan dos String por su contenido?',['a.equals(b)','a == b','a = b','a.compare(b)'],0,'== no compara el contenido.'],
+['ja','¿Cuántas vueltas da for (int i = 0; i < 5; i++)?',['5','4','6','Infinitas'],0,'i vale 0, 1, 2, 3 y 4.'],
+['ja','¿Qué ocurre si no se actualiza la variable del while?',['Puede ser un bucle infinito','Da error de compilación','Se ejecuta una vez','Termina solo'],0,'La condición nunca deja de cumplirse.'],
+['ja','¿Cuál es el último índice de un array de 7 elementos?',['6','7','8','0'],0,'Va de 0 a length−1.'],
+['ja','¿Diferencia entre acumulador y contador?',['El acumulador suma valores; el contador cuenta sucesos','Son lo mismo','El contador suma valores; el acumulador cuenta','El acumulador es boolean'],0,'suma += x frente a c++.'],
+['ja','¿Qué es una bandera?',['Un boolean que indica un estado y puede terminar un bucle','Un contador que empieza en 1','Un array de booleanos','Un método'],0,'Como acertado en Juego o fin en el ascensor.'],
+['ja','¿Qué indica void en un método?',['Que no devuelve ningún valor','Que no tiene parámetros','Que es estático','Que es privado'],0,'Los que devuelven algo indican el tipo y usan return.'],
+['ja','¿Qué devuelve Metodos.sumar(3, 6)?',['9','36','3','"36"'],0,'return numA + numB.'],
+['ja','¿Qué permite static en un método?',['Llamarlo con el nombre de la clase, sin crear un objeto','Que no cambie nunca','Que devuelva un valor','Que se ejecute solo'],0,'Metodos.sumar(3, 6).'],
+['ja','¿Para qué es throws InterruptedException?',['Declara la posible interrupción de Thread.sleep','Para leer del teclado','Para terminar el programa','Para pitar'],0,'Thread.sleep(1000) pausa un segundo.'],
+['ja','¿Qué devuelven Math.pow y Math.sqrt?',['double','int','float','String'],0,'Math.pow(2,3) = 8.0.'],
+['ja','En un switch clásico con case 1:, ¿qué evita que continúe al caso siguiente?',['break','default','return 0','continue'],0,'Con flechas (->) no hace falta.']
+];
+const AW_D=[
+['ja','¿Qué imprime System.out.println("Total: " + 2 + 3);?',['Total: 23','Total: 5','Total: 2 3','Error de compilación'],0,'Con texto delante, cada + concatena.'],
+['ja','¿Qué imprime System.out.println(2 + 3 + " total");?',['5 total','23 total','2 3 total','Error'],0,'De izquierda a derecha: 2+3 = 5 y después concatena.'],
+['ja','int a = 10, b = 4; ¿cuánto vale a / b?',['2','2.5','3','2.0'],0,'Entre int, trunca.'],
+['ja','¿Cuál de estas da 3.5?',['7 / 2F','7 / 2','(float)(7 / 2)','7 % 2'],0,'(float)(7/2) convierte después de dividir: 3.0.'],
+['ja','float media = 138 / 7; ¿qué guarda media?',['19.0','19.714285','20.0','Error'],0,'La división es entera (19) y luego se guarda como float.'],
+['ja','int x = 2; if (x > 3) System.out.print("A"); System.out.print("B"); ¿Qué sale?',['B','AB','A','Nada'],0,'Sin llaves, solo la primera instrucción es del if.'],
+['ja','int nota = 9; con if (nota >= 5) "Aprobado" else if (nota >= 9) "Sobresaliente". ¿Qué sale?',['Aprobado','Sobresaliente','Los dos','Nada'],0,'La primera rama que se cumple gana: hay que poner primero la condición más exigente.'],
+['ja','¿Qué pasa con if (nota = 5)?',['No compila: = asigna y la condición debe ser boolean','Compara bien','Siempre es verdadero','Siempre es falso'],0,'Para comparar: ==.'],
+['ja','String r = scanner.next(); if (r == "si") … no funciona. ¿Por qué?',['Los String se comparan con equals','next() no lee texto','Falta break','"si" debe ir entre comillas simples'],0,'r.equals("si").'],
+['ja','int s = 0; for (int k = 1; k <= 3; k++) s += k; System.out.println(s); ¿Cuántas veces se imprime?',['Una, el valor 6','Tres: 1, 3, 6','Ninguna','Tres veces 6'],0,'Sin llaves, el println queda fuera del for.'],
+['ja','int i = 10; while (i > 0) { print(i); i -= 3; } ¿Qué imprime?',['10 7 4 1','10 7 4 1 -2','10 7 4','9 6 3 0'],0,'En −2 la condición ya es falsa.'],
+['ja','int w = 5; while (w < 3) { … } ¿Cuántas vueltas da?',['Ninguna','Una','Tres','Infinitas'],0,'La condición es falsa desde el principio.'],
+['ja','for (int k = 0; k < 10; k += 2) q++; con q = 0 al principio. ¿Cuánto vale q?',['5','10','4','6'],0,'k = 0, 2, 4, 6, 8.'],
+['ja','En for (int conta = 10; conta >= 0; conta--), ¿cuándo se ejecuta conta--?',['Al final de cada vuelta','Antes de la primera vuelta','Solo al terminar','Antes de comprobar la primera vez'],0,'Por eso la primera vuelta usa 10.'],
+['ja','Pares entre 1 y 5 con contador++ y suma += i. ¿Valores finales?',['contador 2 y suma 6','contador 3 y suma 9','contador 2 y suma 4','contador 5 y suma 15'],0,'Pares 2 y 4.'],
+['ja','int[] v = {4, 9, 2, 7}; ¿qué es v[v.length - 1]?',['7','4','2','Error'],0,'length = 4; último índice 3.'],
+['ja','int[] v = {4, 9, 2, 7}; ¿qué pasa con v[4]?',['Error: el índice está fuera del array','Vale 0','Vale 7','Vale 4'],0,'Los índices van de 0 a 3.'],
+['ja','for (int i = 0; i <= edades.length; i++) suma += edades[i]; ¿Qué falla?',['La última vuelta usa edades[length] y da error','Nada','Se salta el primero','Suma dos veces el último'],0,'La condición correcta es i < edades.length.'],
+['ja','Para el mínimo de un array, ¿con qué se inicializa minimo?',['Con el primer elemento, edades[0]','Con 0','Con edades.length','Con el último'],0,'Con 0 fallaría si todos son positivos.'],
+['ja','En el ascensor {300, 79, …} con límite 300, ¿qué imprime «Nº de personas»?',['2, aunque solo entra una','1','0','8'],0,'ind++ se ejecuta tras fin = true.'],
+['ja','¿Por qué la primera persona (300 kg) sí entra en el ascensor?',['Porque 0 + 300 > 300 es falso','Porque el array empieza en 1','Porque fin empieza en true','No entra'],0,'300 no es mayor que 300.'],
+['ja','En Pares con numMin = 3 y numMax = 15, ¿qué imprime?',['4 6 8','3 5 7','4 6 8 10 12 14','2 4 6'],0,'Sube a 4 y escribe como máximo tres.'],
+['ja','En Multiplos3, for (int cont=1; multiplo<100; cont++) con multiplo=0, ¿cuál es el último número que imprime?',['99','102','100','96'],0,'Imprime 99 y luego multiplo = 102 y para.'],
+['ja','int numDia = 3 en un switch con case 1, case 2 y default. ¿Qué resultado da?',['El del default','El del case 2','Error','Nada'],0,'default cubre los valores no previstos.'],
+['ja','Un switch de flechas guardado en una variable. ¿Qué hace falta tras la llave de cierre?',['Punto y coma: };','Nada','break','return'],0,'Es una expresión, como una asignación.'],
+['ja','Switch clásico: case 1: println("Alta"); case 2: println("Baja"); break; con opción 1. ¿Qué sale?',['Alta y Baja','Solo Alta','Solo Baja','Nada'],0,'Sin break, sigue al caso siguiente.'],
+['ja','¿Por qué no compila Ejer10_dia?',['Hay texto suelto después del println','Falta el default','El switch no tiene llaves','numDia no está declarado'],0,'«yo puedo escribir sin mirar».'],
+['ja','En Ejer2Pulsaciones, con MAX_PULSACIONES = 2 y edad 20, ¿qué sale?',['-3','33','3','0'],0,'(2 − 20) / 6 = −18 / 6 = −3. Debería ser 220.'],
+['ja','public static void sumar(int a, int b) { return a + b; } ¿Qué falla?',['void no puede devolver un valor: el tipo debe ser int','Falta static','Faltan las llaves','return va antes de los parámetros'],0,'El tipo de retorno indica qué devuelve.'],
+['ja','Desde otra clase, ¿cómo se llama a un método static sumar de la clase Metodos?',['Metodos.sumar(3, 6)','sumar(3, 6)','new sumar(3, 6)','Metodos->sumar(3, 6)'],0,'Clase.método.'],
+['ja','En Ejer3_hipotenusa, ¿qué hacen las líneas Math.sqrt(8); y Math.pow(2, 3);?',['Calculan y descartan el resultado: no sirven para nada','Inicializan las variables','Imprimen 2.82 y 8','Dan error'],0,'El resultado no se guarda ni se imprime.'],
+['ja','salario = salario * 1.25; con salario float. ¿Qué pasa?',['No compila: 1.25 es double; hace falta 1.25F','Funciona igual','Da 1.25','Redondea'],0,'1.25F es literal float.'],
+['ja','En Prueba, el while cuenta de 10 a −1. ¿Qué imprime?',['Nada: el println está comentado','10 a 0','10 a −1','Despegando 11 veces'],0,'Después sale «Despegando...» por System.err.'],
+['ja','¿Qué tipo usarías para guardar si el usuario ha acertado?',['boolean','int','String','float'],0,'true / false: una bandera.'],
+['ps','En ecuación de PSeInt, X1 = (-b + Raiz(radicando))/2*a. ¿Qué falla?',['Divide entre 2 y multiplica por a: falta (2*a)','Raiz no existe','Falta el Sino','Nada'],0,'Y b^b debería ser b^2.'],
+['ps','En el while de PSeInt (vueltas = 10, para cuando vueltas % 5 == 0), ¿qué muestra?',['10 9 8 7 6','10 9 8 7 6 5','10 a 0','5 4 3 2 1'],0,'Al bajar a 5 la bandera seguir pasa a Falso.'],
+['ps','Descuento: 3 camisetas a 20 €. ¿Precio a pagar?',['48','60','12','40'],0,'3 · 20 · 0,80.'],
+['ps','Descuento: 2 camisetas a 20 €. ¿Precio a pagar?',['40','32','48','8'],0,'Menos de 3: sin descuento.'],
+['ps','En Juego, el intento se resta incluso al acertar. ¿Afecta al resultado?',['No: el bucle termina igual porque acertado pasa a Verdadero','Sí: dice que has perdido','Sí: da un intento extra','No compila'],0,'La condición Y acertado == Falso ya es falsa.'],
+['ps','En JuegoPreguntas, ¿cuándo se hace la segunda pregunta?',['Solo si se acierta la primera','Siempre','Solo si se falla','Al final'],0,'Son Si anidados en la rama Sino.'],
+['ps','presupuesto de 1000: ¿cuánto le toca a 2SMR?',['800','80','200','180'],0,'80 %. 2DAM 20 y 2Bach 180.'],
+['ai','En Adivino, con intentos < 4, ¿qué pasa en el cuarto Click?',['No se comprueba el número: es un límite del código','Se comprueba normalmente','Se reinicia la partida','Da error'],0,'intentos vale 4 y la condición es falsa.'],
+['ai','En ContarPulsaciones, ¿qué evento reduce los segundos?',['Clock1.Timer','Button1.Click','Screen1.Initialize','btnReset.Click'],0,'Click suma pulsaciones; Reset pone contador 0 y segundos 10.'],
+['ai','Quieres pasar tu app a un compañero para que la siga modificando. ¿Qué le das?',['El .aia (Projects › Export)','El APK','Un QR de AI Companion','Una captura de los bloques'],0,'El APK solo se instala.'],
+['ai','set etiResultado.Text to … es un bloque de…',['Propiedad','Evento','Método','Control'],0,'Cambia el estado (Text) de la etiqueta.'],
+['ai','En BrainTraining, ScreenMemoria recorre la lista de palabras con…',['Un bucle por rango','Un evento Timer','Un Click por palabra','Un Segun'],0,'Y no evita contar repetidas.']
+];
+makeTest(document.getElementById('test-aw'), {
+  key:'aw-fallos',
+  questions: AW_B.map(x=>({t:x[0], s:LBLAW[x[0]], q:x[1], o:x[2], a:x[3], e:x[4], l:'b'})).concat(AW_D.map(x=>({t:x[0], s:'Nivel examen · '+LBLAW[x[0]], q:x[1], o:x[2], a:x[3], e:x[4], l:'d'}))),
+  topics:[{v:'ai',label:'App Inventor',cls:'aw'},{v:'ps',label:'PSeInt',cls:'aw'},{v:'ja',label:'Java',cls:'aw'}],
+  sim:{label:'Simulacro (prioridad Java)', fn:(Q,L)=>shuf([...pickBy(Q,L,'ai',4),...pickBy(Q,L,'ps',5),...pickBy(Q,L,'ja',13)])}
 });
 
 </script>
